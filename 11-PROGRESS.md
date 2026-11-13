@@ -7,17 +7,17 @@
 
 | Item | Status |
 |------|--------|
-| Fase aktif | **Fase 2: Website publik + CMS** (dikerjakan otonom atas permintaan user 14 Nov 2026; fokus lokal) |
+| Fase aktif | Fase 2 selesai untuk lokal. Berikutnya **Fase 3: Akademik inti** |
 | Terakhir diperbarui | 14 Nov 2026 |
 | Blocker | Tidak ada untuk development lokal. Data 🔴 dari sekolah baru dibutuhkan untuk Fase 2 & deploy ([10-DATA-REQUEST-SEKOLAH](10-DATA-REQUEST-SEKOLAH.md)) |
-| Langkah berikutnya | Fase 2 (lihat daftar di bawah) |
+| Langkah berikutnya | Review user atas Fase 2 (lihat "Perlu review user"), lalu Fase 3 |
 
 ### Progres per fase ([07-ROADMAP](07-ROADMAP.md))
 | Fase | Status |
 |------|--------|
 | 0. Diskusi & desain | 🟡 Dokumen selesai. Menunggu data sekolah, mockup, daftar domain & Brevo |
 | 1. Fondasi | ✅ Selesai untuk lokal (langkah 3–7). Hanya **deploy** (langkah 8) yang ditunda |
-| 2. Website publik + CMS | ⬜ Belum |
+| 2. Website publik + CMS | ✅ Selesai untuk lokal (14 Nov 2026). Menunggu data asli sekolah (logo, warna, foto, kepsek) |
 | 3. Akademik inti | ⬜ Belum |
 | 4. Go-live v1 | ⬜ Belum |
 | 5. v1.1 | ⬜ Belum |
@@ -37,17 +37,37 @@
 8. [ ] ⏸ *Ditunda (fokus lokal).* Deploy perdana ke shared hosting.
 
 ### Fase 2: Website publik + CMS
-- [ ] 2a. Model & migrasi konten + resource CMS di panel admin + izin per role
-- [ ] 2b. Website publik (Blade + Tailwind): beranda, profil, guru, berita, agenda, pengumuman, SPMB, kontak, kebijakan privasi
-- [ ] 2c. SEO (meta/OG, sitemap, robots), data contoh, test
+- [x] 2a. Model & migrasi konten + resource CMS di panel admin + izin per role
+- [x] 2b. Website publik (Blade + Tailwind): beranda, profil, guru, berita, agenda, pengumuman, SPMB, kontak, kebijakan privasi
+- [x] 2c. SEO (meta/OG, sitemap, robots), data contoh, test (96 test lulus)
+- [ ] Galeri, prestasi, ekskul, unduhan dokumen (P1 → Fase 5)
 
 ## Perlu review user
 Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dicek; semuanya mudah diubah.
-- (diisi selama Fase 2)
+- **Warna sementara**: merah `#B3261E` + biru tua `#1F2A44` (mengikuti merah-putih seragam SD). Ganti dengan warna resmi sekolah bila ada (cukup ubah token di `resources/css/app.css` dan `Color::hex()` di panel provider).
+- **Font**: Lexend (dirancang untuk kemudahan membaca), dibundel lokal. Bisa diganti.
+- **Logo sementara**: lencana merah bertuliskan "110" sampai logo asli diunggah di Profil sekolah.
+- **Gaya website**: versi awal memakai motif "kertas buku tulis"; sudah diganti ke gaya **formal** atas arahan user (03 §3a).
+- **Kategori berita**: Kegiatan, Prestasi, Akademik, Pengumuman, SPMB (keputusan #14).
+- **Konten contoh** bertanda "(Contoh)" hanya ada di lokal. Kebijakan privasi berupa **draf** yang perlu disetujui kepala sekolah (06 §4).
+- **Alamat portal SPMB resmi belum diketahui**: konten contoh memakai alamat palsu `example.org`. Isi dari pengumuman Disdik Kota Bandung.
+- **Koordinat peta** (-6.8908, 107.5619) berasal dari satu sumber agregator; cek di Google Maps.
+- **Tag berita** tidak dibuat (cukup kategori) untuk menyederhanakan CMS.
+- **Gambar**: diperkecil di browser saat unggah (maks lebar 1600–2000 px); konversi WebP otomatis di server belum dibuat.
+- **Tampilan HP**: dicek lewat screenshot Chrome headless; pengecekan di Chrome asli pada ukuran HP belum bisa (jendela tidak bisa diperkecil oleh ekstensi). Mohon dicek manual di HP.
 
 ## Log
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
+
+### 14 Nov 2026 (8) · mughny18 (Windows, XAMPP) + Claude Code: Fase 2, website publik + CMS
+**Dikerjakan**
+- 10 tabel konten (profil sekolah, kategori, berita, agenda, pengumuman, gambar beranda, halaman, guru & staf, info SPMB, pesan kontak) + model dengan slug otomatis, HTML dibersihkan HTMLPurifier, dan audit log (isi pesan kontak tersamar).
+- CMS Filament (grup **Website** dan **Kotak masuk**) dengan label Bahasa Indonesia, aturan upload gambar seragam, izin per role (Admin Konten kelola; Kepala Sekolah lihat + ubah profil).
+- Website publik formal: Beranda, Profil, Guru & Staf, Berita, Agenda, Pengumuman, SPMB, Kontak (form anti-spam), halaman statis, sitemap, robots. Font Lexend lokal; panel memakai warna merah sekolah yang sama.
+- Dicek di Chrome asli (desktop): beranda, SPMB, kontak, guru, agenda, login admin + OTP, daftar berita, form berita, profil sekolah. Perbaikan dari pengecekan: hero kosong tanpa foto, kotak kosong berita tanpa foto, ringkasan tanpa spasi, label kepsek ganda.
+- **Arahan user di tengah pengerjaan:** website publik harus **formal**, maka motif buku tulis dan teks santai diganti.
+- Seeder profil sekolah (data Dapodik) + konten contoh lokal. 96 test lulus.
 
 ### 14 Nov 2026 (7) · mughny18 (Windows, XAMPP) + Claude Code: Fase 1 langkah 7, audit log + backup
 **Dikerjakan**

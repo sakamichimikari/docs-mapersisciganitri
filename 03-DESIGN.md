@@ -73,7 +73,11 @@
 - **Panel admin & ortu:** tema Filament yang disesuaikan dengan warna dan logo sekolah. Portal ortu memakai navigasi atas dan font besar.
 - **Mode gelap:** bawaan Filament untuk panel; website publik terang saja.
 
-## 3a. Prinsip UI: tidak terasa "buatan AI" (arahan user, 14 Nov 2026) ⚠️ WAJIB
+## 3a. Prinsip UI: formal & tidak terasa "buatan AI" (arahan user, 14 Nov 2026) ⚠️ WAJIB
+
+> **Website publik harus se-formal mungkin** ("jangan dibuat aneh-aneh"): tampil seperti situs resmi sekolah/instansi pemerintah. Latar bersih, tanpa motif dekoratif atau elemen miring, bahasa baku, judul bagian Title Case ("Berita Terbaru", "Agenda Sekolah", "Informasi Kontak"). Identitas hanya dari warna, logo, dan foto asli sekolah. Arahan ini mengalahkan butir "hangat/santai" di bawah untuk website publik; panel admin & portal ortu tetap ramah dan mudah dipakai.
+>
+> Riwayat: versi awal website memakai motif "kertas buku tulis" dan kartu miring, lalu **diganti** ke gaya formal atas permintaan user.
 UI harus **ramah, tidak kaku, dan tidak terlihat seperti buatan AI**. Berlaku untuk website publik, panel admin/guru, portal ortu, dan semua teks (label, pesan error, email).
 
 **Lakukan:**
