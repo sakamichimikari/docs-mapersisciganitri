@@ -10,7 +10,7 @@
 | Fase aktif | **Fase 1: Fondasi** (fokus development lokal; urusan non-teknis ke sekolah ditunda) |
 | Terakhir diperbarui | 14 Nov 2026 |
 | Blocker | Tidak ada untuk development lokal. Data 🔴 dari sekolah baru dibutuhkan untuk Fase 2 & deploy ([10-DATA-REQUEST-SEKOLAH](10-DATA-REQUEST-SEKOLAH.md)) |
-| Langkah berikutnya | Langkah 6: lapisan auth kustom (05 §1a) |
+| Langkah berikutnya | Langkah 6c: ingat perangkat, lalu 6d: sudo mode (05 §1a) |
 
 ### Progres per fase ([07-ROADMAP](07-ROADMAP.md))
 | Fase | Status |
@@ -28,13 +28,28 @@
 3. [x] **Spike MFA Filament v4** + MFA dasar di kedua panel (14 Nov 2026). Hasil: provider bawaan dipakai; lihat log dan 05 §1a.
 4. [x] `User` implement `FilamentUser::canAccessPanel()` (admin vs ortu) (14 Nov 2026).
 5. [x] RBAC: spatie/laravel-permission + Filament Shield, seed role bawaan (01 §2) (14 Nov 2026).
-6. [ ] Lapisan auth kustom: MFA wajib Super Admin, jeda kirim ulang + lockout, ingat perangkat, sudo mode (05 §1a).
+6. [ ] Lapisan auth kustom (05 §1a):
+   - [x] 6a. OTP email wajib (tidak bisa dimatikan) + TOTP wajib Super Admin (14 Nov 2026)
+   - [x] 6b. Batas 5 percobaan per kode, jeda kirim ulang 60 dtk / 5 per jam, kunci akun & IP setelah 10 gagal (14 Nov 2026)
+   - [ ] 6c. Ingat perangkat (guru 7 hari, ortu 30 hari, Super Admin tidak) + "Sesi saya"
+   - [ ] 6d. Sudo mode (konfirmasi ulang 10 menit untuk aksi sensitif)
 7. [ ] Audit log + backup (spatie/laravel-backup → Google Drive).
 8. [ ] Deploy perdana ke shared hosting.
 
 ## Log
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
+
+### 14 Nov 2026 (4) · mughny18 (Windows, XAMPP) + Claude Code: Fase 1 langkah 6a–6b, aturan login
+**Dikerjakan**
+- `SchoolEmailAuthentication` (subclass provider email Filament): kode hangus setelah 5 kali salah, jeda kirim ulang 60 dtk, maks 5 kode/jam, tidak ada tombol nonaktifkan OTP email.
+- Halaman login kustom `App\Filament\Auth\Login` + `LoginLockout`: 10 kegagalan berturut-turut (password/OTP/TOTP/kode pemulihan) → akun dikunci 15 menit (`users.locked_until`) + email ke pemilik; 10 kegagalan per IP → IP diblokir 15 menit.
+- `EnsureSuperAdminHasAppAuthentication`: Super Admin tanpa TOTP hanya bisa membuka Profil/logout. Setelah TOTP aktif, OTP email tidak ditawarkan lagi untuk Super Admin (tidak bisa "turun" ke faktor lebih lemah).
+- 9 test baru, total 35 test lulus. `HOW-TO-RUN` diperbarui (alur Super Admin demo, cara membuka kunci di lokal).
+
+**Catatan desain**
+- Status "terkunci" ditampilkan sebelum password dicek. Ini bisa menunjukkan bahwa suatu email terkunci, tapi hanya setelah ada 10 kegagalan pada email itu (penyerangnya sudah tahu). Diterima demi pesan yang jelas bagi guru/ortu.
+- Penguncian akun bisa disalahgunakan untuk mengunci akun orang lain (10 password salah). Mitigasinya: kunci hanya 15 menit, ada blokir per IP, dan pemilik akun mendapat email.
 
 ### 14 Nov 2026 (3) · mughny18 (Windows, XAMPP) + Claude Code: Fase 1 langkah 4–5, akses panel + RBAC
 **Dikerjakan**
