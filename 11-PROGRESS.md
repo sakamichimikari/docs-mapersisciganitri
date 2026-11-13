@@ -7,7 +7,7 @@
 
 | Item | Status |
 |------|--------|
-| Fase aktif | Fase 5 (v1.1). Fase 4 sudah punya panduan [13-DEPLOY](13-DEPLOY.md), tinggal dieksekusi saat hosting siap |
+| Fase aktif | Fase 5 selesai untuk lokal. Tersisa Fase 4 (go-live) yang menunggu hosting/domain, ikuti [13-DEPLOY](13-DEPLOY.md) |
 | Terakhir diperbarui | 14 Nov 2026 |
 | Blocker | Tidak ada untuk development lokal. Data 🔴 dari sekolah baru dibutuhkan untuk Fase 2 & deploy ([10-DATA-REQUEST-SEKOLAH](10-DATA-REQUEST-SEKOLAH.md)) |
 | Langkah berikutnya | Review user atas Fase 2–3 (lihat "Perlu review user"), uji di HP, lalu Fase 5 atau persiapan go-live |
@@ -20,7 +20,7 @@
 | 2. Website publik + CMS | ✅ Selesai untuk lokal (14 Nov 2026). Menunggu data asli sekolah (logo, warna, foto, kepsek) |
 | 3. Akademik inti | ✅ Selesai untuk lokal (14 Nov 2026), 143 test lulus |
 | 4. Go-live v1 | 🟡 Kode siap produksi (header keamanan, proxy Cloudflare, skrip deploy). Panduan langkah demi langkah: [13-DEPLOY](13-DEPLOY.md). Eksekusi menunggu hosting/domain |
-| 5. v1.1 | ⬜ Belum |
+| 5. v1.1 | ✅ Selesai untuk lokal (14 Nov 2026), 165 test lulus |
 
 ## Langkah berikutnya (urut)
 1. [ ] ⏸ *Ditunda (keputusan user 14 Nov 2026: fokus lokal dulu).* Kirim `10-DATA-REQUEST-SEKOLAH.md` ke kepala sekolah/operator.
@@ -51,6 +51,11 @@
 - [x] 3f. Pengajuan perubahan data ortu → verifikasi wali kelas → persetujuan operator
 - [x] Tampilan HP rasa aplikasi (tab bar, SPA, PWA tanpa cache, beranda ubin) — arahan user 14 Nov 2026
 
+### Fase 5: v1.1 (dikerjakan 14 Nov 2026)
+- [x] 5a. Rekap & ekspor Excel absensi (per bulan) dan nilai (per semester, halaman baru Rekap nilai); konfirmasi identitas + audit; aman dari formula injection
+- [x] 5b. Wizard kenaikan kelas & kelulusan + pencabutan otomatis akses ortu alumni (365 hari)
+- [x] 5c. Galeri, prestasi, ekstrakurikuler, unduhan dokumen (publik + CMS)
+
 ## Perlu review user
 Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dicek; semuanya mudah diubah.
 - **Warna sementara**: merah `#B3261E` + biru tua `#1F2A44` (mengikuti merah-putih seragam SD). Ganti dengan warna resmi sekolah bila ada (cukup ubah token di `resources/css/app.css` dan `Color::hex()` di panel provider).
@@ -70,10 +75,27 @@ Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dic
 - **Ikon aplikasi (PWA)** sementara: lingkaran merah "110"; ganti dengan logo sekolah (`public/icons/`).
 - **Tampilan HP panel admin belum terverifikasi visual di browser** (screenshot Chrome gagal karena tab tidak aktif). Mohon cek di HP: Chrome → "Tambahkan ke layar utama".
 - **Tampilan HP**: dicek lewat screenshot Chrome headless; pengecekan di Chrome asli pada ukuran HP belum bisa (jendela tidak bisa diperkecil oleh ekstensi). Mohon dicek manual di HP.
+- **Rekap nilai** = rata-rata semua penilaian semester itu, skala 0–100, **termasuk yang belum dirilis** ke ortu (untuk guru/kepsek). Guru mapel hanya melihat mapelnya.
+- **Ekspor Excel rekap** wajib konfirmasi identitas (password + kode) seperti ekspor data siswa lain, karena berisi nama & NISN.
+- **Kenaikan kelas** hanya Super Admin (izin `Promote:Student`). Rombel tahun baru disalin dengan nama sama (4A → 5A), wali kelas & guru pengajar **tidak** disalin (diatur ulang tiap tahun). Status lulus tidak bisa dibatalkan dari wizard.
+- **Akses ortu alumni** dicabut otomatis 365 hari setelah anak lulus/pindah (05 §5: ±1 tahun); bila tidak ada anak aktif lagi, role ortu dicabut sehingga akun tidak bisa masuk portal.
+- **Menu website**: Prestasi, Ekstrakurikuler, dan Galeri digabung di menu **Kesiswaan** (dropdown) agar menu utama tidak penuh; **Unduhan** ada di footer.
+- **Nama siswa di Prestasi** boleh ditulis hanya bila orang tua setuju (ada pengingat di form). Galeri juga mengingatkan izin foto anak.
+- **Dokumen unduhan** hanya PDF/Word/Excel/PowerPoint (format baru, tanpa makro), maks. 10 MB.
 
 ## Log
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
+
+### 14 Nov 2026 (11) · mughny18 (Windows, XAMPP) + Claude Code: Fase 5 (v1.1)
+**Dikerjakan**
+- 5a: `Recaps` + `SpreadsheetExport`; tombol **Unduh Excel** di Rekap absensi dan halaman baru **Rekap nilai**. Celah yang dicegah: method ekspor dibuat `protected` agar tidak bisa dipanggil langsung dari browser tanpa konfirmasi identitas (ada test-nya).
+- 5b: halaman **Kenaikan kelas** (pilih tahun asal, nama tahun tujuan, tandai siswa tidak naik, jalankan). Aman diulang. Jadwal bulanan mencabut akses ortu alumni.
+- 5c: Galeri (penampil foto dengan tombol Sebelumnya/Berikutnya/Tutup), Prestasi (saring tingkat), Ekstrakurikuler, Unduhan (nama file rapi, hitungan unduhan). File lama otomatis dihapus saat diganti/dihapus.
+- Dicek di Chrome: /prestasi, /ekstrakurikuler, dropdown Kesiswaan tampil formal dan rapi.
+- 19 test baru, total 165 test lulus.
+
+**Belum dicek visual**: halaman Kenaikan kelas & Rekap nilai di panel admin (butuh login + OTP), galeri dengan foto asli.
 
 ### 14 Nov 2026 (10) · mughny18 (Windows, XAMPP) + Claude Code: persiapan Fase 4 + rapikan dokumentasi
 **Dikerjakan**

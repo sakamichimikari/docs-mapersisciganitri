@@ -10,6 +10,9 @@ Progres proyek secara keseluruhan (fase, blocker, langkah berikutnya, cara lanju
 ## [Unreleased]
 
 ### Ditambahkan
+- **Fase 5a**: rekap nilai per kelas per semester (halaman Rekap nilai) + unduh Excel rekap absensi & nilai (konfirmasi identitas, audit `attendance.exported`/`score.exported`, aman dari formula injection). `App\Academic\Recaps`, `App\Support\SpreadsheetExport`.
+- **Fase 5b**: wizard Kenaikan kelas (`App\Academic\Promotion`, halaman `PromoteStudents`, izin `Promote:Student`); jadwal bulanan `cabut-akses-ortu-alumni`.
+- **Fase 5c**: Galeri, Prestasi, Ekstrakurikuler, Unduhan dokumen (model, migrasi, resource CMS, halaman publik, sitemap, menu Kesiswaan). Trait `DeletesPublicFiles`.
 - **Persiapan produksi (Fase 4)**: middleware `SecurityHeaders` (header keamanan + `no-store` untuk `/admin`, `/ortu`, `/livewire`), `TRUSTED_PROXIES=cloudflare` (percayai hanya IP Cloudflare, `bootstrap/cloudflare-ips.php`), `scripts/deploy.sh`, panduan [13-DEPLOY.md](13-DEPLOY.md). Test `SecurityHeadersTest`.
 
 ### Diubah
