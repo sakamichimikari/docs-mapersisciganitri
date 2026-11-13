@@ -50,6 +50,7 @@ Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · cat
 
 **Aplikasi**
 - `app-sdn110pasirkaliki`: Laravel 12.72 + Filament v4.16, panel `/admin` dan `/ortu` (keduanya dengan login), `.gitignore` anti data pribadi, README.
+- Ditambah `CHANGELOG.md`, `HOW-TO-RUN.md` (diuji dari clone bersih: setup sukses, `/`, `/admin/login`, `/ortu/login` HTTP 200), dan `CLAUDE.md` untuk AI. Temuan: `composer run dev` gagal di Windows (Pail butuh `pcntl`).
 
 **Catatan device**
 - PHP lokal 8.2 (XAMPP). Ekstensi `intl`, `zip`, `gd`, `sqlite3` diaktifkan di `C:\xampp\php\php.ini` (cadangan: `php.ini.bak-20261114`). Target hosting PHP 8.3.
@@ -71,6 +72,8 @@ npm install && npm run build
 php artisan make:filament-user   # user admin lokal
 php artisan serve
 ```
+Panduan lengkap dan troubleshooting: `HOW-TO-RUN.md` di repo app. Cara tersingkat setelah clone: `composer run setup`. Di Windows `composer run dev` tidak jalan (lihat §3 di sana).
+
 Kebutuhan: PHP ≥ 8.2 (disarankan 8.3) dengan ekstensi `intl`, `zip`, `gd`, `pdo_sqlite`, `mbstring`, `openssl`, `fileinfo`, `bcmath`; Composer 2; Node 20+.
 
 **Yang tidak ada di repo dan harus didapat terpisah** (jangan dikirim lewat chat/WA): `.env` produksi, `APP_KEY` + kunci blind index produksi, kredensial cPanel/Brevo/Cloudflare, password backup, ekspor Dapodik.
