@@ -19,6 +19,9 @@ Semua pertanyaan terbuka sudah diputuskan (14 Nov 2026), **kecuali data profil s
 | 09 | [OPEN QUESTIONS](09-OPEN-QUESTIONS.md) | Daftar pertanyaan + jawaban, untuk handoff antar sesi |
 | 10 | [DATA REQUEST](10-DATA-REQUEST-SEKOLAH.md) | Daftar data yang perlu diminta ke sekolah, siap dikirim |
 | 11 | [PROGRESS](11-PROGRESS.md) | **Status & log progres**, langkah berikutnya, cara lanjut di device lain. Baca ini dulu saat melanjutkan pekerjaan |
+| 12 | [HOW TO RUN](12-HOW-TO-RUN.md) | Cara menjalankan aplikasi di lokal, akun demo, test, pemulihan backup, masalah umum |
+| 13 | [DEPLOY](13-DEPLOY.md) | Langkah demi langkah dari beli hosting sampai live di produksi (Fase 4) |
+| 14 | [CHANGELOG](14-CHANGELOG.md) | Catatan perubahan kode aplikasi |
 
 ## Profil sekolah (hasil cek internet, 14 Nov 2026)
 

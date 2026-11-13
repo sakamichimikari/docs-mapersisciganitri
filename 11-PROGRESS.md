@@ -1,13 +1,13 @@
 # 11 — Progress Log
 
 > Catatan progres proyek, supaya pekerjaan bisa dilanjutkan dari **device lain** atau oleh **kontributor lain** tanpa konteks percakapan sebelumnya.
-> Perubahan kode yang lebih rinci dicatat di `CHANGELOG.md` repo [app-sdn110pasirkaliki](https://github.com/mughny18/app-sdn110pasirkaliki).
+> Perubahan kode yang lebih rinci dicatat di [14-CHANGELOG.md](14-CHANGELOG.md). Cara menjalankan: [12-HOW-TO-RUN.md](12-HOW-TO-RUN.md). Deploy produksi: [13-DEPLOY.md](13-DEPLOY.md).
 
 ## Status saat ini
 
 | Item | Status |
 |------|--------|
-| Fase aktif | Fase 3 selesai untuk lokal. Berikutnya Fase 4 (go-live) menunggu hosting & data sekolah, atau Fase 5 (v1.1) |
+| Fase aktif | Fase 5 (v1.1). Fase 4 sudah punya panduan [13-DEPLOY](13-DEPLOY.md), tinggal dieksekusi saat hosting siap |
 | Terakhir diperbarui | 14 Nov 2026 |
 | Blocker | Tidak ada untuk development lokal. Data 🔴 dari sekolah baru dibutuhkan untuk Fase 2 & deploy ([10-DATA-REQUEST-SEKOLAH](10-DATA-REQUEST-SEKOLAH.md)) |
 | Langkah berikutnya | Review user atas Fase 2–3 (lihat "Perlu review user"), uji di HP, lalu Fase 5 atau persiapan go-live |
@@ -19,7 +19,7 @@
 | 1. Fondasi | ✅ Selesai untuk lokal (langkah 3–7). Hanya **deploy** (langkah 8) yang ditunda |
 | 2. Website publik + CMS | ✅ Selesai untuk lokal (14 Nov 2026). Menunggu data asli sekolah (logo, warna, foto, kepsek) |
 | 3. Akademik inti | ✅ Selesai untuk lokal (14 Nov 2026), 143 test lulus |
-| 4. Go-live v1 | ⬜ Belum |
+| 4. Go-live v1 | 🟡 Kode siap produksi (header keamanan, proxy Cloudflare, skrip deploy). Panduan langkah demi langkah: [13-DEPLOY](13-DEPLOY.md). Eksekusi menunggu hosting/domain |
 | 5. v1.1 | ⬜ Belum |
 
 ## Langkah berikutnya (urut)
@@ -34,7 +34,7 @@
    - [x] 6c. Ingat perangkat (guru 7 hari, ortu 30 hari, Super Admin tidak) + halaman "Perangkat & sesi" (14 Nov 2026)
    - [x] 6d. Sudo mode (konfirmasi ulang 10 menit untuk aksi sensitif) (14 Nov 2026)
 7. [x] Audit log + backup terenkripsi lokal (14 Nov 2026). Disk Google Drive menyusul saat deploy.
-8. [ ] ⏸ *Ditunda (fokus lokal).* Deploy perdana ke shared hosting.
+8. [ ] ⏸ *Ditunda (fokus lokal).* Deploy perdana ke shared hosting. Ikuti [13-DEPLOY](13-DEPLOY.md).
 
 ### Fase 2: Website publik + CMS
 - [x] 2a. Model & migrasi konten + resource CMS di panel admin + izin per role
@@ -74,6 +74,19 @@ Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dic
 ## Log
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
+
+### 14 Nov 2026 (10) · mughny18 (Windows, XAMPP) + Claude Code: persiapan Fase 4 + rapikan dokumentasi
+**Dikerjakan**
+- Header keamanan untuk semua halaman (X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, HSTS di produksi) dan `Cache-Control: no-store, private` untuk `/admin`, `/ortu`, `/livewire` (06 §5, 08 C7).
+- `TRUSTED_PROXIES=cloudflare`: hanya IP Cloudflare yang dipercaya, supaya kunci per IP tidak mengenai semua orang sekaligus (08 C6). Daftar IP di `bootstrap/cloudflare-ips.php`.
+- `scripts/deploy.sh` (repo app) untuk pembaruan rutin di server.
+- [13-DEPLOY.md](13-DEPLOY.md): panduan langkah demi langkah dari beli hosting sampai live.
+- **Keputusan user:** semua file markdown (cara menjalankan, changelog, deploy) dipindah dari repo app ke repo docs: [12-HOW-TO-RUN](12-HOW-TO-RUN.md), [13-DEPLOY](13-DEPLOY.md), [14-CHANGELOG](14-CHANGELOG.md). Repo app hanya menyimpan `README.md` singkat dan `CLAUDE.md`.
+- 3 test baru, total 146 test lulus.
+
+**Catatan**
+- Daftar IP Cloudflare perlu dicek ulang di cloudflare.com/ips saat deploy.
+- Backup ke Google Drive belum ada di kode (13-DEPLOY §11).
 
 ### 14 Nov 2026 (9) · mughny18 (Windows, XAMPP) + Claude Code: Fase 3 akademik inti + tampilan HP
 **Dikerjakan**
@@ -206,7 +219,7 @@ npm install && npm run build
 php artisan make:filament-user   # user admin lokal
 php artisan serve
 ```
-Panduan lengkap dan troubleshooting: `HOW-TO-RUN.md` di repo app. Cara tersingkat setelah clone: `composer run setup`. Di Windows `composer run dev` tidak jalan (lihat §3 di sana).
+Panduan lengkap dan troubleshooting: [12-HOW-TO-RUN.md](12-HOW-TO-RUN.md). Cara tersingkat setelah clone: `composer run setup`. Di Windows `composer run dev` tidak jalan (lihat §3 di sana).
 
 Kebutuhan: PHP ≥ 8.2 (disarankan 8.3) dengan ekstensi `intl`, `zip`, `gd`, `pdo_sqlite`, `mbstring`, `openssl`, `fileinfo`, `bcmath`; Composer 2; Node 20+.
 
@@ -214,7 +227,7 @@ Kebutuhan: PHP ≥ 8.2 (disarankan 8.3) dengan ekstensi `intl`, `zip`, `gd`, `pd
 
 ## Aturan update log (untuk semua kontributor)
 1. **Setiap selesai sesi kerja**, tambah satu entri di bagian **Log** (paling atas), lalu perbarui tabel **Status saat ini** dan **Langkah berikutnya**.
-2. Perubahan kode → catat juga di `CHANGELOG.md` repo app (bagian `[Unreleased]`).
+2. Perubahan kode → catat juga di [14-CHANGELOG.md](14-CHANGELOG.md) (bagian `[Unreleased]`).
 3. Keputusan baru → catat di [07-ROADMAP](07-ROADMAP.md) (sumber kebenaran keputusan), lalu cukup dirujuk dari log.
 4. Jangan menulis data pribadi siswa/ortu, password, atau kunci di log.
 5. Commit pesan singkat: `docs: progress <tanggal> <ringkas>`.
