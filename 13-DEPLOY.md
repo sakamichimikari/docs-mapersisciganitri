@@ -261,7 +261,7 @@ Cek: `https://domain/.env` dan `https://domain/../composer.json` harus **404/403
 2. Hapus/ubah semua konten bertanda "(Contoh)" bila sempat dibuat. Di produksi seeder contoh tidak berjalan.
 3. **Halaman lain → Kebijakan privasi**: isi versi yang **disetujui kepala sekolah** (docs 06 §7).
 4. **Akademik**: buat tahun ajaran → kelas (1A–6B) → mapel → **Impor data siswa** dari ekspor Dapodik → tetapkan wali kelas & guru pengajar.
-5. Buat akun guru & staf (Super Admin → menu Pengguna/Role). Setiap akun memakai email pribadi yang aktif.
+5. Buat akun guru & staf: Super Admin → **Sistem → Pengguna → Tambah pengguna** (pilih peran). Setiap akun memakai email pribadi yang aktif. `make:filament-user` hanya untuk Super Admin pertama.
 6. Kumpulkan email orang tua lewat wali kelas (docs 08 §5a), isi di data wali, lalu **Undangan orang tua** per kelas → cetak daftar kode → bagikan.
 7. Latih operator & guru (docs `11-PROGRESS.md`; buku panduan operator).
 8. Umumkan alamat website.

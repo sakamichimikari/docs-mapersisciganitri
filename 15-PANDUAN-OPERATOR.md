@@ -13,7 +13,7 @@ Panduan untuk **operator sekolah** (pemegang akun Super Admin) dan **guru** yang
 5. [Pengajuan perubahan data dari orang tua](#5-pengajuan-perubahan-data-dari-orang-tua)
 6. [Absensi dan nilai (untuk guru)](#6-absensi-dan-nilai-untuk-guru)
 7. [Akhir tahun: kenaikan kelas dan kelulusan](#7-akhir-tahun-kenaikan-kelas-dan-kelulusan)
-8. [Riwayat aktivitas dan backup](#8-riwayat-aktivitas-dan-backup)
+8. [Riwayat aktivitas, akun pengguna, dan backup](#8-riwayat-aktivitas-akun-pengguna-dan-backup)
 9. [Bila ada masalah](#9-bila-ada-masalah)
 10. [Yang belum tersedia di panel](#10-yang-belum-tersedia-di-panel)
 
@@ -162,7 +162,16 @@ Bila tidak sengaja menjalankan dua kali, tidak apa-apa: siswa yang sudah dipinda
 
 ---
 
-## 8. Riwayat aktivitas dan backup
+## 8. Riwayat aktivitas, akun pengguna, dan backup
+
+### Akun guru dan staf (menu Pengguna)
+Grup menu **Sistem → Pengguna** (hanya operator/Super Admin).
+1. **Tambah pengguna**: isi nama, email pribadi yang aktif, centang perannya (Guru Wali Kelas, Guru Mapel, Admin Konten, Kepala Sekolah), dan password awal. Sampaikan password awal **langsung** kepada orangnya, lalu minta ia menggantinya di menu Profil setelah masuk.
+2. Peran guru menentukan menu yang terlihat. Kelas yang bisa dilihat ditentukan di menu **Kelas** (wali kelas & guru pengajar).
+3. Email tidak bisa diubah dari menu ini (demi keamanan). Bila guru berganti email, hubungi pengelola teknis.
+4. Akun orang tua **tidak** dibuat di sini, tetapi lewat **Undangan orang tua** (§4).
+5. Peran Anda sendiri tidak bisa diubah dari sini, supaya tidak terkunci di luar.
+
 
 ### Riwayat aktivitas
 Grup menu **Sistem → Riwayat aktivitas**: siapa melakukan apa dan kapan (login, perubahan data, unduhan Excel, pembukaan NIK). Data pribadi seperti NIK hanya dicatat sebagai "(disembunyikan)". Riwayat tidak bisa diubah atau dihapus, dan otomatis dibersihkan setelah 2 tahun.
@@ -181,10 +190,10 @@ Periksa sesekali, terutama bila ada laporan janggal. Kepala sekolah juga bisa me
 | Masalah | Yang dilakukan |
 |---------|----------------|
 | Kode verifikasi email tidak datang | Tunggu 1 menit, cek folder Spam, tekan *Kirim ulang*. Bila banyak guru mengalami hal sama di hari yang sama, kemungkinan kuota email harian habis: hubungi pengelola teknis |
-| Akun terkunci | Tunggu 15 menit lalu coba lagi dengan hati-hati. Bila Anda **tidak** sedang mencoba masuk tetapi menerima email "akun terkunci", segera ganti password dan lapor operator |
+| Akun terkunci | Tunggu 15 menit lalu coba lagi dengan hati-hati. Operator bisa membuka lebih cepat lewat **Sistem → Pengguna** → ⋮ → **Buka kunci**, hanya bila yakin itu pemiliknya sendiri yang salah ketik. Bila Anda **tidak** sedang mencoba masuk tetapi menerima email "akun terkunci", segera ganti password dan lapor operator |
 | HP dengan authenticator hilang (operator) | Masuk memakai **kode pemulihan** dari kertas, lalu pasang ulang authenticator di HP baru dan cetak kode pemulihan baru |
-| Lupa password | Belum ada tombol "lupa password" (lihat §10). Hubungi pengelola teknis |
-| Guru pindah/berhenti | Hari itu juga minta pengelola teknis menonaktifkan akunnya (menu Pengguna belum ada, lihat §10). Ganti wali kelas dan guru pengajar di menu **Kelas** |
+| Lupa password | Belum ada tombol "lupa password" (lihat §10). Operator: **Sistem → Pengguna** → ⋮ → **Atur password baru**, lalu sampaikan langsung kepada yang bersangkutan |
+| Guru pindah/berhenti | Hari itu juga: **Sistem → Pengguna** → ⋮ → **Cabut akses** (perannya dicabut dan ia langsung keluar dari semua perangkat; data absensi/nilai yang pernah ia isi tetap ada). Lalu ganti wali kelas dan guru pengajar di menu **Kelas** |
 | Curiga akun dibobol, data bocor, atau website berubah sendiri | Jangan dihapus atau diperbaiki sendiri dulu. Catat waktu dan apa yang terlihat (screenshot), segera hubungi kepala sekolah dan pengelola teknis. Prosedur insiden: [08-SECURITY-THREAT-MODEL](08-SECURITY-THREAT-MODEL.md) §7 |
 | Orang tua tidak bisa melihat anaknya | Periksa: email wali benar, undangan belum kedaluwarsa, akses tidak dicabut, siswa ada di kelas tahun aktif |
 
@@ -194,7 +203,6 @@ Periksa sesekali, terutama bila ada laporan janggal. Kepala sekolah juga bisa me
 
 Status per 14 Nov 2026. Sampai fitur ini dibuat, pengelola teknis yang mengerjakannya lewat server.
 
-- **Menu Pengguna**: membuat akun guru/staf, mengubah role, menonaktifkan akun. Dibutuhkan sebelum go-live.
 - **Lupa password / reset password** untuk guru dan orang tua.
 - **Status backup** di panel dan salinan otomatis ke Google Drive.
 

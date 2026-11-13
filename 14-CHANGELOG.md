@@ -9,6 +9,20 @@ Progres proyek secara keseluruhan (fase, blocker, langkah berikutnya, cara lanju
 
 ## [Unreleased]
 
+### Ditambahkan (14 Nov 2026, setelah audit)
+- **Menu Pengguna** (`UserResource`, grup Sistem, hanya Super Admin): tambah akun guru/staf beserta peran, ubah peran (konfirmasi identitas; peran ortu tidak tersentuh; peran sendiri tidak bisa diubah; email terkunci, SEC-06), aksi **Buka kunci**, **Atur password baru** (sementara sampai reset password ada), **Cabut akses** (cabut peran staf + putus semua sesi/perangkat). Semua tercatat di audit. `UserPolicy`: tidak ada hapus akun.
+
+### Keamanan (temuan audit di kode konten & ekspor, 14 Nov 2026)
+- **SEC-21**: ekstensi nama unduhan dokumen dari file yang disimpan (ditebak server dari isi), daftar putih `pdf|docx|xlsx|pptx`; unggahan dengan ekstensi lain ditolak.
+- **SEC-22**: semua ekspor Excel (undangan ortu, ekspor Dapodik) lewat `SpreadsheetExport`; impor siswa membuang awalan formula (`= @`, dan `+ -` yang bukan angka/telepon).
+- **SEC-24**: `DeletesPublicFiles` di semua model konten (berita, agenda, slide, guru, profil sekolah, halaman, SPMB, + Fase 5c) termasuk lampiran gambar editor. Hanya menghapus file di folder milik kolom itu, sehingga path milik konten lain yang disisipkan tidak ikut terhapus.
+- **SEC-29**: `scripts/deploy.sh` menghapus cache config sebelum migrasi, mewajibkan `MIGRATE_DB_USERNAME/PASSWORD`, dan tetap di mode pemeliharaan bila ada langkah yang gagal.
+- **SEC-36**: `Options -Indexes` tanpa syarat; `storage/app/public/.htaccess` (tanpa eksekusi skrip, `nosniff`, CSP sandbox, akses langsung `/storage/dokumen/` ditutup sehingga dokumen draf tidak bisa diunduh).
+- **SEC-47**: throttle halaman publik 120/menit, unduhan 20/menit, sitemap 30/menit (di controller); kata kunci pencarian maks. 100 karakter dengan wildcard di-escape; hitungan unduhan sekali per IP per dokumen per hari.
+- **SEC-49**: `?cari[]=` / `?tingkat[]=` tidak lagi menyebabkan error 500.
+- **SEC-51**: unduhan dokumen `Cache-Control: no-store`.
+- Test baru `ContentHardeningTest` (8) dan `UserManagementTest` (8); suite 211 lulus.
+
 ### Keamanan (audit 14 Nov 2026, Gelombang 1; rujukan ID: [security-reports/REPORT-2026-11-14.md](security-reports/REPORT-2026-11-14.md))
 - **SEC-01 (CRITICAL)**: panel `ortu` sekarang punya provider TOTP (`AppAuthentication` + kode pemulihan) dan middleware `EnsureSuperAdminHasAppAuthentication`. Sebelumnya Super Admin ber-TOTP yang juga ber-role `ortu` bisa login lewat `/ortu/login` hanya dengan password, lalu sesinya berlaku di `/admin` (guard dan sesi dipakai bersama). Test lama `test_only_admin_panel_offers_app_authentication…` yang mengunci desain rentan itu diganti `test_both_panels_offer_app_authentication…`.
 - **SEC-02 (HIGH)**: URL tombol slide beranda hanya boleh `/path` atau `https://…` (`App\Support\SafeUrl`): validasi form + mutator model `Slide::ctaUrl` + sanitasi saat render di `carousel.blade.php`. Menutup stored XSS `javascript:` dan open redirect `//host`.

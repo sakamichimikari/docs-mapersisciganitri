@@ -10,7 +10,7 @@
 | Fase aktif | Fase 5 selesai untuk lokal. Tersisa Fase 4 (go-live) yang menunggu hosting/domain, ikuti [13-DEPLOY](13-DEPLOY.md) |
 | Terakhir diperbarui | 14 Nov 2026 |
 | Blocker | Tidak ada untuk development lokal. Data 🔴 dari sekolah baru dibutuhkan untuk Fase 2 & deploy ([10-DATA-REQUEST-SEKOLAH](10-DATA-REQUEST-SEKOLAH.md)) |
-| Langkah berikutnya | Review user atas Fase 2–3 (lihat "Perlu review user"), uji di HP, lalu Fase 5 atau persiapan go-live |
+| Langkah berikutnya | Tutup temuan audit (Gelombang 2–3, [laporan](security-reports/REPORT-2026-11-14.md)), backup off-site Google Drive, reset password, lalu go-live ([13-DEPLOY](13-DEPLOY.md)) |
 
 ### Progres per fase ([07-ROADMAP](07-ROADMAP.md))
 | Fase | Status |
@@ -86,6 +86,18 @@ Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dic
 ## Log
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
+
+### 14 Nov 2026 (13) · mughny18 (Windows, XAMPP) + Claude Code: temuan audit di kode sendiri + menu Pengguna
+**Dikerjakan**
+- Keputusan user untuk Gelombang 2 ("gas" / "Ya, semuanya"): RevokePortal hanya Super Admin; SEC-06 ganti email lewat operator + OTP ke email lama; SEC-18 pisah scope staf/ortu; SEC-19, SEC-42, SEC-48 setuju; SEC-10 CSP bertahap. Dikerjakan session security di worktree `app-sec` (branch `sec/wave2`).
+- Pembagian kerja: session ini memperbaiki temuan di kode Fase 4–5 (SEC-21, 22, 24, 29, 36, 47, 49, 51), membuat menu Pengguna, dan backup off-site. Session security: Gelombang 2 + SEC-44 (status akun) + reset password + hardening auth/izin.
+- Commit app `20cbe41` (8 temuan) dan `fd85457` (menu Pengguna). Suite 211 lulus.
+- [15-PANDUAN-OPERATOR](15-PANDUAN-OPERATOR.md) dibuat dan diperbarui untuk menu Pengguna.
+
+**Catatan**
+- Dua session memakai repo app yang sama; session security pindah ke worktree `F:\Projects\website\app-sec`. Commit selalu dengan path eksplisit (jangan `git add -A`).
+- Celah fitur yang ditemukan saat menulis panduan: menu Pengguna (sudah dibuat), reset password (session security), status backup + salinan Google Drive (berikutnya).
+
 
 ### 14 Nov 2026 (12) · mughny18 (Windows, XAMPP) + Claude Code: audit keamanan + perbaikan Gelombang 1
 **Dikerjakan**
