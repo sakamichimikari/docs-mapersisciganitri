@@ -10,7 +10,7 @@
 | Fase aktif | **Fase 1: Fondasi** (fokus development lokal; urusan non-teknis ke sekolah ditunda) |
 | Terakhir diperbarui | 14 Nov 2026 |
 | Blocker | Tidak ada untuk development lokal. Data 🔴 dari sekolah baru dibutuhkan untuk Fase 2 & deploy ([10-DATA-REQUEST-SEKOLAH](10-DATA-REQUEST-SEKOLAH.md)) |
-| Langkah berikutnya | Langkah 6c: ingat perangkat, lalu 6d: sudo mode (05 §1a) |
+| Langkah berikutnya | Langkah 6d: sudo mode (05 §1a) |
 
 ### Progres per fase ([07-ROADMAP](07-ROADMAP.md))
 | Fase | Status |
@@ -31,7 +31,7 @@
 6. [ ] Lapisan auth kustom (05 §1a):
    - [x] 6a. OTP email wajib (tidak bisa dimatikan) + TOTP wajib Super Admin (14 Nov 2026)
    - [x] 6b. Batas 5 percobaan per kode, jeda kirim ulang 60 dtk / 5 per jam, kunci akun & IP setelah 10 gagal (14 Nov 2026)
-   - [ ] 6c. Ingat perangkat (guru 7 hari, ortu 30 hari, Super Admin tidak) + "Sesi saya"
+   - [x] 6c. Ingat perangkat (guru 7 hari, ortu 30 hari, Super Admin tidak) + halaman "Perangkat & sesi" (14 Nov 2026)
    - [ ] 6d. Sudo mode (konfirmasi ulang 10 menit untuk aksi sensitif)
 7. [ ] Audit log + backup (spatie/laravel-backup → Google Drive).
 8. [ ] Deploy perdana ke shared hosting.
@@ -39,6 +39,17 @@
 ## Log
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
+
+### 14 Nov 2026 (5) · mughny18 (Windows, XAMPP) + Claude Code: Fase 1 langkah 6c, ingat perangkat
+**Dikerjakan**
+- Centang "Ingat perangkat ini selama N hari" di layar kode verifikasi. Guru/staf 7 hari, ortu 30 hari, Super Admin tidak bisa. Durasi dihitung dari role **saat ini**, jadi user yang dinaikkan jadi Super Admin langsung kehilangan perangkat tepercayanya.
+- Token acak di cookie HttpOnly (terenkripsi Laravel); database `trusted_devices` hanya menyimpan hash SHA-256 + sebagian IP (`36.71.12.x`). Ganti password mencabut semua perangkat.
+- Halaman **Perangkat & sesi** di menu akun kedua panel: sesi aktif (dari tabel `sessions`) dan perangkat yang diingat, dengan tombol Keluarkan/Lupakan dan "Keluar dari semua perangkat lain". Teks memakai bahasa sehari-hari; waktu dalam Bahasa Indonesia ("2 jam yang lalu").
+- Tema panel bersama `resources/css/filament/sekolah/theme.css` (Tailwind v4), dasar branding sekolah nanti.
+- 9 test baru, total 44 test lulus (termasuk percobaan manipulasi: centang dikirim di langkah password, cookie milik user lain, ID perangkat user lain).
+
+**Belum**
+- Notifikasi email saat login dari perangkat baru (08 §4.3): menunggu audit log (langkah 7) supaya tidak terlalu sering mengirim email.
 
 ### 14 Nov 2026 (4) · mughny18 (Windows, XAMPP) + Claude Code: Fase 1 langkah 6a–6b, aturan login
 **Dikerjakan**
