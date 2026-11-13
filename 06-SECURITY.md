@@ -25,6 +25,8 @@ Dasarnya **MFA bawaan Filament v4** (email code + app authenticator). Aturan di 
 Cache driver harus `database` atau `file` (bukan `array`), karena Filament menyimpan state tantangan di cache default.
 Bagian "tidak disebut" berarti tidak ada di halaman dokumentasi; **verifikasi di kode saat spike Fase 1** sebelum diputuskan bangun sendiri atau tidak.
 
+> **Hasil spike (14 Nov 2026, Filament v4.16.3):** OTP email **disimpan sebagai hash bcrypt**, 6 digit, sekali pakai, dan terikat ke session, jadi provider bawaan dipakai. **Tidak ada** batas percobaan per kode (hanya 5 percobaan/menit per user) dan kirim ulang bawaan 2/menit, sehingga keduanya tetap dibangun sendiri sesuai tabel di bawah. Detail di 05 §1a.
+
 | Aturan | Nilai usulan |
 |--------|--------------|
 | Panjang kode | 6 digit, dari CSPRNG (`random_int`) |
