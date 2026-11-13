@@ -87,6 +87,17 @@ Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dic
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
 
+### 14 Nov 2026 (14) · mughny18 (Windows, XAMPP) + Claude Code: backup Google Drive + nonaktifkan akun
+**Dikerjakan**
+- Backup off-site ke Google Drive sekolah (app `5c3d68f`): uploader ringan tanpa paket Google besar, izin hanya `drive.file`, halaman Status backup, email peringatan. Langkah pemasangan di [13-DEPLOY](13-DEPLOY.md) §11.
+- Menu Pengguna: Nonaktifkan / Aktifkan lagi (app `14ceabe`), memakai `User::suspend()` dari Gelombang 2a session security (`2a22422`).
+- Suite 234 lulus.
+
+**Keputusan diambil sendiri (perlu review user)**
+- Tidak memakai paket `masbug/flysystem-google-drive-ext` karena membawa `google/apiclient` (puluhan ribu file) yang berat untuk shared hosting; diganti klien REST kecil yang diuji dengan Google dipalsukan. **Belum diuji dengan akun Google sungguhan**; uji saat deploy (13-DEPLOY §11 B).
+- Status backup hanya tampilan; tombol "jalankan backup sekarang" sengaja tidak dibuat karena bisa melewati batas waktu PHP di shared hosting.
+
+
 ### 14 Nov 2026 (13) · mughny18 (Windows, XAMPP) + Claude Code: temuan audit di kode sendiri + menu Pengguna
 **Dikerjakan**
 - Keputusan user untuk Gelombang 2 ("gas" / "Ya, semuanya"): RevokePortal hanya Super Admin; SEC-06 ganti email lewat operator + OTP ke email lama; SEC-18 pisah scope staf/ortu; SEC-19, SEC-42, SEC-48 setuju; SEC-10 CSP bertahap. Dikerjakan session security di worktree `app-sec` (branch `sec/wave2`).

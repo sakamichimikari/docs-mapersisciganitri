@@ -171,6 +171,8 @@ Grup menu **Sistem → Pengguna** (hanya operator/Super Admin).
 3. Email tidak bisa diubah dari menu ini (demi keamanan). Bila guru berganti email, hubungi pengelola teknis.
 4. Akun orang tua **tidak** dibuat di sini, tetapi lewat **Undangan orang tua** (§4).
 5. Peran Anda sendiri tidak bisa diubah dari sini, supaya tidak terkunci di luar.
+6. **Nonaktifkan** (⋮ di baris pengguna): untuk cuti panjang atau bila akun diduga dibobol. Pengguna langsung keluar dari semua perangkat dan tidak bisa masuk sampai **Aktifkan lagi**. Peran dan datanya tetap.
+7. **Cabut akses**: untuk guru yang pindah/berhenti. Semua peran staf dicabut.
 
 
 ### Riwayat aktivitas
@@ -180,7 +182,8 @@ Periksa sesekali, terutama bila ada laporan janggal. Kepala sekolah juga bisa me
 
 ### Backup
 - Backup terenkripsi dibuat **otomatis setiap malam** dan disimpan 30 hari. Bila backup gagal, operator menerima email.
-- **Setiap minggu** (sampai salinan otomatis ke Google Drive aktif): minta pengelola teknis mengunduh backup terbaru ke penyimpanan milik sekolah.
+- Salinan backup juga dikirim otomatis ke **Google Drive akun sekolah** setiap malam (folder "Backup Website …"). Jangan hapus atau pindahkan folder itu.
+- Periksa **Sistem → Status backup** seminggu sekali: semua baris harus "Baik". Bila ada "Perlu dicek" atau Anda menerima email "Backup Google Drive bermasalah", hubungi pengelola teknis.
 - Untuk memulihkan dibutuhkan **password backup, `APP_KEY`, dan `BLIND_INDEX_KEY`** dari amplop rahasia sekolah. Tanpa ketiganya, backup tidak bisa dibuka. Cara pemulihan: [12-HOW-TO-RUN](12-HOW-TO-RUN.md) §9.
 
 ---
@@ -204,6 +207,5 @@ Periksa sesekali, terutama bila ada laporan janggal. Kepala sekolah juga bisa me
 Status per 14 Nov 2026. Sampai fitur ini dibuat, pengelola teknis yang mengerjakannya lewat server.
 
 - **Lupa password / reset password** untuk guru dan orang tua.
-- **Status backup** di panel dan salinan otomatis ke Google Drive.
 
 Daftar ini diperbarui saat fiturnya selesai. Progres terkini: [11-PROGRESS](11-PROGRESS.md).

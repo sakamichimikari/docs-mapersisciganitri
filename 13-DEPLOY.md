@@ -138,7 +138,12 @@ MAIL_FROM_NAME="${APP_NAME}"
 
 BACKUP_NAME=sdn110-backup
 BACKUP_ARCHIVE_PASSWORD=...  # acak & panjang, simpan juga di luar server
-BACKUP_DISKS=backups         # tambah ",google" setelah §11 selesai
+BACKUP_DISKS=backups
+
+GOOGLE_DRIVE_CLIENT_ID=      # §11
+GOOGLE_DRIVE_CLIENT_SECRET=
+GOOGLE_DRIVE_REFRESH_TOKEN=
+GOOGLE_DRIVE_FOLDER_ID=
 BACKUP_NOTIFICATION_EMAIL=operator@...
 
 TURNSTILE_SITE_KEY=...       # §10
@@ -206,15 +211,40 @@ php artisan shield:super-admin          # pilih user tersebut
 
 **Turnstile (anti-spam form kontak):** Cloudflare → Turnstile → Add site (domain sekolah, mode *Managed*) → salin Site Key & Secret ke `.env` → `php artisan optimize`.
 
-## 11. Backup ke Google Drive (🛠)
+## 11. Backup ke Google Drive (👤 + 🛠)
 
-Backup harian sudah berjalan ke disk hosting (`storage/app/private/backups`). Untuk salinan di luar server (docs 06 §4):
+Backup harian terenkripsi dibuat di server (`storage/app/private/backups`, pukul 01.30). Pukul 02.15 aplikasi mengirim zip terbaru ke **Google Drive akun sekolah** dan menghapus salinan Drive yang lebih tua dari 30 hari. Bila salinan Drive lebih tua dari 26 jam, operator dikirimi email. Statusnya terlihat di panel: **Sistem → Status backup**.
 
-1. Pasang adapter Google Drive di komputer lokal lalu commit (contoh: `composer require masbug/flysystem-google-drive-ext`) dan tambahkan disk `google` di `config/filesystems.php` sesuai dokumentasi paket.
-2. Buat OAuth client di Google Cloud Console memakai **akun Google sekolah**. Batasi ke satu folder, misalnya "Backup Website Sekolah".
-3. Isi kredensial di `.env`, ubah `BACKUP_DISKS=backups,google`, deploy (§14), lalu uji dengan `php artisan backup:run`.
+Aplikasi hanya meminta izin `drive.file`: ia hanya bisa melihat file yang ia buat sendiri, bukan isi Drive sekolah lainnya.
 
-> Langkah ini **belum terpasang di kode** (keputusan fokus lokal). Sampai selesai, unduh manual file backup terbaru ke penyimpanan sekolah tiap minggu.
+**A. Buat kredensial (👤 dengan akun Google sekolah, sekali saja)**
+1. Buka [console.cloud.google.com](https://console.cloud.google.com) dengan **akun Google sekolah** → buat project, mis. `website-sekolah`.
+2. **APIs & Services → Library** → cari **Google Drive API** → *Enable*.
+3. **APIs & Services → OAuth consent screen** (atau *Google Auth Platform*): tipe **External**, isi nama aplikasi dan email sekolah. Tambahkan scope `.../auth/drive.file`.
+4. ⚠️ Ubah *Publishing status* ke **In production**. Bila tetap *Testing*, izin kedaluwarsa setiap 7 hari dan backup berhenti. Scope `drive.file` tidak memerlukan verifikasi Google.
+5. **Credentials → Create credentials → OAuth client ID** → tipe **Desktop app**. Salin *Client ID* dan *Client secret*.
+
+**B. Sambungkan di server (🛠 via SSH)**
+```bash
+cd ~/app
+nano .env    # isi GOOGLE_DRIVE_CLIENT_ID= dan GOOGLE_DRIVE_CLIENT_SECRET=
+php artisan optimize:clear
+php artisan backup:google-auth
+```
+Perintah itu menampilkan alamat persetujuan Google. Buka di browser, **masuk dengan akun Google sekolah**, setujui. Browser lalu membuka halaman `127.0.0.1` yang gagal dimuat (normal): salin nilai `code=` dari alamat browser dan tempel ke terminal. Perintah membuat folder "Backup Website …" di Drive sekolah dan menampilkan dua baris untuk `.env`:
+```ini
+GOOGLE_DRIVE_REFRESH_TOKEN=...
+GOOGLE_DRIVE_FOLDER_ID=...
+```
+Tempel ke `.env`, lalu:
+```bash
+php artisan optimize
+php artisan backup:run && php artisan backup:offsite   # uji: zip baru muncul di folder Drive
+```
+
+⚠️ `GOOGLE_DRIVE_REFRESH_TOKEN` setara kunci folder backup: simpan hanya di `.env` (dan salinannya di tempat rahasia §1 no. 6). Bila bocor: Google Account sekolah → *Security → Third-party access* → cabut akses aplikasi, lalu ulangi langkah B.
+
+> Zip di Drive tetap terenkripsi; tanpa `BACKUP_ARCHIVE_PASSWORD` isinya tidak bisa dibuka.
 
 ## 12. Jadwal otomatis (cron) (🛠 di cPanel)
 
@@ -250,7 +280,7 @@ Cek: `https://domain/.env` dan `https://domain/../composer.json` harus **404/403
 - [ ] Email undangan & kode OTP terkirim dari `no-reply@...`, lolos SPF/DKIM (lihat "Show original" di Gmail)
 - [ ] `curl -I https://domain/admin/login` → ada `Cache-Control: no-store`, `X-Frame-Options: DENY`
 - [ ] Coba login salah 10× dari HP lain → akun terkunci 15 menit + email pemberitahuan
-- [ ] `php artisan backup:run` lalu `php artisan backup:list` → sehat
+- [ ] `php artisan backup:run` lalu `php artisan backup:offsite` → zip muncul di folder Google Drive sekolah; panel **Sistem → Status backup** semua "Baik"
 - [ ] **Uji pemulihan** backup di komputer lain ([12-HOW-TO-RUN](12-HOW-TO-RUN.md) §9) dengan `APP_KEY` & `BLIND_INDEX_KEY` dari tempat rahasia
 - [ ] [SSL Labs](https://www.ssllabs.com/ssltest/) nilai A, [securityheaders.com](https://securityheaders.com) minimal A
 - [ ] Di HP: buka `/admin` → "Tambahkan ke layar utama" → tampil seperti aplikasi
