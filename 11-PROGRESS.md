@@ -7,7 +7,7 @@
 
 | Item | Status |
 |------|--------|
-| Fase aktif | Fase 2 selesai untuk lokal. Berikutnya **Fase 3: Akademik inti** |
+| Fase aktif | **Fase 3: Akademik inti** (otonom, fokus lokal) |
 | Terakhir diperbarui | 14 Nov 2026 |
 | Blocker | Tidak ada untuk development lokal. Data 🔴 dari sekolah baru dibutuhkan untuk Fase 2 & deploy ([10-DATA-REQUEST-SEKOLAH](10-DATA-REQUEST-SEKOLAH.md)) |
 | Langkah berikutnya | Review user atas Fase 2 (lihat "Perlu review user"), lalu Fase 3 |
@@ -18,7 +18,7 @@
 | 0. Diskusi & desain | 🟡 Dokumen selesai. Menunggu data sekolah, mockup, daftar domain & Brevo |
 | 1. Fondasi | ✅ Selesai untuk lokal (langkah 3–7). Hanya **deploy** (langkah 8) yang ditunda |
 | 2. Website publik + CMS | ✅ Selesai untuk lokal (14 Nov 2026). Menunggu data asli sekolah (logo, warna, foto, kepsek) |
-| 3. Akademik inti | ⬜ Belum |
+| 3. Akademik inti | 🟡 Berjalan (3a selesai) |
 | 4. Go-live v1 | ⬜ Belum |
 | 5. v1.1 | ⬜ Belum |
 
@@ -42,6 +42,14 @@
 - [x] 2c. SEO (meta/OG, sitemap, robots), data contoh, test (96 test lulus)
 - [ ] Galeri, prestasi, ekskul, unduhan dokumen (P1 → Fase 5)
 
+### Fase 3: Akademik inti (dikerjakan 14 Nov 2026)
+- [x] 3a. Data induk (tahun ajaran, semester, mapel, kelas, penugasan mengajar), siswa & wali (NIK terenkripsi + blind index, ULID), pembatasan data per guru/ortu
+- [ ] 3b. Import Excel Dapodik (pratinjau → konfirmasi)
+- [ ] 3c. Absensi harian + rekap
+- [ ] 3d. Input nilai + rilis ke ortu
+- [ ] 3e. Portal ortu: undangan, aktivasi, lihat anak/absensi/nilai
+- [ ] 3f. Pengajuan perubahan data ortu → verifikasi wali kelas → persetujuan operator
+
 ## Perlu review user
 Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dicek; semuanya mudah diubah.
 - **Warna sementara**: merah `#B3261E` + biru tua `#1F2A44` (mengikuti merah-putih seragam SD). Ganti dengan warna resmi sekolah bila ada (cukup ubah token di `resources/css/app.css` dan `Color::hex()` di panel provider).
@@ -54,6 +62,8 @@ Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dic
 - **Koordinat peta** (-6.8908, 107.5619) berasal dari satu sumber agregator; cek di Google Maps.
 - **Tag berita** tidak dibuat (cukup kategori) untuk menyederhanakan CMS.
 - **Gambar**: diperkecil di browser saat unggah (maks lebar 1600–2000 px); konversi WebP otomatis di server belum dibuat.
+- **Operator = Super Admin**: dokumen menyebut "operator" yang menyetujui perubahan data & mengelola data akademik; tidak dibuat role terpisah, memakai Super Admin (bisa ditambah role "operator" nanti lewat menu Role).
+- **Guru wali kelas & guru mapel hanya bisa MELIHAT data siswa** (tidak mengubah); perubahan data lewat operator atau pengajuan ortu.
 - **Tampilan HP**: dicek lewat screenshot Chrome headless; pengecekan di Chrome asli pada ukuran HP belum bisa (jendela tidak bisa diperkecil oleh ekstensi). Mohon dicek manual di HP.
 
 ## Log
