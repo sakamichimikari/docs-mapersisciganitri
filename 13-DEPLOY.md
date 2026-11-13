@@ -113,7 +113,6 @@ APP_LOCALE=id
 APP_FAKER_LOCALE=id_ID
 
 LOG_LEVEL=warning
-TRUSTED_PROXIES=cloudflare
 
 DB_CONNECTION=mysql
 DB_HOST=localhost
@@ -295,7 +294,7 @@ Skrip `scripts/deploy.sh` menyalakan mode pemeliharaan, menarik kode, memasang d
 | Tampilan tanpa gaya / "Vite manifest not found" | Folder `public/build` belum diunggah (§9) |
 | Panel admin tanpa gaya | `php artisan filament:assets && php artisan optimize` |
 | OTP tidak sampai / masuk spam | Cek status domain di Brevo, catatan SPF/DKIM/DMARC, dan kuota harian Brevo |
-| Semua orang ikut terkunci bersamaan | `TRUSTED_PROXIES=cloudflare` belum diisi, sehingga semua terlihat dari IP Cloudflare |
+| Semua orang ikut terkunci bersamaan / IP di Riwayat aktivitas selalu IP Cloudflare | Daftar IP Cloudflare di `bootstrap/cloudflare-ips.php` sudah usang (cocokkan dengan cloudflare.com/ips lalu deploy ulang), atau domain tidak lewat proxy Cloudflare (awan oranye). Proxy Cloudflare dipercaya otomatis, tidak ada pengaturan `.env` (SEC-03) |
 | Undangan tidak terkirim | Cron belum aktif (§12) atau kuota 200/hari sudah habis (dilanjutkan besok) |
 | Perubahan `.env` tidak terbaca | `php artisan optimize:clear && php artisan optimize` |
 | Gambar unggahan tidak tampil | `php artisan storage:link` |
