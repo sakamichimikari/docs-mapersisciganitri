@@ -9,6 +9,23 @@ Progres proyek secara keseluruhan (fase, blocker, langkah berikutnya, cara lanju
 
 ## [Unreleased]
 
+### Keamanan (audit 14 Nov 2026, Gelombang 1; rujukan ID: [security-reports/REPORT-2026-11-14.md](security-reports/REPORT-2026-11-14.md))
+- **SEC-01 (CRITICAL)**: panel `ortu` sekarang punya provider TOTP (`AppAuthentication` + kode pemulihan) dan middleware `EnsureSuperAdminHasAppAuthentication`. Sebelumnya Super Admin ber-TOTP yang juga ber-role `ortu` bisa login lewat `/ortu/login` hanya dengan password, lalu sesinya berlaku di `/admin` (guard dan sesi dipakai bersama). Test lama `test_only_admin_panel_offers_app_authentication…` yang mengunci desain rentan itu diganti `test_both_panels_offer_app_authentication…`.
+- **SEC-02 (HIGH)**: URL tombol slide beranda hanya boleh `/path` atau `https://…` (`App\Support\SafeUrl`): validasi form + mutator model `Slide::ctaUrl` + sanitasi saat render di `carousel.blade.php`. Menutup stored XSS `javascript:` dan open redirect `//host`.
+- **SEC-03 (HIGH)**: `trustProxies` (hanya rentang Cloudflare, header `X-Forwarded-For` dan `X-Forwarded-Proto`) dipasang **tanpa syarat** di `bootstrap/app.php`. Sebelumnya bergantung `env('TRUSTED_PROXIES')` yang selalu null karena `.env` belum dimuat. Env `TRUSTED_PROXIES` tidak dipakai lagi (boleh dihapus dari `.env` produksi dan 13-DEPLOY §7). `X-Forwarded-Host/Prefix/Port` sengaja tidak dipercaya.
+- **SEC-04 (HIGH)**: checkbox "Ingat saya" bawaan Laravel diganti field tersembunyi yang tidak di-dehydrate (`Login::getRememberFormComponent`), jadi tidak ada lagi cookie recaller 400 hari yang melewati MFA dan kebijakan perangkat tepercaya.
+- **SEC-05 (HIGH)**: "Keluarkan sesi" dan "Keluar dari semua perangkat lain" juga merotasi `remember_token`.
+- **SEC-07 (HIGH)**: aksi "Cabut akses portal" dan "Lepas" wali di relation manager sekarang butuh izin `RevokePortal:Guardian` (default hanya Super Admin lewat `Gate::before`, pola sama dengan `Promote:Student`). Sebelumnya guru mapel mana pun yang bisa melihat siswa bisa mencabut akses ortu. Memenuhi sebagian SEC-41.
+- **SEC-08**: `backup:run` ditolak di produksi bila `BACKUP_ARCHIVE_PASSWORD` kosong (listener `CommandStarting` di `AppServiceProvider`). Off-site backup (Google Drive) tetap belum ada.
+- **SEC-09**: `SecurityHeaders` dipasang di middleware kedua panel Filament (route panel tidak lewat grup `web`), jadi `/admin` dan `/ortu` ikut mendapat `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, dan HSTS.
+- **SEC-15**: `RequestDataChange::history()/student()/guardian()` diberi `#[Unexposed]` (tidak bisa dipanggil dari browser lewat `$wire`), dan `ChangeRequest` punya `$hidden = ['payload','attachment']`.
+- **SEC-25**: Turnstile fail-closed di produksi bila secret kosong; token kosong ditolak tanpa memanggil Cloudflare; verifikasi gagal dihitung terpisah (`ContactForm::MAX_FAILED_VERIFICATIONS = 10` per 10 menit per IP).
+- **SEC-26**: `model:prune` sekarang mencakup `ContactMessage` (retensi 1 tahun yang dijanjikan di kebijakan privasi).
+- **SEC-37**: `DB::prohibitDestructiveCommands()` di produksi.
+- **SEC-39**: `DemoAcademicSeeder` dan `DemoContentSeeder` menolak jalan di luar `local`/`testing` (403).
+- Test baru: `tests/Feature/Auth/HardeningWave1Test.php` (30 test; test SEC-15 sudah dibuktikan gagal bila perbaikannya dilepas). Total suite: 195 lulus.
+- **Belum dikerjakan**: Gelombang 2 (butuh keputusan, mis. SEC-06 alur ganti email, SEC-10 CSP) dan Gelombang 3 (hardening). Lihat laporan.
+
 ### Ditambahkan
 - **Fase 5a**: rekap nilai per kelas per semester (halaman Rekap nilai) + unduh Excel rekap absensi & nilai (konfirmasi identitas, audit `attendance.exported`/`score.exported`, aman dari formula injection). `App\Academic\Recaps`, `App\Support\SpreadsheetExport`.
 - **Fase 5b**: wizard Kenaikan kelas (`App\Academic\Promotion`, halaman `PromoteStudents`, izin `Promote:Student`); jadwal bulanan `cabut-akses-ortu-alumni`.

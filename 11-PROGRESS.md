@@ -87,6 +87,18 @@ Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dic
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
 
+### 14 Nov 2026 (12) · mughny18 (Windows, XAMPP) + Claude Code: audit keamanan + perbaikan Gelombang 1
+**Dikerjakan**
+- Audit keamanan menyeluruh (4 bidang paralel + verifikasi ulang): laporan lengkap di [security-reports/REPORT-2026-11-14.md](security-reports/REPORT-2026-11-14.md). Verdict: **BLOCKED untuk go-live** (1 CRITICAL, 7 HIGH, 23 MEDIUM, 20 LOW).
+- Perbaikan **Gelombang 1** di app (daftar rinci per SEC-ID ada di [14-CHANGELOG.md](14-CHANGELOG.md) bagian Keamanan): SEC-01 (TOTP juga di panel ortu), 02 (URL slide aman), 03 (trusted proxy Cloudflare tanpa `env()`), 04–05 (tanpa "Ingat saya", rotasi `remember_token`), 07 (izin `RevokePortal:Guardian`), 08 (backup tanpa password ditolak), 09 (header di kedua panel), 15 (history Livewire tidak terekspos), 25 (Turnstile fail-closed), 26 (prune pesan kontak), 37, 39.
+- Test baru `HardeningWave1Test` (30), suite 195 lulus. Perubahan **belum di-commit** di repo app.
+**Keputusan / catatan untuk session lain**
+- `TRUSTED_PROXIES` di `.env` dan [13-DEPLOY](13-DEPLOY.md) §7 sudah tidak berpengaruh: koreksi dokumennya (tidak saya ubah).
+- Izin `RevokePortal:Guardian` belum ada di seeder/Shield; default hanya Super Admin. Mau diberikan ke operator? Itu keputusan user.
+- 04/05: SEC-01 menambah TOTP di panel ortu, jadi orang tua juga bisa mengaktifkan TOTP dari profil (opsional). Sesuaikan 04 bila perlu.
+**Berikutnya**
+- Gelombang 2 (perlu keputusan user): SEC-06 ganti email, SEC-10 CSP, SEC-18 scope staf-vs-ortu, SEC-19 strict authorization, SEC-42 pemisahan verifikasi/persetujuan, SEC-48 halaman publik tanpa sesi. Lalu Gelombang 3 (hardening, CI, rotasi kunci, off-site backup).
+
 ### 14 Nov 2026 (11) · mughny18 (Windows, XAMPP) + Claude Code: Fase 5 (v1.1)
 **Dikerjakan**
 - 5a: `Recaps` + `SpreadsheetExport`; tombol **Unduh Excel** di Rekap absensi dan halaman baru **Rekap nilai**. Celah yang dicegah: method ekspor dibuat `protected` agar tidak bisa dipanggil langsung dari browser tanpa konfirmasi identitas (ada test-nya).
