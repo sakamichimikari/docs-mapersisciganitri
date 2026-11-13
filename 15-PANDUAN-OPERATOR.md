@@ -24,9 +24,8 @@ Panduan untuk **operator sekolah** (pemegang akun Super Admin) dan **guru** yang
 ### Masuk
 1. Buka `/admin`, isi email dan password.
 2. Masukkan **kode verifikasi**:
-   - **Guru**: kode 6 angka dikirim ke email, berlaku 5 menit. Tidak masuk? Tunggu 60 detik lalu tekan *Kirim ulang* (maks. 5 kali per jam). Periksa juga folder Spam.
-   - **Operator (Super Admin)**: kode dari **aplikasi authenticator** di HP (Google Authenticator, Microsoft Authenticator, atau sejenisnya). Saat pertama kali masuk, panel meminta Anda memasang aplikasi ini dan **tidak bisa dilewati**.
-3. Setelah memasang authenticator, Anda diberi **kode pemulihan**. Cetak atau tulis di kertas, simpan di tempat terkunci (bersama amplop rahasia sekolah). Kode ini satu-satunya cara masuk bila HP hilang.
+   - Kode 6 angka dikirim ke email, berlaku 5 menit. Tidak masuk? Tunggu 60 detik lalu tekan *Kirim ulang* (maks. 5 kali per jam). Periksa juga folder Spam.
+   - **Operator (Super Admin)** juga memakai kode dari email. Karena itu **email operator adalah kunci seluruh sistem**: pakai email milik sekolah, aktifkan verifikasi 2 langkah di akun email tersebut, dan jangan pernah membagikan password email. Setiap kali Super Admin masuk, email pemberitahuan dikirim; bila Anda menerima pemberitahuan padahal tidak sedang masuk, segera ganti password dan lapor (§9).
 
 ### "Ingat perangkat ini"
 Centang saat masuk di komputer/HP pribadi agar tidak diminta kode setiap hari: guru 7 hari, orang tua 30 hari. **Super Admin selalu diminta kode.** Jangan dicentang di komputer umum atau warnet.
@@ -194,7 +193,7 @@ Periksa sesekali, terutama bila ada laporan janggal. Kepala sekolah juga bisa me
 |---------|----------------|
 | Kode verifikasi email tidak datang | Tunggu 1 menit, cek folder Spam, tekan *Kirim ulang*. Bila banyak guru mengalami hal sama di hari yang sama, kemungkinan kuota email harian habis: hubungi pengelola teknis |
 | Akun terkunci | Tunggu 15 menit lalu coba lagi dengan hati-hati. Operator bisa membuka lebih cepat lewat **Sistem → Pengguna** → ⋮ → **Buka kunci**, hanya bila yakin itu pemiliknya sendiri yang salah ketik. Bila Anda **tidak** sedang mencoba masuk tetapi menerima email "akun terkunci", segera ganti password dan lapor operator |
-| HP dengan authenticator hilang (operator) | Masuk memakai **kode pemulihan** dari kertas, lalu pasang ulang authenticator di HP baru dan cetak kode pemulihan baru |
+| Email operator tidak bisa dibuka / diduga dibobol | Segera pulihkan akun email lewat penyedia email (Gmail: "Lupa sandi"), ganti password email, lalu lapor ke pengelola teknis. Selama email belum aman, jangan masuk ke panel |
 | Lupa password | Belum ada tombol "lupa password" (lihat §10). Operator: **Sistem → Pengguna** → ⋮ → **Atur password baru**, lalu sampaikan langsung kepada yang bersangkutan |
 | Guru pindah/berhenti | Hari itu juga: **Sistem → Pengguna** → ⋮ → **Cabut akses** (perannya dicabut dan ia langsung keluar dari semua perangkat; data absensi/nilai yang pernah ia isi tetap ada). Lalu ganti wali kelas dan guru pengajar di menu **Kelas** |
 | Curiga akun dibobol, data bocor, atau website berubah sendiri | Jangan dihapus atau diperbaiki sendiri dulu. Catat waktu dan apa yang terlihat (screenshot), segera hubungi kepala sekolah dan pengelola teknis. Prosedur insiden: [08-SECURITY-THREAT-MODEL](08-SECURITY-THREAT-MODEL.md) §7 |

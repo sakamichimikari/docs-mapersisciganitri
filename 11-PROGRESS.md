@@ -87,6 +87,12 @@ Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dic
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
 
+### 14 Nov 2026 (15) · mughny18 + Claude Code: keputusan login Super Admin
+- **Keputusan user:** Super Admin masuk dengan **OTP email saja**, tanpa aplikasi authenticator (pilihan "boleh aplikasi lain" dan "hapus authenticator untuk semua" ditolak).
+- Risiko: siapa pun yang menguasai email operator menguasai seluruh sistem. Kompensasi yang diusulkan: email pemberitahuan tiap login Super Admin, tanpa "ingat perangkat", sudo mode tetap, email Super Admin wajib milik sekolah dengan 2FA aktif (13-DEPLOY §10, panduan §1).
+- Kode: dikerjakan session security (wilayah auth). Dokumen 04/13/15 sudah disesuaikan; 05/06/08 oleh session security. `app/CLAUDE.md` diperbarui setelah kode masuk.
+
+
 ### 14 Nov 2026 (14) · mughny18 (Windows, XAMPP) + Claude Code: backup Google Drive + nonaktifkan akun
 **Dikerjakan**
 - Backup off-site ke Google Drive sekolah (app `5c3d68f`): uploader ringan tanpa paket Google besar, izin hanya `drive.file`, halaman Status backup, email peringatan. Langkah pemasangan di [13-DEPLOY](13-DEPLOY.md) §11.

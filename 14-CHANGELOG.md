@@ -9,6 +9,9 @@ Progres proyek secara keseluruhan (fase, blocker, langkah berikutnya, cara lanju
 
 ## [Unreleased]
 
+### Diubah (keputusan user 14 Nov 2026)
+- **Super Admin tidak memakai aplikasi authenticator (Google Authenticator dll.), cukup OTP email.** Mengganti keputusan 06 §2 "TOTP wajib Super Admin". Perubahan kode dikerjakan session security (beserta kompensasi risikonya); dokumen 04, 13, 15 sudah disesuaikan.
+
 ### Ditambahkan (14 Nov 2026, setelah audit)
 - **Backup off-site ke Google Drive sekolah** (sisa SEC-08, docs 06 §4): `App\Backup\GoogleDriveClient` (REST ringan, tanpa google/apiclient; scope `drive.file`; unggah resumable per 8 MB) + `App\Backup\OffsiteBackup` (kirim zip terbaru 02:15, hapus salinan Drive > 30 hari, status di file, email peringatan bila > 26 jam). Perintah `backup:google-auth` dan `backup:offsite`. Halaman **Sistem → Status backup**. Langkah pemasangan: [13-DEPLOY](13-DEPLOY.md) §11.
 - Menu Pengguna: aksi **Nonaktifkan / Aktifkan lagi** (status akun SEC-44 dari Gelombang 2a).

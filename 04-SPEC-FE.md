@@ -37,8 +37,8 @@ resources/views/
 - **Widget dashboard "Kuota email hari ini"** (Super Admin/operator): terpakai vs batas harian, porsi yang dicadangkan untuk OTP, dan peringatan saat ≥ 80%.
 - **Halaman auth & keamanan akun** (kustom, sebagian di atas komponen MFA Filament; logika di 05 §1a):
   - **Tantangan MFA**: input kode 6 digit, tombol "Kirim ulang" dengan hitung mundur 60 detik, dan centang "Ingat perangkat ini" (tidak dicentang secara default; disembunyikan untuk Super Admin) berisi peringatan "jangan di komputer bersama". Saat akun terkunci, tampilkan pesan dengan waktu buka kunci tanpa membocorkan apakah email terdaftar.
-  - **Setup TOTP wajib** (Super Admin): QR code, verifikasi kode pertama, lalu tampilkan kode pemulihan sekali dengan tombol unduh/cetak. Super Admin tidak bisa keluar dari halaman ini sebelum selesai.
-  - **Akun saya → Keamanan**: ganti password, status MFA, kelola TOTP & kode pemulihan, ganti email (OTP ke email lama + menunggu persetujuan operator).
+  - **Super Admin memakai OTP email** (keputusan user 14 Nov 2026, mengganti "setup TOTP wajib"): tidak ada aplikasi authenticator untuk Super Admin. Kompensasi: email pemberitahuan setiap Super Admin berhasil masuk, tanpa "ingat perangkat", sudo mode tetap.
+  - **Akun saya → Keamanan**: ganti password, status MFA, kelola TOTP & kode pemulihan (opsional, tidak untuk Super Admin), ganti email (OTP ke email lama + menunggu persetujuan operator).
   - **Akun saya → Sesi saya**: daftar sesi aktif dan perangkat tepercaya (perangkat/browser, IP kasar, terakhir aktif, kedaluwarsa), tombol "Cabut" per item, dan "Keluar dari semua perangkat lain".
   - **Modal konfirmasi ulang (sudo mode)**: muncul sebelum aksi sensitif (ubah role/permission, hapus siswa, ekspor data siswa, lihat NIK utuh). Meminta password + kode MFA dan berlaku 10 menit. Dipakai sebagai aksi Filament yang bisa digunakan ulang.
 - Menu dan aksi otomatis tersembunyi sesuai permission (Filament Shield + Policy). Penegakan aksesnya tetap di Policy backend.
@@ -62,5 +62,5 @@ resources/views/
 ## 6. Pengujian
 - Pest + `livewire/livewire` testing untuk halaman absensi, input nilai, dan form perubahan data.
 - Test akses panel: ortu tidak bisa membuka `/admin`, guru tidak bisa membuka `/ortu` (kecuali punya role ortu juga).
-- Test UI keamanan: Super Admin tanpa TOTP selalu diarahkan ke setup; tombol kirim ulang terkunci 60 detik; centang "ingat perangkat" tidak muncul untuk Super Admin; aksi sensitif tanpa konfirmasi ulang ditolak; mencabut perangkat dari "Sesi saya" memaksa MFA lagi di perangkat itu.
+- Test UI keamanan: Super Admin selalu ditantang OTP email (tidak ada setup TOTP); tombol kirim ulang terkunci 60 detik; centang "ingat perangkat" tidak muncul untuk Super Admin; aksi sensitif tanpa konfirmasi ulang ditolak; mencabut perangkat dari "Sesi saya" memaksa MFA lagi di perangkat itu.
 - Cek aksesibilitas halaman publik (Lighthouse/axe) sebelum rilis.

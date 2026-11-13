@@ -200,7 +200,7 @@ php artisan optimize
 php artisan filament:optimize
 ```
 
-Buat **Super Admin pertama**, sebaiknya akun operator sekolah, bukan developer:
+Buat **Super Admin pertama**, sebaiknya akun operator sekolah, bukan developer. Super Admin masuk dengan **OTP email** (tanpa aplikasi authenticator), jadi email itu menjadi kunci seluruh sistem: pakai email **milik sekolah** yang 2FA-nya aktif, jangan email pribadi yang dipakai bersama:
 
 ```bash
 php artisan make:filament-user          # isi nama, email sekolah, password kuat
@@ -276,7 +276,7 @@ Cek: `https://domain/.env` dan `https://domain/../composer.json` harus **404/403
 ## 14. Uji sebelum diumumkan (🛠 + 👤)
 
 - [ ] Website publik tampil, gambar muncul, form kontak terkirim (cek menu Pesan)
-- [ ] `/admin/login`: login Super Admin → OTP email masuk ke inbox (bukan spam) → diminta memasang aplikasi authenticator → simpan **kode pemulihan**
+- [ ] `/admin/login`: login Super Admin → OTP email masuk ke inbox (bukan spam) → masuk; email pemberitahuan "Super Admin masuk" juga diterima
 - [ ] Email undangan & kode OTP terkirim dari `no-reply@...`, lolos SPF/DKIM (lihat "Show original" di Gmail)
 - [ ] `curl -I https://domain/admin/login` → ada `Cache-Control: no-store`, `X-Frame-Options: DENY`
 - [ ] Coba login salah 10× dari HP lain → akun terkunci 15 menit + email pemberitahuan
