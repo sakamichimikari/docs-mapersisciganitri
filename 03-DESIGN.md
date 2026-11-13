@@ -73,6 +73,26 @@
 - **Panel admin & ortu:** tema Filament yang disesuaikan dengan warna dan logo sekolah. Portal ortu memakai navigasi atas dan font besar.
 - **Mode gelap:** bawaan Filament untuk panel; website publik terang saja.
 
+## 3a. Prinsip UI: tidak terasa "buatan AI" (arahan user, 14 Nov 2026) ⚠️ WAJIB
+UI harus **ramah, tidak kaku, dan tidak terlihat seperti buatan AI**. Berlaku untuk website publik, panel admin/guru, portal ortu, dan semua teks (label, pesan error, email).
+
+**Lakukan:**
+- Pakai identitas sekolah sendiri: logo, warna seragam/logo, **foto asli** gedung dan kegiatan. Tampilan harus terasa "ini SDN 110", bukan template.
+- Bahasa Indonesia yang wajar dan hangat, seperti guru bicara ke wali murid: sapaan "Bapak/Ibu", kalimat pendek, tanpa jargon ("Simpan absensi", bukan "Submit data kehadiran").
+- Hierarki jelas: satu hal penting per layar. Tombol utama besar dan mudah dijangkau jempol di HP.
+- Pesan kosong/error yang membantu: "Belum ada pengumuman minggu ini", bukan "No records found".
+- Detail kecil yang manusiawi: tanggal dalam format Indonesia (Senin, 17 November 2026), nama hari/kelas yang dikenal sekolah ("Kelas 4A"), ilustrasi/ikon yang sederhana dan konsisten.
+- Panel Filament: atur warna, logo, font, dan label menu berbahasa Indonesia; kelompokkan menu sesuai cara kerja sekolah (lihat sitemap §1), bukan sesuai nama tabel database.
+
+**Hindari (ciri khas UI "AI"):**
+- Gradasi ungu/biru/indigo, efek kaca (glassmorphism), glow neon, latar blob abstrak.
+- Hero generik ("Selamat datang di masa depan pendidikan…"), deretan 3 kartu fitur identik dengan ikon, dan statistik bombastis.
+- Emoji di judul/tombol, ilustrasi orang 3D/stok generik, foto stok anak berseragam asing.
+- Semua elemen terlalu membulat dan bayangan tebal; animasi berlebihan.
+- Teks yang terlalu formal/kaku hasil terjemahan ("Silakan melakukan proses autentikasi").
+
+**Cara kerja:** sebelum membuat UI, developer/AI memuat skill desain frontend dan meninjau hasilnya terhadap daftar di atas. Mockup beranda + 1 layar panel ditunjukkan ke user dulu sebelum layar lain dibuat.
+
 ## 4. Design tokens (draft)
 ```
 --color-primary-*   (skala 50–950 dari warna sekolah)
