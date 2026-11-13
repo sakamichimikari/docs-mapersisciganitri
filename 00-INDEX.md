@@ -18,6 +18,7 @@ Semua pertanyaan terbuka sudah diputuskan (14 Nov 2026), **kecuali data profil s
 | 08 | [THREAT MODEL](08-SECURITY-THREAT-MODEL.md) | Review silang celah dokumen, model ancaman, hardening, skenario uji, prosedur insiden |
 | 09 | [OPEN QUESTIONS](09-OPEN-QUESTIONS.md) | Daftar pertanyaan + jawaban, untuk handoff antar sesi |
 | 10 | [DATA REQUEST](10-DATA-REQUEST-SEKOLAH.md) | Daftar data yang perlu diminta ke sekolah, siap dikirim |
+| 11 | [PROGRESS](11-PROGRESS.md) | **Status & log progres**, langkah berikutnya, cara lanjut di device lain. Baca ini dulu saat melanjutkan pekerjaan |
 
 ## Profil sekolah (hasil cek internet, 14 Nov 2026)
 
