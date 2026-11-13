@@ -10,13 +10,13 @@
 | Fase aktif | **Fase 1: Fondasi** (fokus development lokal; urusan non-teknis ke sekolah ditunda) |
 | Terakhir diperbarui | 14 Nov 2026 |
 | Blocker | Tidak ada untuk development lokal. Data 🔴 dari sekolah baru dibutuhkan untuk Fase 2 & deploy ([10-DATA-REQUEST-SEKOLAH](10-DATA-REQUEST-SEKOLAH.md)) |
-| Langkah berikutnya | Langkah 6d: sudo mode (05 §1a) |
+| Langkah berikutnya | Langkah 7: audit log + backup otomatis |
 
 ### Progres per fase ([07-ROADMAP](07-ROADMAP.md))
 | Fase | Status |
 |------|--------|
 | 0. Diskusi & desain | 🟡 Dokumen selesai. Menunggu data sekolah, mockup, daftar domain & Brevo |
-| 1. Fondasi | 🟡 Kerangka + 2 panel ✅, spike & MFA dasar ✅, akses panel + RBAC ✅. Lapisan auth kustom, audit log, backup, deploy **belum** |
+| 1. Fondasi | 🟡 ~75%. Kerangka + 2 panel ✅, MFA ✅, akses panel + RBAC ✅, lapisan auth kustom (6a–6d) ✅. Audit log, backup, deploy **belum** |
 | 2. Website publik + CMS | ⬜ Belum |
 | 3. Akademik inti | ⬜ Belum |
 | 4. Go-live v1 | ⬜ Belum |
@@ -28,17 +28,27 @@
 3. [x] **Spike MFA Filament v4** + MFA dasar di kedua panel (14 Nov 2026). Hasil: provider bawaan dipakai; lihat log dan 05 §1a.
 4. [x] `User` implement `FilamentUser::canAccessPanel()` (admin vs ortu) (14 Nov 2026).
 5. [x] RBAC: spatie/laravel-permission + Filament Shield, seed role bawaan (01 §2) (14 Nov 2026).
-6. [ ] Lapisan auth kustom (05 §1a):
+6. [x] Lapisan auth kustom (05 §1a) (selesai 14 Nov 2026):
    - [x] 6a. OTP email wajib (tidak bisa dimatikan) + TOTP wajib Super Admin (14 Nov 2026)
    - [x] 6b. Batas 5 percobaan per kode, jeda kirim ulang 60 dtk / 5 per jam, kunci akun & IP setelah 10 gagal (14 Nov 2026)
    - [x] 6c. Ingat perangkat (guru 7 hari, ortu 30 hari, Super Admin tidak) + halaman "Perangkat & sesi" (14 Nov 2026)
-   - [ ] 6d. Sudo mode (konfirmasi ulang 10 menit untuk aksi sensitif)
+   - [x] 6d. Sudo mode (konfirmasi ulang 10 menit untuk aksi sensitif) (14 Nov 2026)
 7. [ ] Audit log + backup (spatie/laravel-backup → Google Drive).
 8. [ ] Deploy perdana ke shared hosting.
 
 ## Log
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
+
+### 14 Nov 2026 (6) · mughny18 (Windows, XAMPP) + Claude Code: Fase 1 langkah 6d, sudo mode
+**Dikerjakan**
+- `App\Auth\SudoMode` + halaman **Konfirmasi identitas** (`/{panel}/konfirmasi-identitas`): password + kode (TOTP bila dipakai, selain itu OTP email yang otomatis dikirim), berlaku 10 menit, maks 5 percobaan per 10 menit, lalu kembali ke halaman asal (URL kembali dibatasi ke panel yang sama untuk mencegah open redirect).
+- Berlaku juga untuk Super Admin (sengaja tidak lewat Policy, karena Gate::before Shield melewati semua Policy untuk Super Admin, 08 C4).
+- Dipasang pada Role: membuka halaman buat/ubah role, menyimpan setelah 10 menit habis, dan tombol hapus (satuan & massal). Resource Role dari Shield dipublikasikan ke `app/Filament/Resources/Roles`.
+- Alat pakai ulang untuk Fase 2–3: trait `RequiresSudoMode` (halaman) dan `SudoMode::guard()` (tombol). Cara pakai dicatat di `CLAUDE.md` app.
+- 8 test baru, total 52 test lulus.
+
+**Status langkah 6:** selesai (6a–6d).
 
 ### 14 Nov 2026 (5) · mughny18 (Windows, XAMPP) + Claude Code: Fase 1 langkah 6c, ingat perangkat
 **Dikerjakan**
