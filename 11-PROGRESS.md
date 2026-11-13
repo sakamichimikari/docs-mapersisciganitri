@@ -7,10 +7,10 @@
 
 | Item | Status |
 |------|--------|
-| Fase aktif | **Fase 3: Akademik inti** (otonom, fokus lokal) |
+| Fase aktif | Fase 3 selesai untuk lokal. Berikutnya Fase 4 (go-live) menunggu hosting & data sekolah, atau Fase 5 (v1.1) |
 | Terakhir diperbarui | 14 Nov 2026 |
 | Blocker | Tidak ada untuk development lokal. Data 🔴 dari sekolah baru dibutuhkan untuk Fase 2 & deploy ([10-DATA-REQUEST-SEKOLAH](10-DATA-REQUEST-SEKOLAH.md)) |
-| Langkah berikutnya | Review user atas Fase 2 (lihat "Perlu review user"), lalu Fase 3 |
+| Langkah berikutnya | Review user atas Fase 2–3 (lihat "Perlu review user"), uji di HP, lalu Fase 5 atau persiapan go-live |
 
 ### Progres per fase ([07-ROADMAP](07-ROADMAP.md))
 | Fase | Status |
@@ -18,7 +18,7 @@
 | 0. Diskusi & desain | 🟡 Dokumen selesai. Menunggu data sekolah, mockup, daftar domain & Brevo |
 | 1. Fondasi | ✅ Selesai untuk lokal (langkah 3–7). Hanya **deploy** (langkah 8) yang ditunda |
 | 2. Website publik + CMS | ✅ Selesai untuk lokal (14 Nov 2026). Menunggu data asli sekolah (logo, warna, foto, kepsek) |
-| 3. Akademik inti | 🟡 Berjalan (3a selesai) |
+| 3. Akademik inti | ✅ Selesai untuk lokal (14 Nov 2026), 143 test lulus |
 | 4. Go-live v1 | ⬜ Belum |
 | 5. v1.1 | ⬜ Belum |
 
@@ -44,11 +44,12 @@
 
 ### Fase 3: Akademik inti (dikerjakan 14 Nov 2026)
 - [x] 3a. Data induk (tahun ajaran, semester, mapel, kelas, penugasan mengajar), siswa & wali (NIK terenkripsi + blind index, ULID), pembatasan data per guru/ortu
-- [ ] 3b. Import Excel Dapodik (pratinjau → konfirmasi)
-- [ ] 3c. Absensi harian + rekap
-- [ ] 3d. Input nilai + rilis ke ortu
-- [ ] 3e. Portal ortu: undangan, aktivasi, lihat anak/absensi/nilai
-- [ ] 3f. Pengajuan perubahan data ortu → verifikasi wali kelas → persetujuan operator
+- [x] 3b. Import Excel Dapodik (pratinjau → konfirmasi)
+- [x] 3c. Absensi harian + rekap
+- [x] 3d. Input nilai + rilis ke ortu
+- [x] 3e. Portal ortu: undangan, aktivasi, lihat anak/absensi/nilai
+- [x] 3f. Pengajuan perubahan data ortu → verifikasi wali kelas → persetujuan operator
+- [x] Tampilan HP rasa aplikasi (tab bar, SPA, PWA tanpa cache, beranda ubin) — arahan user 14 Nov 2026
 
 ## Perlu review user
 Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dicek; semuanya mudah diubah.
@@ -64,11 +65,28 @@ Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dic
 - **Gambar**: diperkecil di browser saat unggah (maks lebar 1600–2000 px); konversi WebP otomatis di server belum dibuat.
 - **Operator = Super Admin**: dokumen menyebut "operator" yang menyetujui perubahan data & mengelola data akademik; tidak dibuat role terpisah, memakai Super Admin (bisa ditambah role "operator" nanti lewat menu Role).
 - **Guru wali kelas & guru mapel hanya bisa MELIHAT data siswa** (tidak mengubah); perubahan data lewat operator atau pengajuan ortu.
+- **Format ekspor Dapodik belum diverifikasi** dengan file asli: importer mengenali kolom dari judulnya; bila tidak cocok, pakai templat dari halaman Impor. Mohon coba dengan file ekspor Dapodik asli.
+- **Undangan ortu**: kode 8 karakter dicetak dan dibagikan wali kelas + tautan email; batas 200 email/hari. Wali tanpa email belum bisa diundang.
+- **Ikon aplikasi (PWA)** sementara: lingkaran merah "110"; ganti dengan logo sekolah (`public/icons/`).
+- **Tampilan HP panel admin belum terverifikasi visual di browser** (screenshot Chrome gagal karena tab tidak aktif). Mohon cek di HP: Chrome → "Tambahkan ke layar utama".
 - **Tampilan HP**: dicek lewat screenshot Chrome headless; pengecekan di Chrome asli pada ukuran HP belum bisa (jendela tidak bisa diperkecil oleh ekstensi). Mohon dicek manual di HP.
 
 ## Log
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
+
+### 14 Nov 2026 (9) · mughny18 (Windows, XAMPP) + Claude Code: Fase 3 akademik inti + tampilan HP
+**Dikerjakan**
+- 3a data induk akademik + siswa/wali (NIK terenkripsi, blind index, ULID) + pembatasan data per guru/ortu.
+- 3b impor Excel Dapodik/templat dengan pratinjau. 3c absensi harian (HP) + rekap. 3d input nilai + rilis. 3e undangan, aktivasi, portal ortu. 3f pengajuan perubahan data + ekspor Dapodik.
+- Arahan user di tengah pengerjaan: panel di HP harus terasa seperti aplikasi → tab bar bawah per role, SPA, PWA (tanpa cache), beranda ubin aksi cepat, CSS mobile.
+- 143 test lulus.
+
+**Bug yang ditemukan & diperbaiki**
+- `SudoMode::guard` hanya memeriksa saat aksi dijalankan; isi modal "Tampilkan NIK" bisa tampil tanpa konfirmasi. Kini juga diperiksa saat modal dibuka.
+- Closure Filament dengan parameter `$q` menerima Builder kosong (500) — termasuk filter Agenda dari Fase 2. Semua diganti `$query`.
+- Cast `date` menyimpan `Y-m-d 00:00:00` sehingga absensi tak terbaca di SQLite; kini disimpan `Y-m-d`.
+- Verifikasi pengajuan semula bisa dilakukan guru yang sekadar mengajar di kelas anak; kini hanya wali kelas anak tersebut.
 
 ### 14 Nov 2026 (8) · mughny18 (Windows, XAMPP) + Claude Code: Fase 2, website publik + CMS
 **Dikerjakan**
