@@ -37,12 +37,16 @@ Backup harian (zip terenkripsi) ──> disk hosting + Google Drive akun sekolah
 
 ## 2. Pilih & beli hosting (👤 + 🛠)
 
+**Rekomendasi: DomaiNesia paket Nimbus Go, server Jakarta** (± Rp32.000/bulan, garansi uang kembali 30 hari). Alasan, biaya, dan penyedia lain yang dicek ada di [02-STACK §2a](02-STACK.md#2a-rekomendasi-penyedia-dicek-di-situs-penyedia-14-nov-2026-belum-dibeli). Sebelum membayar, tanyakan ke CS: PHP 8.3, Composer lewat SSH, dan cron tiap 1 menit.
+
+Manfaatkan masa garansi sebagai **uji coba**: deploy dengan konfigurasi produksi (`APP_ENV=production`), isi beberapa data **fiktif** lewat panel (seeder demo sengaja menolak jalan di luar `local`/`testing`), cek semua di §14, dan bila ada yang tidak jalan di hosting itu, minta refund sebelum 30 hari. Setelah lolos, kosongkan database (`migrate:fresh --force` lalu `db:seed --class=RoleSeeder --force`) dan hapus file unggahan uji di `storage/app` sebelum dipakai data asli.
+
 Pastikan paket hosting memiliki:
 
 - [ ] **PHP 8.3** (bisa dipilih di cPanel "Select PHP Version" / "MultiPHP Manager")
 - [ ] Ekstensi PHP: `intl`, `zip`, `gd`, `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `bcmath`, `curl`, `exif`
 - [ ] **Akses SSH / Terminal** dan **Composer** (wajib untuk menjalankan perintah `php artisan`)
-- [ ] **Cron job**
+- [ ] **Cron job tiap 1 menit** (beberapa penyedia membatasi 5 menit, 15 menit, atau 1 jam: tidak cocok)
 - [ ] MySQL 8 / MariaDB 10.6+
 - [ ] Penyimpanan ≥ 2 GB, server di Indonesia
 - [ ] Isolasi akun (CloudLinux/CageFS) dan **2FA** untuk login cPanel

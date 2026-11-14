@@ -45,12 +45,38 @@ Frontend panel memakai **Filament**, bukan Inertia + Vue, karena lebih cepat dik
 
 | Item | Pilihan | Perkiraan biaya |
 |------|---------|-----------------|
-| Shared hosting Indonesia (cPanel) dengan **PHP 8.3, akses SSH/Terminal, Composer, cron, MySQL, ≥ 2 GB storage, SSL** | Rumahweb / IDCloudHost / Niagahoster / Jagoan Hosting (paket entry-level, bayar tahunan) | ± Rp250–600 rb/tahun |
+| Shared hosting Indonesia (cPanel) dengan **PHP 8.3, akses SSH/Terminal, Composer, cron tiap 1 menit, MySQL, ≥ 2 GB storage, SSL** | **Rekomendasi: DomaiNesia Nimbus Go** (lihat §2a); cadangan Jagoan Hosting | ± Rp400–450 rb/tahun |
 | Domain `.sch.id` | Lewat registrar PANDI dengan surat keterangan sekolah dan NPSN | ± Rp0–60 rb/tahun |
 | Cloudflare, Brevo, Google Drive | Paket gratis | Rp0 |
 | **Total** | | **± Rp300–700 rb/tahun** |
 
 > Harga di atas perkiraan; cek ulang saat membeli. **Wajib ada SSH/Terminal** di paket hosting untuk menjalankan `php artisan migrate`. Server di Indonesia lebih baik untuk kepatuhan UU PDP.
+
+### 2a. Rekomendasi penyedia (dicek di situs penyedia, 14 Nov 2026; belum dibeli)
+
+**Pilihan: DomaiNesia, paket Nimbus Go (server Jakarta).** Paket ini juga dipakai sebagai **server uji**: garansi uang kembali 30 hari menggantikan hosting coba-coba gratis. Uji dulu dengan data demo; bila tidak cocok, minta refund.
+
+| | |
+|---|---|
+| Harga | Rp32.000/bulan (promo dari Rp65.000; perpanjangan tertulis Rp32.000). Tautan order memakai siklus 24 bulan → bayar di muka ± Rp768.000 (± Rp384.000/tahun). Tabel perbandingan di situsnya mencantumkan angka berbeda, jadi cek di halaman order (termasuk PPN) |
+| Yang tertulis di situs | SSH (fitur "Advanced", tidak ada di paket termurah Nimbus One), cron jobs, database tanpa batas, 15 GB SSD NVMe, server Jakarta atau Singapura (pilih **Jakarta**), garansi uang kembali 30 hari |
+| **Tanyakan ke CS sebelum bayar** | (1) PHP **8.3** tersedia? (2) **Composer** bisa dipakai lewat SSH? (3) cron bisa **tiap 1 menit**? Ketiganya harus "ya" |
+
+**Perkiraan total per tahun:** hosting ± Rp384 rb + domain `.sch.id` (puluhan ribu) + Cloudflare/Brevo/Google Drive (gratis) = **± Rp400–450 rb/tahun**.
+
+**Penyedia yang dicek dan tidak dipilih:**
+
+| Penyedia | Alasan |
+|---|---|
+| Rumahweb | Interval cron minimal 1 jam (paket termurah) sampai 5 menit (paket termahal); aplikasi butuh tiap 1 menit |
+| Jagoan Hosting | Rp25.000/bulan + PPN 11%, garansi 30 hari, server Indonesia, tapi SSH tidak tercantum. **Cadangan** bila CS memastikan SSH + Composer ada |
+| Hostinger | Panel hPanel (bukan cPanel), SSH tidak tercantum di paket murah, harus bayar 48 bulan di muka |
+| IDCloudHost | Daftar harga tidak terbaca saat dicek; produknya cloud hosting |
+| crazyhost.net | Cron minimal 15 menit, SSH hanya di paket "Advance", ketentuan menyebut tidak ada backup, lokasi server dan identitas perusahaan tidak jelas |
+| Netlify / Vercel | Tidak bisa: tanpa PHP, MySQL, penyimpanan permanen, dan cron |
+| Helipod / Laravel Cloud | Bisa untuk coba-coba, tapi bukan cPanel (`deploy.sh`/`.htaccess` tidak teruji). Helipod: database gratis hanya PostgreSQL, MySQL belum jelas. Laravel Cloud: 31 hari gratis + kredit $5, wajib data pembayaran, lalu $5/bulan + pemakaian |
+
+Harga dan fitur bisa berubah; sumber: domainesia.com/hosting, rumahweb.com/hosting-murah, jagoanhosting.com/hosting-cpanel, hostinger.com/id/hosting-murah, crazyhost.net, helipod.io, laravel.com/cloud/pricing.
 
 **Kapan perlu naik ke VPS?** Jika situs mulai lambat (CPU/RAM shared hosting habis) atau butuh fitur real-time. Aplikasi yang sama bisa dipindah tanpa menulis ulang kode.
 
