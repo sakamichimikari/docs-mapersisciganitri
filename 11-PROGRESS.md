@@ -87,6 +87,12 @@ Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dic
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
 
+### 14 Nov 2026 (21) · mughny18 + Claude Code: uji browser keamanan (Claude in Chrome, lokal)
+- Checklist A–J dari session security dijalankan di 127.0.0.1 dengan akun demo. **Lulus:** halaman publik tanpa cookie, login OTP (Super Admin hanya email + notifikasi login), "Ingat saya" tidak bisa dipaksa, pesan login & lupa password identik untuk email terdaftar/tidak, reset password sekali pakai, hak akses guru/ortu (404 di luar kelas/anak), alur pengajuan 3 orang berbeda, unduh lampiran minta konfirmasi identitas, foto galeri dikecilkan + EXIF/GPS hilang, hapus kelas berabsensi ditolak, 0 error JS.
+- **Temuan dikirim ke session security:** CSP tanpa `worker-src blob:` (bila `CSP_MODE=enforce`, unggah foto rusak; jangan enforce dulu), lampiran pengajuan ortu masih menyimpan EXIF/GPS, avatar panel dimuat dari ui-avatars.com (nama terkirim ke pihak ketiga), section 2FA kosong di profil Super Admin.
+- **Diperbaiki di sini (app ef91657):** pesan validasi, reset password, dan email reset sekarang berbahasa Indonesia; teks "Perangkat & sesi" (escape ganda + penjelasan Super Admin).
+- Catatan lingkungan: jendela Chrome otomasi berjalan sekitar 1 fps sehingga klik/unggah FilePond tertahan; sebagian langkah dijalankan lewat Livewire di sesi browser yang sama, hasil dicek ke DB/log. Belum diuji di browser: kunci per akun, OTP salah 5x, keluar dari perangkat lain, wali kelas yang juga ortu (tercakup test otomatis).
+
 ### 14 Nov 2026 (20) · mughny18 + Claude Code: panduan operator jadi HTML
 - Permintaan user: panduan untuk operator tidak dalam bentuk .md, tetapi HTML yang ramah untuk orang tua/awam teknologi. `15-PANDUAN-OPERATOR.md` diganti [15-PANDUAN-OPERATOR.html](15-PANDUAN-OPERATOR.html): satu file mandiri (bisa dibuka tanpa internet), pintu masuk "Saya ingin…" per peran, langkah bernomor besar, jalur menu tampil seperti tombol, kotak penting/larangan, tanya-jawab masalah yang bisa dibuka-tutup, arti istilah, kotak kontak untuk diisi setelah dicetak, tombol perbesar huruf (A/A+/A++), pencarian, tombol cetak.
 - Dicek di Chrome (desktop + bingkai 390 px): tanpa geser samping; pencarian dan ukuran huruf berfungsi (bug: jawaban yang tidak cocok ikut terbuka saat mengetik, sudah diperbaiki).
