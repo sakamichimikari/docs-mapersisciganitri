@@ -32,6 +32,7 @@ User memutuskan #2, #3, #6, #11 secara eksplisit, lalu menyetujui **semua defaul
 | 14 | Kategori berita | Kegiatan, Prestasi, Akademik, Pengumuman, SPMB; tanpa migrasi konten lama di v1 |
 | 15 | Bahasa | Indonesia saja |
 | 16 | Perawatan | Kontrak developer ringan, update ± tiap 3 bulan |
+| 17 | Judul/logo login dan CTA SPMB | Login admin/guru berjudul **Admin, Guru/Staff**, login orang tua **Orang Tua**; kedua panel memakai logo di Profil Sekolah. Jika SPMB tidak aktif, beranda menampilkan pesan tahun ajaran berikutnya belum dibuka (berdasarkan tahun ajaran aktif; tanpa tahun bila belum ada tahun aktif) sebagai pengganti tombol |
 | S2 | Penanggung jawab data | Kepala sekolah, cadangan operator |
 | S3 | Ingat perangkat | Guru 7 hari, ortu 30 hari, Super Admin tidak ada |
 | S4 | Email bersama | Tidak; satu email satu akun |

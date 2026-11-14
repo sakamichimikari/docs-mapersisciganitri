@@ -48,6 +48,7 @@
 2. Jika valid, server mengirim OTP 6 digit ke email dan menampilkan halaman verifikasi.
 3. User memasukkan OTP. Opsi "Ingat perangkat ini" (tidak dicentang secara default) berlaku 7 hari untuk guru dan 30 hari untuk ortu, dan **tidak tersedia** untuk Super Admin.
 4. Setelah OTP valid, user masuk ke dashboard.
+5. Judul `/admin/login` adalah **Admin, Guru/Staff** dan `/ortu/login` adalah **Orang Tua**. Kedua halaman memakai logo yang tersimpan di Profil Sekolah.
 
 **Absensi harian (wali kelas, HP)**
 1. Buka Portal → Absensi. Kelas wali dan tanggal hari ini sudah terpilih otomatis.
@@ -107,7 +108,11 @@ Breakpoint: sm 640 / md 768 / lg 1024 / xl 1280
 ```
 
 ## 5. Komponen publik kunci
-Hero (gambar + judul + CTA), Carousel slider (auto-play bisa dijeda, aksesibel), Kartu berita, Kartu agenda (tanggal besar), Statistik counter, Grid guru, Banner pengumuman penting, Footer (alamat, kontak, sosmed, peta mini).
+Hero (gambar + judul + CTA), Carousel slider (auto-play bisa dijeda, aksesibel, gambar utuh agar poster vertikal tidak terpotong), Kartu berita, Kartu agenda (tanggal besar), Statistik sekolah berbentuk kartu, Grid guru, Banner pengumuman penting, Footer (alamat, kontak, sosmed, peta mini).
+
+Susunan beranda: slideshow foto sekolah yang dikelola melalui **Website → Gambar Beranda**, pengantar sekolah, statistik, kegiatan dan prestasi, pengumuman dan agenda, berita, dokumentasi foto, sambutan kepala sekolah, serta lokasi dan layanan. Bagian dokumentasi menggunakan album yang sudah dipublikasikan; bila belum ada foto, tampilkan keterangan yang jujur, bukan foto stok. Referensi situs lain hanya menjadi inspirasi umum untuk urutan informasi, bukan untuk menyalin teks, foto, warna, atau identitas visual.
+
+CTA SPMB di beranda hanya berupa tombol saat info SPMB aktif. Jika belum aktif, tampilkan keterangan bahwa SPMB tahun ajaran berikutnya belum dibuka; tahunnya dihitung dari tahun ajaran aktif. Jika belum ada tahun ajaran aktif, gunakan keterangan umum tanpa menebak tahun.
 
 ## 6. Deliverable desain yang diusulkan
 1. Moodboard + 2 alternatif arah visual

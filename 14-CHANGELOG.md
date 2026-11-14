@@ -23,6 +23,10 @@ Progres proyek secara keseluruhan (fase, blocker, langkah berikutnya, cara lanju
 - Setiap perubahan saklar dicatat audit ("OTP login dinyalakan/dimatikan") dan diemailkan langsung ke semua Super Admin.
 - SEC-52: gangguan baca pengaturan → OTP dianggap menyala (gagal tertutup). SEC-53: menyalakan OTP mengeluarkan semua sesi lain. SEC-54: aksi berarah tetap (konfirmasi "nyalakan" tidak pernah mematikan).
 
+### Diubah (14 Nov 2026)
+- Halaman login `/admin` dan `/ortu` menampilkan judul sesuai pengguna serta logo sekolah dari Profil Sekolah.
+- Jika tidak ada info SPMB aktif, CTA beranda diganti keterangan bahwa SPMB tahun ajaran berikutnya belum dibuka; tahun diambil dari tahun ajaran aktif, atau pesan umum tanpa tahun bila belum diatur.
+
 ### Keamanan (tindak lanjut uji browser 14 Nov 2026; app `159231c`)
 - **CSP**: ditambah `worker-src 'self' blob:` (FilePond memakai Web Worker dari blob:; tanpa ini unggah foto rusak bila `CSP_MODE=enforce`), dan `img-src` tidak lagi mengizinkan `https:` umum (hanya `'self' data: blob:`; gambar eksternal di isi berita akan terblokir).
 - **Avatar** panel admin dan ortu kini inisial lokal (`App\Filament\Support\InitialsAvatarProvider`, SVG data-URI); tidak ada lagi permintaan ke ui-avatars.com (nama pengguna tidak terkirim ke pihak ketiga).
