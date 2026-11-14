@@ -9,6 +9,21 @@ Progres proyek secara keseluruhan (fase, blocker, langkah berikutnya, cara lanju
 
 ## [Unreleased]
 
+### Keamanan (audit 14 Nov 2026, Gelombang 2; rujukan ID: [security-reports/REPORT-2026-11-14.md](security-reports/REPORT-2026-11-14.md))
+Kode di `main` repo app (commit `2a22422`, `ad67a3a`, `2780958`); test baru `HardeningWave2Test`, `PasswordResetTest`.
+- **Super Admin OTP email saja** (keputusan user): `User::hasEmailAuthentication()` selalu true; `SchoolAppAuthentication` tidak menawarkan TOTP ke Super Admin (TOTP tetap opsional untuk guru/ortu); middleware `EnsureSuperAdminHasAppAuthentication` dihapus. Kompensasi: email `SuperAdminLoggedIn` tiap login berhasil, OTP Super Admin 3 menit, tanpa "ingat perangkat", sudo mode tetap, email penguncian maks 1/24 jam/akun (SEC-14). Sudo mode untuk Super Admin kini memakai OTP email (secret TOTP lama diabaikan). Menutup SEC-01 secara permanen: tiap akun punya OTP email di kedua panel. Detail risiko: 08 §10.
+- **SEC-44** kolom `users.status` (`active`/`suspended`) + `User::isActive()/suspend()/activate()`; `canAccessPanel()` menolak akun nonaktif; suspend mencabut perangkat tepercaya, sesi database, dan memutar `remember_token`. `status` tidak mass-assignable.
+- **SEC-18** `Student::visibleTo()` dihapus → `visibleToStaff()` (panel admin) dan `visibleToGuardian()` (portal ortu; Super Admin pun hanya melihat anaknya sendiri di sana).
+- **SEC-42/43** `ChangeRequests`: verifikasi hanya wali kelas kelas anak itu (cabang `ViewAll` dihapus) dan bukan pemohon; penyetuju ≠ pemohon ≠ verifikator; transaksi + `lockForUpdate`; wali yang aksesnya dicabut ditolak.
+- **SEC-20** `RolePolicy`: role bawaan (termasuk `super_admin`) hanya bisa diubah/dihapus Super Admin.
+- **SEC-06** profil (`App\Filament\Account\EditProfile`): email dikunci dan diabaikan di server; setiap perubahan email memberi tahu alamat lama (`EmailAddressChanged`, alamat baru tersamar) dan mencabut perangkat tepercaya. Ganti email hanya lewat operator (Menu Pengguna).
+- **SEC-17** hapus kelas/tahun ajaran: sudo mode + ditolak bila sudah ada absensi/nilai (`Classroom::hasRecords()`, `AcademicYear::hasRecords()`). `SudoMode::guard()` kini menerima closure kedua `$afterConfirmed` (karena `before()` Filament hanya menyimpan satu callback).
+- **SEC-19** `GuardianPolicy`, `TeachingAssignmentPolicy`, `ContentPolicy` dilengkapi (`reorder`, `replicate`, `restore*`, `forceDelete*`) + `->strictAuthorization()` di panel admin. Perilaku role bawaan: wali kelas/guru mapel tidak lagi bisa menambah/menghapus pengajar kelas atau mengubah data wali tanpa izin `Update:Classroom`/`Update:Student`.
+- **SEC-48** `StatelessPublicPages`: halaman publik (kecuali `/kontak`) tanpa sesi database dan tanpa `Set-Cookie` (sesi dialihkan ke driver `array`, cookie dibuang).
+- **SEC-10** CSP bertahap: header `Content-Security-Policy-Report-Only` di semua halaman; `CSP_MODE=report-only|enforce|off` (`config/security.php`). **Belum enforce**: uji dulu di browser (Alpine/Filament/Turnstile), lalu set `CSP_MODE=enforce` di `.env`.
+- **Reset password** di kedua panel (`App\Filament\Auth\RequestPasswordReset`): jawaban SELALU sama dan waktu respons diratakan (Timebox), tanpa bocoran akun; akun nonaktif/tanpa akses panel tidak diberi tautan; tautan berlaku 30 menit (`auth.passwords.users.expire`) dan sekali pakai; setelah password berubah: perangkat tepercaya dicabut, `remember_token` diputar, email `PasswordChanged` ke pemilik.
+- Aksi "Atur password baru" di menu Pengguna (session lain) boleh dipertahankan sebagai cadangan operator; alur utama kini lupa password.
+
 ### Diubah (keputusan user 14 Nov 2026)
 - **Super Admin tidak memakai aplikasi authenticator (Google Authenticator dll.), cukup OTP email.** Mengganti keputusan 06 §2 "TOTP wajib Super Admin". Perubahan kode dikerjakan session security (beserta kompensasi risikonya); dokumen 04, 13, 15 sudah disesuaikan.
 

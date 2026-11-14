@@ -87,6 +87,17 @@ Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dic
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
 
+### 14 Nov 2026 (16) · mughny18 + Claude Code (session security): Gelombang 2 + Super Admin OTP email
+**Dikerjakan** (kode di `main` repo app: `2a22422`, `ad67a3a`, `2780958`; 266 test lulus): SEC-06, 10, 14, 17, 18, 19, 20, 42/43, 44, 48, reset password, dan perubahan login Super Admin sesuai keputusan user (rincian per SEC-ID di 14-CHANGELOG bagian Keamanan Gelombang 2).
+**Catatan untuk session/kontributor lain**
+- Kerja session security memakai git worktree terpisah `F:\Projects\website\app-sec` (branch `sec/wave2`) supaya tidak bentrok dengan tree utama; dorongan ke `main` lewat `git push origin sec/wave2:main` setelah rebase dan suite hijau.
+- `Student::visibleTo()` sudah **dihapus**: pakai `visibleToStaff()` / `visibleToGuardian()`.
+- `SudoMode::guard($action, $afterConfirmed)`: pemeriksaan tambahan (mis. "tolak hapus bila ada data") lewat closure kedua, bukan `->before()` (akan tertimpa).
+- Model baru yang tampil sebagai Filament resource WAJIB punya policy lengkap (mode strict): extend `ContentPolicy` atau tulis semua kemampuan.
+- CSP masih **report-only**: sebelum go-live uji di browser (konsol bebas pelanggaran) lalu `CSP_MODE=enforce`.
+- Syarat operasional baru: email Super Admin = akun sekolah dengan 2FA aktif di penyedia email, minimal 2 akun Super Admin (08 §10).
+**Berikutnya**: sisa temuan Gelombang 3 (lihat laporan §9), uji runtime di browser, review sejawat ASVS L2.
+
 ### 14 Nov 2026 (15) · mughny18 + Claude Code: keputusan login Super Admin
 - **Keputusan user:** Super Admin masuk dengan **OTP email saja**, tanpa aplikasi authenticator (pilihan "boleh aplikasi lain" dan "hapus authenticator untuk semua" ditolak).
 - Risiko: siapa pun yang menguasai email operator menguasai seluruh sistem. Kompensasi yang diusulkan: email pemberitahuan tiap login Super Admin, tanpa "ingat perangkat", sudo mode tetap, email Super Admin wajib milik sekolah dengan 2FA aktif (13-DEPLOY §10, panduan §1).

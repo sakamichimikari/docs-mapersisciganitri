@@ -2,7 +2,7 @@
 
 > Pelengkap [06-SECURITY](06-SECURITY.md). Dokumen 06 berisi **kontrol yang dipilih**; dokumen ini berisi **hasil review silang semua dokumen (01–07)**, model ancaman, kontrol tambahan yang belum ada, dan skenario uji keamanan.
 > Status: **DRAFT v0.2** · Dibuat: 14 Nov 2026 · Semua keputusan S1–S8 sudah diambil (lihat §9).
-> **v0.2:** disesuaikan dengan keputusan stack (Laravel + Filament di shared hosting, tanpa Nuxt/Redis/VPS/REST API). C3 dan S1 sudah diputuskan: TOTP Super Admin masuk P0.
+> **v0.2:** disesuaikan dengan keputusan stack (Laravel + Filament di shared hosting, tanpa Nuxt/Redis/VPS/REST API). C3 dan S1 sempat diputuskan "TOTP Super Admin P0", lalu **dibalik oleh user pada 14 Nov 2026: Super Admin memakai OTP email saja** (lihat C3, S1, dan §10).
 
 ## 1. Hasil review silang dokumen
 
@@ -11,7 +11,7 @@
 |---|--------|--------|--------|--------|
 | C1 | `audit_logs.before/after` (jsonb) menyimpan nilai lama/baru, padahal 06 §4 melarang NIK masuk log. Perubahan data siswa/wali otomatis membocorkan NIK ke audit log. | 05 §2 vs 06 §4 | Kebocoran NIK lewat tabel yang bisa dibaca banyak admin | Audit hanya mencatat **nama field yang berubah** untuk field sensitif (`nik`, `kk`, alamat), atau nilai tersamar. Daftar field sensitif dibuat sebagai konstanta. |
 | C2 | Sama untuk `change_requests.payload {old,new}` yang berisi NIK/alamat dalam jsonb **tidak terenkripsi**. | 05 §2 | Data sensitif tersimpan plaintext | Enkripsi payload (`encrypted:array` cast) atau enkripsi per field sensitif. |
-| C3 | TOTP untuk Super Admin dijadwalkan **P1 (setelah go-live)**, padahal Super Admin punya akses ke seluruh data anak dan hanya dilindungi OTP email. | 06 §2, 07 fase 4–6, keputusan #12 | Satu email admin yang diambil alih = seluruh data bocor | **Naikkan TOTP + kode cadangan untuk Super Admin ke P0** (sebelum go-live). OTP email tetap untuk guru/ortu. |
+| C3 | TOTP untuk Super Admin dijadwalkan **P1 (setelah go-live)**, padahal Super Admin punya akses ke seluruh data anak dan hanya dilindungi OTP email. | 06 §2, 07 fase 4–6, keputusan #12 | Satu email admin yang diambil alih = seluruh data bocor | ~~Naikkan TOTP + kode cadangan untuk Super Admin ke P0~~ **Dibalik 14 Nov 2026 (keputusan user): Super Admin OTP email saja + kompensasi (lihat §10).** |
 | C4 | `Gate::before` → Super Admin allow semua, sementara 06 §3 mewajibkan *least privilege* dan sudo mode. | 05 §4 vs 06 §3 | Super Admin tidak terikat sudo mode | Sudo mode tetap berlaku untuk Super Admin pada aksi sensitif. `Gate::before` jangan melewati pengecekan sudo. |
 | C5 | NIK **terenkripsi** tidak bisa dicari/unique. Import Dapodik upsert via NISN, tapi cek duplikat NIK/pencarian ortu belum punya jalur. | 05 §2, §6 | Duplikasi data atau orang tergoda menyimpan NIK plaintext | Tambah kolom **blind index** (`nik_bidx` = HMAC-SHA256 dengan kunci terpisah dari APP_KEY) untuk pencarian persis. |
 | C6 | Rate limit & lockout berbasis IP, tetapi lalu lintas lewat Cloudflare → Laravel hanya melihat IP Cloudflare. | 06 §2, §5 | Rate limit salah sasaran: satu penyerang memblokir semua orang, atau sebaliknya | Konfigurasi *trusted proxies* ke range Cloudflare dan pakai `CF-Connecting-IP`. Lockout dihitung **per akun + per IP**, bukan salah satunya. |
@@ -177,7 +177,7 @@ Siapkan lembar kontak darurat (penanggung jawab data, developer, hosting, Cloudf
 > **14 Nov 2026:** semua default di tabel ini (S1–S8) disetujui user. Lihat [09-OPEN-QUESTIONS](09-OPEN-QUESTIONS.md#c-keamanan--privasi).
 | # | Pertanyaan | Usulan default |
 |---|-----------|----------------|
-| S1 | TOTP Super Admin dipindah ke P0 (sebelum go-live)? | **DIPUTUSKAN: Ya** (bawaan Filament v4) |
+| S1 | TOTP Super Admin dipindah ke P0 (sebelum go-live)? | ~~Ya~~ **DIBALIK 14 Nov 2026: Tidak. Super Admin memakai OTP email saja** (keputusan user, dikonfirmasi langsung); lihat §10 untuk risiko dan kompensasi |
 | S2 | Siapa penanggung jawab data pribadi di sekolah, dan siapa cadangannya? | Kepala sekolah + operator |
 | S3 | Durasi perangkat tepercaya untuk guru/ortu | Guru 7 hari, ortu 30 hari, Super Admin tidak ada |
 | S4 | Boleh dua ortu berbagi satu email? | Tidak; satu email satu akun, wali kedua pakai email sendiri |
@@ -185,3 +185,29 @@ Siapkan lembar kontak darurat (penanggung jawab data, developer, hosting, Cloudf
 | S6 | Retensi NIK/KK siswa lulus/pindah | Tanya Disdik/sekolah; default hapus NIK setelah diarsipkan |
 | S7 | Pentest oleh pihak luar sebelum go-live, atau self-assessment ASVS L2? | Self-assessment + review sejawat; pihak luar bila anggaran ada |
 | S8 | Lokasi data & backup: hosting di Indonesia; backup di Google Drive (server di luar negeri) dapat diterima? | Hosting Indonesia; backup Drive terenkripsi diterima dengan catatan di kebijakan privasi |
+
+## 10. Super Admin hanya OTP email (keputusan user 14 Nov 2026)
+
+**Keputusan:** Super Admin tidak memakai Google Authenticator atau aplikasi authenticator lain; faktor kedua adalah OTP email, sama seperti guru. Opsi lain yang ditolak user: "boleh aplikasi lain" dan "hapus authenticator di semua panel" (TOTP tetap opsional untuk guru/ortu).
+
+**Risiko yang diterima:** akun Super Admin memegang akses ke seluruh data anak, dan kini hanya dijaga password + akses ke kotak email. Siapa pun yang menguasai email operator (phishing, email pribadi tanpa 2FA, password email dipakai ulang) dan mengetahui password aplikasi bisa masuk. Phishing real-time yang meneruskan OTP email juga lebih mudah daripada terhadap TOTP.
+
+**Kompensasi yang SUDAH dikode dan diuji** (`tests/Feature/Auth/HardeningWave2Test.php`, `HardeningWave1Test.php`):
+| Kompensasi | Rincian |
+|------------|---------|
+| Tidak ada akun tanpa faktor kedua | `hasEmailAuthentication()` selalu true; test matriks akun × panel memastikan OTP email aktif di `/admin` dan `/ortu` (menutup SEC-01) |
+| Pemberitahuan tiap login | Email `SuperAdminLoggedIn` setiap Super Admin berhasil masuk (perangkat, jaringan kasar, penanda perangkat baru) |
+| OTP lebih pendek | Berlaku 3 menit untuk Super Admin (akun lain 5 menit) |
+| Tanpa "ingat perangkat" | Super Admin selalu ditantang OTP |
+| Sudo mode | Aksi sensitif tetap butuh password + OTP email baru (10 menit), juga untuk Super Admin |
+| Ganti email diawasi | Email profil terkunci (SEC-06); setiap perubahan email memberi tahu alamat lama dan mencabut perangkat tepercaya |
+| Kuota OTP | Email penguncian akun maks 1 per akun per 24 jam (SEC-14), supaya serangan penguncian tidak menghabiskan kuota SMTP |
+| Secret TOTP lama | Diabaikan untuk login dan konfirmasi identitas |
+
+**Syarat operasional (di luar kode, wajib sebelum go-live):**
+1. Email Super Admin = akun email **sekolah** (bukan pribadi), password unik, dan **verifikasi 2 langkah aktif di penyedia email itu** (Google/hosting). Ini kontrol utama yang menggantikan authenticator.
+2. Minimal **dua** akun Super Admin berbeda (cadangan bila satu email terkunci), masing-masing dengan email berbeda.
+3. Batasi jumlah Super Admin (idealnya 2); pekerjaan harian memakai akun staf biasa/operator dengan izin terbatas.
+4. Periksa notifikasi "Akun Super Admin dipakai masuk": email yang tidak dikenali = insiden (lihat §7).
+
+**Risiko sisa:** phishing yang meneruskan OTP email secara real-time dan pengambilalihan kotak email tetap mungkin. Bila sekolah nanti menginginkan perlindungan lebih kuat, opsi yang tersedia adalah mengaktifkan kembali TOTP khusus Super Admin (perubahan kecil pada `SchoolAppAuthentication` dan satu middleware) atau memakai passkey.
