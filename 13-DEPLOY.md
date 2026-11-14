@@ -146,6 +146,7 @@ GOOGLE_DRIVE_REFRESH_TOKEN=
 GOOGLE_DRIVE_FOLDER_ID=
 BACKUP_NOTIFICATION_EMAIL=operator@...
 
+CSP_MODE=report-only         # ganti ke enforce setelah uji browser (§14)
 TURNSTILE_SITE_KEY=...       # §10
 TURNSTILE_SECRET_KEY=...
 ```
@@ -284,6 +285,8 @@ Cek: `https://domain/.env` dan `https://domain/../composer.json` harus **404/403
 - [ ] **Uji pemulihan** backup di komputer lain ([12-HOW-TO-RUN](12-HOW-TO-RUN.md) §9) dengan `APP_KEY` & `BLIND_INDEX_KEY` dari tempat rahasia
 - [ ] [SSL Labs](https://www.ssllabs.com/ssltest/) nilai A, [securityheaders.com](https://securityheaders.com) minimal A
 - [ ] Di HP: buka `/admin` → "Tambahkan ke layar utama" → tampil seperti aplikasi
+- [ ] **Lupa password** di `/admin/login` dan `/ortu/login`: email tautan masuk, tautan berlaku 30 menit, setelah dipakai tidak bisa dipakai lagi
+- [ ] **CSP**: dengan `CSP_MODE=report-only`, buka beranda, `/admin` (login, tabel, form, unggah foto, editor teks), dan `/ortu` di Chrome → DevTools → Console: tidak ada pesan "Content Security Policy". Bila bersih, ubah ke `CSP_MODE=enforce`, `php artisan optimize`, lalu ulangi pengecekan
 
 ## 15. Isi data & go-live (👤 operator + 🛠)
 

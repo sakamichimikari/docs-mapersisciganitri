@@ -25,7 +25,7 @@ Panduan untuk **operator sekolah** (pemegang akun Super Admin) dan **guru** yang
 1. Buka `/admin`, isi email dan password.
 2. Masukkan **kode verifikasi**:
    - Kode 6 angka dikirim ke email, berlaku 5 menit. Tidak masuk? Tunggu 60 detik lalu tekan *Kirim ulang* (maks. 5 kali per jam). Periksa juga folder Spam.
-   - **Operator (Super Admin)** juga memakai kode dari email. Karena itu **email operator adalah kunci seluruh sistem**: pakai email milik sekolah, aktifkan verifikasi 2 langkah di akun email tersebut, dan jangan pernah membagikan password email. Setiap kali Super Admin masuk, email pemberitahuan dikirim; bila Anda menerima pemberitahuan padahal tidak sedang masuk, segera ganti password dan lapor (§9).
+   - **Operator (Super Admin)** juga memakai kode dari email, dengan masa berlaku lebih singkat (3 menit). Karena itu **email operator adalah kunci seluruh sistem**: pakai email milik sekolah, aktifkan verifikasi 2 langkah di akun email tersebut, dan jangan pernah membagikan password email. Setiap kali Super Admin masuk, email pemberitahuan dikirim; bila Anda menerima pemberitahuan padahal tidak sedang masuk, segera ganti password dan lapor (§9).
 
 ### "Ingat perangkat ini"
 Centang saat masuk di komputer/HP pribadi agar tidak diminta kode setiap hari: guru 7 hari, orang tua 30 hari. **Super Admin selalu diminta kode.** Jangan dicentang di komputer umum atau warnet.
@@ -167,7 +167,7 @@ Bila tidak sengaja menjalankan dua kali, tidak apa-apa: siswa yang sudah dipinda
 Grup menu **Sistem → Pengguna** (hanya operator/Super Admin).
 1. **Tambah pengguna**: isi nama, email pribadi yang aktif, centang perannya (Guru Wali Kelas, Guru Mapel, Admin Konten, Kepala Sekolah), dan password awal. Sampaikan password awal **langsung** kepada orangnya, lalu minta ia menggantinya di menu Profil setelah masuk.
 2. Peran guru menentukan menu yang terlihat. Kelas yang bisa dilihat ditentukan di menu **Kelas** (wali kelas & guru pengajar).
-3. Email tidak bisa diubah dari menu ini (demi keamanan). Bila guru berganti email, hubungi pengelola teknis.
+3. Email tidak bisa diubah dari menu ini maupun dari profil (demi keamanan). Bila guru berganti email, hubungi pengelola teknis; pemilik akun menerima pemberitahuan di email lamanya.
 4. Akun orang tua **tidak** dibuat di sini, tetapi lewat **Undangan orang tua** (§4).
 5. Peran Anda sendiri tidak bisa diubah dari sini, supaya tidak terkunci di luar.
 6. **Nonaktifkan** (⋮ di baris pengguna): untuk cuti panjang atau bila akun diduga dibobol. Pengguna langsung keluar dari semua perangkat dan tidak bisa masuk sampai **Aktifkan lagi**. Peran dan datanya tetap.
@@ -194,7 +194,7 @@ Periksa sesekali, terutama bila ada laporan janggal. Kepala sekolah juga bisa me
 | Kode verifikasi email tidak datang | Tunggu 1 menit, cek folder Spam, tekan *Kirim ulang*. Bila banyak guru mengalami hal sama di hari yang sama, kemungkinan kuota email harian habis: hubungi pengelola teknis |
 | Akun terkunci | Tunggu 15 menit lalu coba lagi dengan hati-hati. Operator bisa membuka lebih cepat lewat **Sistem → Pengguna** → ⋮ → **Buka kunci**, hanya bila yakin itu pemiliknya sendiri yang salah ketik. Bila Anda **tidak** sedang mencoba masuk tetapi menerima email "akun terkunci", segera ganti password dan lapor operator |
 | Email operator tidak bisa dibuka / diduga dibobol | Segera pulihkan akun email lewat penyedia email (Gmail: "Lupa sandi"), ganti password email, lalu lapor ke pengelola teknis. Selama email belum aman, jangan masuk ke panel |
-| Lupa password | Belum ada tombol "lupa password" (lihat §10). Operator: **Sistem → Pengguna** → ⋮ → **Atur password baru**, lalu sampaikan langsung kepada yang bersangkutan |
+| Lupa password | Di halaman masuk, tekan **Lupa password?** → isi email → buka tautan di email (berlaku 30 menit) → buat password baru. Semua perangkat lain otomatis keluar. Bila email tidak bisa diakses: operator **Sistem → Pengguna** → ⋮ → **Atur password baru**, lalu sampaikan langsung |
 | Guru pindah/berhenti | Hari itu juga: **Sistem → Pengguna** → ⋮ → **Cabut akses** (perannya dicabut dan ia langsung keluar dari semua perangkat; data absensi/nilai yang pernah ia isi tetap ada). Lalu ganti wali kelas dan guru pengajar di menu **Kelas** |
 | Curiga akun dibobol, data bocor, atau website berubah sendiri | Jangan dihapus atau diperbaiki sendiri dulu. Catat waktu dan apa yang terlihat (screenshot), segera hubungi kepala sekolah dan pengelola teknis. Prosedur insiden: [08-SECURITY-THREAT-MODEL](08-SECURITY-THREAT-MODEL.md) §7 |
 | Orang tua tidak bisa melihat anaknya | Periksa: email wali benar, undangan belum kedaluwarsa, akses tidak dicabut, siswa ada di kelas tahun aktif |
@@ -203,8 +203,4 @@ Periksa sesekali, terutama bila ada laporan janggal. Kepala sekolah juga bisa me
 
 ## 10. Yang belum tersedia di panel
 
-Status per 14 Nov 2026. Sampai fitur ini dibuat, pengelola teknis yang mengerjakannya lewat server.
-
-- **Lupa password / reset password** untuk guru dan orang tua.
-
-Daftar ini diperbarui saat fiturnya selesai. Progres terkini: [11-PROGRESS](11-PROGRESS.md).
+Semua fitur yang direncanakan untuk go-live sudah tersedia (per 14 Nov 2026). Progres terkini: [11-PROGRESS](11-PROGRESS.md).

@@ -87,6 +87,12 @@ Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dic
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
 
+### 14 Nov 2026 (17) · mughny18 + Claude Code: sinkron setelah Gelombang 2
+- Tarik app `2780958` (Gelombang 2a–2c session security): 266 test lulus di tree utama.
+- Dokumen disesuaikan: panduan operator (lupa password, OTP Super Admin 3 menit, email terkunci, §10 kosong), 13-DEPLOY (`CSP_MODE`, uji lupa password & CSP), 04 (halaman lupa password), `app/CLAUDE.md` (Super Admin OTP email, `visibleToStaff/visibleToGuardian`, `strictAuthorization`, CSP).
+- Aksi "Atur password baru" di menu Pengguna dipertahankan sebagai cadangan operator (disepakati session security).
+
+
 ### 14 Nov 2026 (16) · mughny18 + Claude Code (session security): Gelombang 2 + Super Admin OTP email
 **Dikerjakan** (kode di `main` repo app: `2a22422`, `ad67a3a`, `2780958`; 266 test lulus): SEC-06, 10, 14, 17, 18, 19, 20, 42/43, 44, 48, reset password, dan perubahan login Super Admin sesuai keputusan user (rincian per SEC-ID di 14-CHANGELOG bagian Keamanan Gelombang 2).
 **Catatan untuk session/kontributor lain**

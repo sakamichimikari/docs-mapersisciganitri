@@ -50,6 +50,7 @@ resources/views/
 - Dashboard: kartu tiap anak (foto, kelas, ringkasan absensi bulan ini).
 - Detail anak: tab **Profil**, **Absensi** (kalender/list), dan **Nilai** (hanya yang sudah dirilis guru).
 - **Ajukan Perubahan Data**: form dengan nilai saat ini terisi, hanya untuk field dalam allowlist, dengan lampiran KK opsional. Statusnya bisa dipantau.
+- **Lupa password**: `/admin/password-reset/request` dan `/ortu/password-reset/request` (jawaban seragam apa pun emailnya, tautan 30 menit).
 - Halaman aktivasi akun dari link undangan: kode undangan + OTP ke email, lalu buat password.
 - Tantangan MFA, **Akun saya → Keamanan**, dan **Sesi saya** sama seperti panel admin (tanpa setup TOTP wajib; "ingat perangkat" 30 hari). Aplikasi authenticator (TOTP) juga tersedia di panel ortu sebagai **opsional** bagi orang tua; staf yang punya TOTP tetap ditantang TOTP saat masuk lewat `/ortu` (SEC-01).
 - Tampilan disederhanakan: navigasi atas, font besar, dan bahasa sederhana.
