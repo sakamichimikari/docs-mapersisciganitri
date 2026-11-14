@@ -9,6 +9,12 @@ Progres proyek secara keseluruhan (fase, blocker, langkah berikutnya, cara lanju
 
 ## [Unreleased]
 
+### Keamanan (tindak lanjut uji browser 14 Nov 2026; app `159231c`)
+- **CSP**: ditambah `worker-src 'self' blob:` (FilePond memakai Web Worker dari blob:; tanpa ini unggah foto rusak bila `CSP_MODE=enforce`), dan `img-src` tidak lagi mengizinkan `https:` umum (hanya `'self' data: blob:`; gambar eksternal di isi berita akan terblokir).
+- **Avatar** panel admin dan ortu kini inisial lokal (`App\Filament\Support\InitialsAvatarProvider`, SVG data-URI); tidak ada lagi permintaan ke ui-avatars.com (nama pengguna tidak terkirim ke pihak ketiga).
+- **SEC-23 (lanjutan)**: foto lampiran pengajuan ortu (foto KK) juga digambar ulang di server (EXIF/GPS hilang, lebar maks. 2000 px); PDF disimpan apa adanya.
+- **Profil**: section "Autentikasi dua faktor" disembunyikan bila tidak ada yang bisa diatur (Super Admin). **Hapus kelas**: tombol dimatikan dengan tooltip bila kelas sudah punya absensi/nilai.
+
 ### Keamanan (audit 14 Nov 2026, Gelombang 3; kode di `main` repo app `72a679f`; tes `HardeningWave3Test`)
 - **SEC-11** `EnforceSessionTimeouts` di kedua panel: idle 30 menit (admin) / 2 jam (ortu) dan batas mutlak 12 jam sejak login (`auth.login_at`/`auth.last_seen` di sesi).
 - **SEC-12/13** `LoginLockout`, OTP email, dan OTP aktivasi memakai penghitung atomik (`Cache::increment`) yang dihitung sebelum kode diperiksa; email tidak terdaftar ikut "terkunci" setelah 10 kegagalan dengan pesan yang sama (tidak membocorkan akun terdaftar).

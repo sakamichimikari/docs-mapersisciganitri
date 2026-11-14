@@ -87,6 +87,10 @@ Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dic
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
 
+### 14 Nov 2026 (22) · mughny18 + Claude Code (session security): perbaikan temuan uji browser
+- App `159231c` (293 test lulus): CSP `worker-src blob:` + `img-src` tanpa `https:`, avatar inisial lokal, EXIF lampiran KK dibuang, section 2FA kosong disembunyikan, tombol hapus kelas dimatikan bila pasti ditolak. Rincian: 14-CHANGELOG (Keamanan, tindak lanjut uji browser) dan laporan §9.
+- **Berikutnya (untuk uji ulang di browser):** jalankan lagi dengan `CSP_MODE=enforce` lokal, termasuk unggah foto (galeri, lampiran ortu) dan avatar; bila 0 pelanggaran, default boleh dinaikkan ke enforce (keputusan user). Risiko diterima: `script-src` masih `'unsafe-inline' 'unsafe-eval'`.
+
 ### 14 Nov 2026 (21) · mughny18 + Claude Code: uji browser keamanan (Claude in Chrome, lokal)
 - Checklist A–J dari session security dijalankan di 127.0.0.1 dengan akun demo. **Lulus:** halaman publik tanpa cookie, login OTP (Super Admin hanya email + notifikasi login), "Ingat saya" tidak bisa dipaksa, pesan login & lupa password identik untuk email terdaftar/tidak, reset password sekali pakai, hak akses guru/ortu (404 di luar kelas/anak), alur pengajuan 3 orang berbeda, unduh lampiran minta konfirmasi identitas, foto galeri dikecilkan + EXIF/GPS hilang, hapus kelas berabsensi ditolak, 0 error JS.
 - **Temuan dikirim ke session security:** CSP tanpa `worker-src blob:` (bila `CSP_MODE=enforce`, unggah foto rusak; jangan enforce dulu), lampiran pengajuan ortu masih menyimpan EXIF/GPS, avatar panel dimuat dari ui-avatars.com (nama terkirim ke pihak ketiga), section 2FA kosong di profil Super Admin.
