@@ -9,6 +9,18 @@ Progres proyek secara keseluruhan (fase, blocker, langkah berikutnya, cara lanju
 
 ## [Unreleased]
 
+### Keamanan (audit 14 Nov 2026, Gelombang 3; kode di `main` repo app `72a679f`; tes `HardeningWave3Test`)
+- **SEC-11** `EnforceSessionTimeouts` di kedua panel: idle 30 menit (admin) / 2 jam (ortu) dan batas mutlak 12 jam sejak login (`auth.login_at`/`auth.last_seen` di sesi).
+- **SEC-12/13** `LoginLockout`, OTP email, dan OTP aktivasi memakai penghitung atomik (`Cache::increment`) yang dihitung sebelum kode diperiksa; email tidak terdaftar ikut "terkunci" setelah 10 kegagalan dengan pesan yang sama (tidak membocorkan akun terdaftar).
+- **SEC-16** unduh lampiran pengajuan (foto KK): hanya verifikator pengajuan itu atau pemegang `Approve:ChangeRequest`, wajib konfirmasi identitas, dicatat audit `change_request.attachment_downloaded`.
+- **SEC-23** `App\Support\ImageSanitizer`: semua gambar unggahan (field gambar CMS + lampiran editor) digambar ulang di server → EXIF/GPS, komentar, dan data tersisip hilang; dikecilkan ke lebar target; orientasi EXIF dipertahankan; gambar > 16 megapiksel atau bukan gambar ditolak sebelum didekode. Unggahan banyak foto (galeri) diproses satu per satu, jadi memori tetap kecil.
+- **SEC-27/31** foto siswa dan lampiran pengajuan dihapus saat siswa dihapus; `PrivateFileSweeper` membuang file `pengajuan/` yatim (> 24 jam); undangan kedaluwarsa > 30 hari (selain yang sudah diterima) dihapus lewat `model:prune`.
+- **SEC-28/33** `php artisan app:preflight` (jadwal harian 06:00, exit 1 bila ada masalah): APP_DEBUG, APP_KEY, SESSION_SECURE_COOKIE, mailer log/array, From bukan `.sch.id`, BLIND_INDEX_KEY < 32 byte, password backup kosong, email peringatan backup, Turnstile, CSP off, driver sesi. `SensitiveData::blindIndex()` menolak kunci pendek di produksi.
+- **SEC-30** `.env.example`: `LOG_STACK=daily`, `LOG_DAILY_DAYS=14`; juga `CSP_MODE=report-only`.
+- **SEC-32** `Student::$auditSensitive` ditambah tanggal/tempat lahir, agama, NISN, NIS, kelurahan, kecamatan, foto.
+- **SEC-40/45** lampiran pengajuan wajib berawalan `pengajuan/` (+ `preventFilePathTampering`); `ActivateAccount::sendOtp()` hanya setelah kode undangan benar, maks 5 kode/jam, 15 kegagalan OTP/hari per undangan.
+- **Tindakan untuk operator/deploy:** jalankan `php artisan app:preflight` setelah mengisi `.env` produksi dan sebelum go-live (usulan: tambahkan ke `scripts/deploy.sh`).
+
 ### Keamanan (audit 14 Nov 2026, Gelombang 2; rujukan ID: [security-reports/REPORT-2026-11-14.md](security-reports/REPORT-2026-11-14.md))
 Kode di `main` repo app (commit `2a22422`, `ad67a3a`, `2780958`); test baru `HardeningWave2Test`, `PasswordResetTest`.
 - **Super Admin OTP email saja** (keputusan user): `User::hasEmailAuthentication()` selalu true; `SchoolAppAuthentication` tidak menawarkan TOTP ke Super Admin (TOTP tetap opsional untuk guru/ortu); middleware `EnsureSuperAdminHasAppAuthentication` dihapus. Kompensasi: email `SuperAdminLoggedIn` tiap login berhasil, OTP Super Admin 3 menit, tanpa "ingat perangkat", sudo mode tetap, email penguncian maks 1/24 jam/akun (SEC-14). Sudo mode untuk Super Admin kini memakai OTP email (secret TOTP lama diabaikan). Menutup SEC-01 secara permanen: tiap akun punya OTP email di kedua panel. Detail risiko: 08 §10.

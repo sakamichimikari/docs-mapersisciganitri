@@ -87,6 +87,14 @@ Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dic
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
 
+### 14 Nov 2026 (18) · mughny18 + Claude Code (session security): Gelombang 3
+**Dikerjakan** (app `72a679f` di `main`; 288 test lulus): SEC-11, 12, 13, 16, 23, 27, 28, 30, 31, 32, 33, 40, 45. Rincian: 14-CHANGELOG bagian Keamanan Gelombang 3; status per temuan: laporan §9.
+**Catatan untuk session/kontributor lain**
+- Tambahkan `php artisan app:preflight` ke `scripts/deploy.sh` (setelah `.env` terisi) dan ke daftar periksa 13-DEPLOY: perintah itu gagal bila konfigurasi produksi tidak aman. Dijadwalkan juga harian (log critical bila gagal).
+- Semua unggahan gambar kini lewat `ImageSanitizer` (lihat `App\Filament\Support\Fields`). Field upload baru: pakai `Fields::image()`; unggahan non-gambar (dokumen PDF/Office) tidak terpengaruh.
+- Penghapusan siswa kini menghapus foto + lampiran KK-nya; jangan menambah jalur hapus siswa yang melewati event model (mis. `DB::table('students')->delete()`).
+**Belum**: SEC-34 (cek duplikat NIK), SEC-35 (URL foto privat ±1 jam), SEC-38, 46, 50; uji di browser (CSP report-only → enforce, login OTP semua peran, email reset); review sejawat ASVS L2.
+
 ### 14 Nov 2026 (17) · mughny18 + Claude Code: sinkron setelah Gelombang 2
 - Tarik app `2780958` (Gelombang 2a–2c session security): 266 test lulus di tree utama.
 - Dokumen disesuaikan: panduan operator (lupa password, OTP Super Admin 3 menit, email terkunci, §10 kosong), 13-DEPLOY (`CSP_MODE`, uji lupa password & CSP), 04 (halaman lupa password), `app/CLAUDE.md` (Super Admin OTP email, `visibleToStaff/visibleToGuardian`, `strictAuthorization`, CSP).
