@@ -249,6 +249,7 @@
         <li><a href="#orang-tua"><span>Mengundang orang tua ke portal</span><span aria-hidden="true">›</span></a></li>
         <li><a href="#kenaikan-kelas"><span>Kenaikan kelas dan kelulusan</span><span aria-hidden="true">›</span></a></li>
         <li><a href="#backup"><span>Memeriksa backup data</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#kode-verifikasi"><span>Menyalakan atau mematikan kode verifikasi saat masuk</span><span aria-hidden="true">›</span></a></li>
       </ul>
     </div>
 
@@ -271,9 +272,10 @@
     <ol class="langkah">
       <li>Buka alamat panel di browser (Chrome, Edge, atau Safari).</li>
       <li>Ketik <strong>email</strong> dan <strong>password</strong> Anda, lalu tekan <span class="tbl">Masuk</span>.</li>
-      <li>Buka email Anda. Akan ada pesan berisi <strong>kode 6 angka</strong>. Periksa juga folder <em>Spam</em> bila belum terlihat.</li>
+      <li>Bila kode verifikasi sedang dinyalakan operator: buka email Anda. Akan ada pesan berisi <strong>kode 6 angka</strong>. Periksa juga folder <em>Spam</em> bila belum terlihat.</li>
       <li>Ketik kode itu di panel, lalu tekan <span class="tbl">Verifikasi</span>. Selesai, Anda sudah masuk.</li>
     </ol>
+    <p>Bila kode verifikasi sedang dimatikan operator, Anda langsung masuk setelah langkah 2.</p>
 
     <div class="kotak tips">
       <strong class="judul">Kode belum datang?</strong>
@@ -291,7 +293,7 @@
     <p>Bila panel tidak disentuh selama <strong>30 menit</strong>, Anda otomatis dikeluarkan. Paling lama satu kali masuk berlaku 12 jam. Ini untuk menjaga data siswa bila Anda lupa keluar. Cukup masuk lagi seperti biasa.</p>
 
     <h3>Khusus operator (Super Admin)</h3>
-    <p>Operator juga masuk memakai kode dari email, dengan waktu lebih singkat: <strong>3 menit</strong>. Panel tidak pernah menawarkan “ingat perangkat” untuk operator.</p>
+    <p>Saat kode verifikasi menyala, operator juga masuk memakai kode dari email, dengan waktu lebih singkat: <strong>3 menit</strong>. Panel tidak pernah menawarkan “ingat perangkat” untuk operator.</p>
     <div class="kotak penting">
       <strong class="judul">Email operator adalah kunci seluruh sistem</strong>
       <ul>
@@ -590,6 +592,27 @@
     <a class="ke-atas" href="#atas">Kembali ke atas</a>
   </section>
 
+  <section class="bagian" id="kode-verifikasi" aria-labelledby="h-kode">
+    <h2 id="h-kode">Menyalakan atau mematikan kode verifikasi saat masuk</h2>
+    <p class="untuk">Operator (Super Admin)</p>
+    <p>Kode verifikasi adalah kode 6 angka yang dikirim ke email setiap kali seseorang masuk ke panel. Satu tombol mengatur <strong>semua akun sekaligus</strong>: guru, staf, orang tua, dan operator sendiri. Saat website baru dipasang, kode verifikasi <strong>mati</strong>.</p>
+    <ol class="langkah">
+      <li>Coba dulu fitur <a href="#lupa-password">Lupa password</a> ke email Anda sendiri. Bila emailnya sampai, berarti email sekolah sudah berfungsi.</li>
+      <li>Buka <span class="jalur"><b>Sistem</b><i>›</i><b>Pengaturan keamanan</b></span>.</li>
+      <li>Tekan <span class="tbl">Nyalakan OTP login</span>, masukkan password Anda (dan kode, bila diminta), lalu tekan <span class="tbl">Ya, nyalakan</span>.</li>
+      <li>Semua operator menerima email pemberitahuan. Semua orang lain yang sedang masuk otomatis dikeluarkan, dan mulai sekarang setiap orang yang masuk akan dimintai kode dari email.</li>
+    </ol>
+    <div class="kotak penting">
+      <strong class="judul">Nyalakan sebelum data siswa asli dimasukkan</strong>
+      <p>Selama kode verifikasi mati, akun cukup memakai password. Bila password seseorang diketahui orang lain, data anak bisa dibuka. Selama mati, beranda operator menampilkan pengingat berwarna merah.</p>
+    </div>
+    <div class="kotak tips">
+      <strong class="judul">Setelah dinyalakan, tidak ada yang bisa masuk?</strong>
+      <p>Biasanya karena email sekolah tidak terkirim. Hubungi pengelola teknis. Mereka bisa mematikannya sementara dari server, lalu memperbaiki emailnya.</p>
+    </div>
+    <a class="ke-atas" href="#atas">Kembali ke atas</a>
+  </section>
+
   <!-- ============ MASALAH ============ -->
   <section class="bagian" id="masalah" aria-labelledby="h-masalah">
     <h2 id="h-masalah">Ada masalah, apa yang harus dilakukan?</h2>
@@ -659,12 +682,12 @@
     <dl class="istilah">
       <div><dt>Panel</dt><dd>Halaman khusus guru dan operator untuk mengelola data dan website. Pengunjung biasa tidak bisa membukanya.</dd></div>
       <div><dt>Portal orang tua</dt><dd>Halaman khusus orang tua untuk melihat absensi dan nilai anaknya.</dd></div>
-      <div><dt>Kode verifikasi (OTP)</dt><dd>Kode 6 angka yang dikirim ke email setiap kali masuk. Bukti bahwa yang masuk benar-benar pemilik email.</dd></div>
+      <div><dt>Kode verifikasi (OTP)</dt><dd>Kode 6 angka yang dikirim ke email setiap kali masuk, bila dinyalakan operator. Bukti bahwa yang masuk benar-benar pemilik email.</dd></div>
       <div><dt>Operator / Super Admin</dt><dd>Petugas sekolah yang bisa mengatur seluruh panel: akun guru, data siswa, dan website.</dd></div>
       <div><dt>Peran</dt><dd>Jabatan di panel (wali kelas, guru mapel, admin konten, kepala sekolah). Peran menentukan menu apa yang terlihat.</dd></div>
       <div><dt>Kelas (rombel)</dt><dd>Rombongan belajar, misalnya 4A. Dibuat ulang setiap tahun ajaran.</dd></div>
       <div><dt>Rilis nilai</dt><dd>Membuat nilai terlihat oleh orang tua. Sebelum dirilis, hanya guru yang bisa melihat.</dd></div>
-      <div><dt>Konfirmasi identitas</dt><dd>Panel meminta password dan kode sekali lagi sebelum pekerjaan penting. Berlaku 10 menit.</dd></div>
+      <div><dt>Konfirmasi identitas</dt><dd>Panel meminta password (dan kode, bila kode verifikasi menyala) sekali lagi sebelum pekerjaan penting. Berlaku 10 menit.</dd></div>
       <div><dt>Backup</dt><dd>Salinan seluruh data untuk berjaga-jaga bila server rusak. Dibuat otomatis setiap malam.</dd></div>
       <div><dt>Dapodik</dt><dd>Aplikasi data pokok pendidikan milik pemerintah. Data siswa di panel diambil dari ekspor Dapodik.</dd></div>
       <div><dt>NIK tersamar</dt><dd>NIK yang sebagian angkanya ditutup titik, supaya tidak bisa dibaca utuh oleh sembarang orang.</dd></div>

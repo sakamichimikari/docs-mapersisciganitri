@@ -195,7 +195,7 @@ Siapkan lembar kontak darurat (penanggung jawab data, developer, hosting, Cloudf
 **Kompensasi yang SUDAH dikode dan diuji** (`tests/Feature/Auth/HardeningWave2Test.php`, `HardeningWave1Test.php`):
 | Kompensasi | Rincian |
 |------------|---------|
-| Tidak ada akun tanpa faktor kedua | `hasEmailAuthentication()` selalu true; test matriks akun × panel memastikan OTP email aktif di `/admin` dan `/ortu` (menutup SEC-01) |
+| Tidak ada akun tanpa faktor kedua | Berlaku **selama saklar OTP menyala** (lihat §11). `hasEmailAuthentication()` mengikuti satu saklar global, tanpa pengecualian per akun/role/panel; test matriks akun × panel memastikan OTP email aktif di `/admin` dan `/ortu` saat saklar menyala (menutup SEC-01) |
 | Pemberitahuan tiap login | Email `SuperAdminLoggedIn` setiap Super Admin berhasil masuk (perangkat, jaringan kasar, penanda perangkat baru) |
 | OTP lebih pendek | Berlaku 3 menit untuk Super Admin (akun lain 5 menit) |
 | Tanpa "ingat perangkat" | Super Admin selalu ditantang OTP |
@@ -211,3 +211,25 @@ Siapkan lembar kontak darurat (penanggung jawab data, developer, hosting, Cloudf
 4. Periksa notifikasi "Akun Super Admin dipakai masuk": email yang tidak dikenali = insiden (lihat §7).
 
 **Risiko sisa:** phishing yang meneruskan OTP email secara real-time dan pengambilalihan kotak email tetap mungkin. Bila sekolah nanti menginginkan perlindungan lebih kuat, opsi yang tersedia adalah mengaktifkan kembali TOTP khusus Super Admin (perubahan kecil pada `SchoolAppAuthentication` dan satu middleware) atau memakai passkey.
+
+## 11. Saklar OTP login global, default mati (keputusan user 14 Nov 2026)
+
+**Keputusan:** satu saklar untuk OTP email saat login, berlaku untuk **semua** akun di kedua panel termasuk Super Admin, **default mati**. Hanya Super Admin yang bisa mengubah (halaman Sistem > Pengaturan keamanan, wajib konfirmasi identitas) atau pengelola server (`php artisan app:login-otp on|off`). Detail: 07 #11a.
+
+**Risiko yang diterima selama saklar mati:** semua akun, termasuk Super Admin yang memegang seluruh data anak, hanya dijaga **password**. Password yang bocor, ditebak, atau dipakai ulang di situs lain langsung membuka data. Konfirmasi identitas (sudo mode) juga turun menjadi password saja. Kompensasi §10 yang bergantung pada OTP (OTP 3 menit, sudo dengan OTP) tidak berlaku.
+
+**Kontrol yang tetap jalan saat mati:** penguncian akun/IP setelah 10 kegagalan, password minimal 10 karakter + cek password bocor, email pemberitahuan setiap Super Admin masuk, sudo mode (password), batas waktu sesi, audit log, TOTP bagi guru/ortu yang memasangnya sendiri.
+
+**Kompensasi khusus saklar:**
+
+| Kompensasi | Implementasi |
+|---|---|
+| Tidak bisa terlupa | `app:preflight` mencetak PERINGATAN (dan mencatat log) setiap kali dijalankan di produksi selama OTP mati; beranda Super Admin menampilkan banner merah |
+| Perubahan terlacak | Setiap perubahan dicatat audit (`security.login_otp_enabled/disabled`, `via` panel/cli) dan diberitahukan lewat email ke **semua** Super Admin |
+| Hanya Super Admin | Halaman dicek lewat role `super_admin` (bukan izin yang bisa diberikan ke role lain); method yang mengubah saklar `protected` (tidak bisa dipanggil dari browser); aksi dibungkus sudo mode |
+| Tidak ada akun "turun" sendirian | Tidak ada pengecualian per akun/role/panel (pelajaran SEC-01) |
+| Sesi lama tidak terbawa | Menyalakan OTP mencabut semua sesi lain (yang dibuat hanya dengan password); jumlahnya dicatat di audit (SEC-53) |
+| Gagal tertutup | Bila pengaturan gagal dibaca (selain tabel belum ada saat deploy pertama), OTP dianggap **menyala** dan error dilaporkan (SEC-52) |
+| Pemulihan | Bila OTP dinyalakan tetapi email tidak terkirim: `php artisan app:login-otp off` dari SSH, atau phpMyAdmin (13-DEPLOY §17) |
+
+**Syarat operasional:** OTP **dinyalakan sebelum data siswa asli dimasukkan** (13-DEPLOY §15). Sebelum menyalakan, pastikan email terkirim (uji "Lupa password" ke akun sendiri).

@@ -50,7 +50,7 @@ Centang yang relevan. Tiap butir yang berlaku **harus punya test** (gagal bila p
 - [ ] HTML dari editor: model memakai `SanitizesHtml`; URL yang diketik admin lewat `SafeUrl` (hanya `/path` atau `https://`); tidak ada `{!! !!}` selain konten yang sudah lolos sanitasi.
 
 **E. Login / sesi / akses akun**
-- [ ] Setiap akun tetap punya faktor kedua (OTP email) di **kedua panel** (guard dan sesi dipakai bersama).
+- [ ] Faktor kedua (OTP email) hanya diatur oleh **satu saklar global** `App\Auth\LoginOtp` (keputusan user 14 Nov 2026, default mati): saat menyala, setiap akun di **kedua panel** wajib OTP (guard dan sesi dipakai bersama). Jangan menambah pengecualian per akun/role/panel atau jalur login yang melewati saklar (SEC-01).
 - [ ] Jawaban seragam (isi + waktu) untuk akun terdaftar/tidak; penghitung percobaan **atomik** (`Cache::increment`/`RateLimiter`), dihitung sebelum kode diperiksa.
 - [ ] Email OTP/notifikasi tanpa tautan login; email sistem dari domain `.sch.id`; kuota email dihitung (OTP dicadangkan).
 - [ ] Perubahan email/password: notifikasi ke pemilik, perangkat tepercaya dicabut, `remember_token` diputar.

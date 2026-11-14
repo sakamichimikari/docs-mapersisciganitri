@@ -9,6 +9,20 @@ Progres proyek secara keseluruhan (fase, blocker, langkah berikutnya, cara lanju
 
 ## [Unreleased]
 
+### Ditambahkan (14 Nov 2026): saklar OTP login
+- Menu **Sistem → Pengaturan keamanan** (hanya Super Admin): menyalakan/mematikan kode verifikasi (OTP) email saat login untuk **semua akun di kedua panel, termasuk Super Admin**. **Default mati** (keputusan user, 07 #11a). Mengubahnya wajib konfirmasi identitas.
+- Perintah `php artisan app:login-otp [on|off]` untuk melihat/mengubah saklar dari server (pemulihan bila email tidak terkirim).
+- Tabel baru `settings` (migrasi `2026_11_14_150000_create_settings_table`).
+
+### Diubah
+- Konfirmasi identitas (sudo mode) hanya meminta **password** selama OTP mati dan user tidak memakai TOTP.
+- `app:preflight` kini punya **peringatan** yang tidak menggagalkan deploy; selama OTP mati di produksi ia mencetak PERINGATAN dan mencatat log. Beranda Super Admin menampilkan banner merah selama OTP mati.
+
+### Keamanan (saklar OTP; laporan [REPORT-2026-11-14-saklar-otp](security-reports/REPORT-2026-11-14-saklar-otp.md))
+- Risiko diterima user: selama OTP mati, data anak hanya dijaga password (08 §11). **Nyalakan sebelum data siswa asli dimasukkan** (13-DEPLOY §15).
+- Setiap perubahan saklar dicatat audit ("OTP login dinyalakan/dimatikan") dan diemailkan langsung ke semua Super Admin.
+- SEC-52: gangguan baca pengaturan → OTP dianggap menyala (gagal tertutup). SEC-53: menyalakan OTP mengeluarkan semua sesi lain. SEC-54: aksi berarah tetap (konfirmasi "nyalakan" tidak pernah mematikan).
+
 ### Keamanan (tindak lanjut uji browser 14 Nov 2026; app `159231c`)
 - **CSP**: ditambah `worker-src 'self' blob:` (FilePond memakai Web Worker dari blob:; tanpa ini unggah foto rusak bila `CSP_MODE=enforce`), dan `img-src` tidak lagi mengizinkan `https:` umum (hanya `'self' data: blob:`; gambar eksternal di isi berita akan terblokir).
 - **Avatar** panel admin dan ortu kini inisial lokal (`App\Filament\Support\InitialsAvatarProvider`, SVG data-URI); tidak ada lagi permintaan ke ui-avatars.com (nama pengguna tidak terkirim ke pihak ketiga).

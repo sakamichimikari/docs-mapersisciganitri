@@ -285,7 +285,8 @@ Cek: `https://domain/.env` dan `https://domain/../composer.json` harus **404/403
 ## 14. Uji sebelum diumumkan (🛠 + 👤)
 
 - [ ] Website publik tampil, gambar muncul, form kontak terkirim (cek menu Pesan)
-- [ ] `/admin/login`: login Super Admin → OTP email masuk ke inbox (bukan spam) → masuk; email pemberitahuan "Super Admin masuk" juga diterima
+- [ ] `/admin/login`: login Super Admin dengan password saja (OTP login default **mati**; `app:preflight` menampilkan PERINGATAN soal ini, itu wajar) → masuk; email pemberitahuan "Super Admin masuk" diterima
+- [ ] **Nyalakan OTP**: uji "Lupa password" dulu (email harus sampai), lalu **Sistem → Pengaturan keamanan → Nyalakan OTP login**. Keluar, masuk lagi → OTP email masuk ke inbox (bukan spam). Bila email ternyata tidak sampai dan tidak ada yang bisa masuk: `php artisan app:login-otp off` lewat SSH, perbaiki email (§8), lalu nyalakan lagi
 - [ ] Email undangan & kode OTP terkirim dari `no-reply@...`, lolos SPF/DKIM (lihat "Show original" di Gmail)
 - [ ] `curl -I https://domain/admin/login` → ada `Cache-Control: no-store`, `X-Frame-Options: DENY`
 - [ ] Coba login salah 10× dari HP lain → akun terkunci 15 menit + email pemberitahuan
@@ -298,6 +299,7 @@ Cek: `https://domain/.env` dan `https://domain/../composer.json` harus **404/403
 
 ## 15. Isi data & go-live (👤 operator + 🛠)
 
+0. **Pastikan OTP login MENYALA** (Sistem → Pengaturan keamanan, atau `php artisan app:login-otp`) **sebelum** data siswa asli masuk. Tanpa OTP, data anak hanya dijaga password (docs 08 §11).
 1. Panel → **Website → Profil sekolah**: logo, warna, alamat, kontak, kepsek, sambutan, visi-misi.
 2. Hapus/ubah semua konten bertanda "(Contoh)" bila sempat dibuat. Di produksi seeder contoh tidak berjalan.
 3. **Halaman lain → Kebijakan privasi**: isi versi yang **disetujui kepala sekolah** (docs 06 §7).
@@ -307,7 +309,7 @@ Cek: `https://domain/.env` dan `https://domain/../composer.json` harus **404/403
 7. Latih operator & guru (docs `11-PROGRESS.md`; buku panduan operator).
 8. Umumkan alamat website.
 
-Checklist keamanan terakhir (docs 06 §7, 08 §8): Super Admin bukan email developer · 2FA cPanel/Cloudflare/Brevo/GitHub aktif · kontak darurat insiden siap · `APP_DEBUG=false`.
+Checklist keamanan terakhir (docs 06 §7, 08 §8): **OTP login menyala** (`app:preflight` tanpa peringatan) · Super Admin bukan email developer · 2FA cPanel/Cloudflare/Brevo/GitHub aktif · kontak darurat insiden siap · `APP_DEBUG=false`.
 
 ## 16. Pembaruan rutin (🛠)
 
@@ -332,6 +334,7 @@ Skrip `scripts/deploy.sh` menyalakan mode pemeliharaan, menarik kode, memasang d
 | Gejala | Penyebab & solusi |
 |--------|-------------------|
 | `deploy.sh` berhenti di "Periksa konfigurasi produksi" | `app:preflight` menemukan pengaturan `.env` yang tidak aman; daftar masalahnya tercetak. Perbaiki `.env`, `php artisan optimize`, lalu ulangi. Bila berhenti pada pemeriksaan **kedua**, situs masih mode pemeliharaan: perbaiki lalu `php artisan up` |
+| Setelah OTP login dinyalakan tidak ada yang bisa masuk (kode tidak sampai) | Email belum berfungsi. Matikan sementara: `php artisan app:login-otp off` lewat SSH, **atau** tanpa SSH lewat cPanel → phpMyAdmin → tabel `settings` → baris `login_otp_enabled` → ubah `value` menjadi `false`. Perbaiki email (§8), uji "Lupa password", lalu nyalakan lagi dari panel |
 | Halaman "500 Server Error" | `storage/logs/laravel.log`. Sering karena izin folder: `chmod -R 775 storage bootstrap/cache` |
 | Tampilan tanpa gaya / "Vite manifest not found" | Folder `public/build` belum diunggah (§9) |
 | Panel admin tanpa gaya | `php artisan filament:assets && php artisan optimize` |

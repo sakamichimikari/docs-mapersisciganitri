@@ -26,6 +26,7 @@ User memutuskan #2, #3, #6, #11 secara eksplisit, lalu menyetujui **semua defaul
 | 9 | Koreksi absensi | H+3 oleh guru, setelah itu hanya admin |
 | 10 | Absensi guru | Belum (P2) |
 | 11 | Kanal OTP | Email saja |
+| 11a | Saklar OTP login (**14 Nov 2026**) | **Satu saklar global** untuk semua akun di kedua panel, **termasuk Super Admin**; **default MATI**; hanya Super Admin yang bisa mengubah (Sistem > Pengaturan keamanan, dengan konfirmasi identitas) atau pengelola server lewat `php artisan app:login-otp on/off`. Selama mati: peringatan di `app:preflight` (tidak menggagalkan deploy) dan di beranda Super Admin. Opsi yang ditolak user: saklar per kelompok/per pengguna, Super Admin tetap wajib OTP, default mati tanpa peringatan. Risiko: 08 §11 |
 | 12 / S1 | TOTP Super Admin | Wajib sejak go-live |
 | 13 | Retensi | Audit log 2 tahun; alumni diarsipkan |
 | 14 | Kategori berita | Kegiatan, Prestasi, Akademik, Pengumuman, SPMB; tanpa migrasi konten lama di v1 |

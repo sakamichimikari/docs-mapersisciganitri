@@ -87,6 +87,13 @@ Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dic
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
 
+### 14 Nov 2026 (25) · mughny18 + Claude Code: saklar OTP login (default mati)
+- **Keputusan user:** satu saklar global OTP email saat login, berlaku untuk semua akun termasuk Super Admin, default mati, hanya Super Admin yang bisa mengubah; peringatan di preflight + beranda (07 #11a, risiko 08 §11).
+- Kode: `App\Auth\LoginOtp` + tabel `settings`, halaman Sistem → Pengaturan keamanan (sudo), `php artisan app:login-otp`, notifikasi `LoginOtpChanged`, konfirmasi identitas password-saja saat mati, `ProductionPreflight::warnings()`, banner beranda. Test `LoginOtpToggleTest` (20 test); test lama berjalan dengan OTP menyala.
+- **Security gate PENUH** (review independen subagen): 0 CRITICAL/HIGH; 2 MEDIUM + 4 LOW diperbaiki (gagal tertutup, cabut sesi saat dinyalakan, aksi berarah tetap, test, label audit). Laporan [REPORT-2026-11-14-saklar-otp](security-reports/REPORT-2026-11-14-saklar-otp.md). Belum dicek: uji browser, pemindai trivy/semgrep/gitleaks.
+- Dokumen: 05, 06, 07, 08 §11, 13-DEPLOY (§14 uji nyalakan OTP, §15 wajib menyala sebelum data asli, §17 pemulihan via phpMyAdmin), 15-PANDUAN-OPERATOR.html (bagian baru "Menyalakan atau mematikan kode verifikasi"), security-gate FITUR-BARU/RUNBOOK.
+- **Lokal:** jalankan `php artisan migrate` setelah pull (tabel `settings`).
+
 ### 14 Nov 2026 (24) · mughny18 + Claude Code: rekomendasi hosting
 - Rekomendasi (belum dibeli): **DomaiNesia Nimbus Go, server Jakarta**, ± Rp32.000/bulan (siklus 24 bulan ± Rp768 rb di muka), total ± Rp400–450 rb/tahun dengan domain. Garansi uang kembali 30 hari dipakai sebagai masa uji coba (data fiktif, `APP_ENV=production`). Wajib tanya CS dulu: PHP 8.3, Composer via SSH, cron tiap 1 menit. Rincian + penyedia yang dicoret (Rumahweb: cron min. 1 jam; Hostinger: hPanel + 48 bulan; crazyhost: cron 15 menit; Netlify/Vercel: tanpa PHP) di 02-STACK §2a; 13-DEPLOY §2 merujuk ke sana.
 

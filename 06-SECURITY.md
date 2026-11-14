@@ -41,12 +41,14 @@ Bagian "tidak disebut" berarti tidak ada di halaman dokumentasi; **verifikasi di
 
 **Catatan (diubah 14 Nov 2026):** OTP email hanya sekuat keamanan akun email user. Keputusan user: **Super Admin TIDAK memakai authenticator; OTP email saja**, sama seperti guru (membalik keputusan S1 yang tadinya mewajibkan TOTP). Konsekuensinya, **email operator adalah kunci seluruh sistem**: siapa pun yang menguasai email itu dan mengetahui passwordnya menguasai semua data anak. Kompensasi yang wajib ada (sudah dikode, lihat 05 §1a): (1) email pemberitahuan **setiap** Super Admin berhasil masuk; (2) OTP Super Admin berlaku 3 menit; (3) tanpa "ingat perangkat" untuk Super Admin; (4) sudo mode (konfirmasi ulang password + OTP) untuk aksi sensitif tetap berlaku; (5) kuota OTP dilindungi (email penguncian maks 1/hari/akun). **Syarat operasional:** akun email operator/Super Admin harus akun sekolah (bukan pribadi) dengan password unik dan **verifikasi 2 langkah aktif di penyedia email itu sendiri**; minimal 2 akun Super Admin berbeda supaya ada cadangan. TOTP tetap tersedia opsional untuk guru/ortu.
 
+**Saklar OTP login (keputusan user 14 Nov 2026):** OTP email saat login bisa dinyalakan/dimatikan untuk **semua akun sekaligus** (termasuk Super Admin) oleh Super Admin di Sistem > Pengaturan keamanan (dengan konfirmasi identitas), atau dari server dengan `php artisan app:login-otp on|off`. **Default mati.** Selama mati, akun masuk hanya dengan password dan konfirmasi identitas hanya meminta password; `app:preflight` dan beranda Super Admin memberi peringatan, setiap perubahan dicatat audit dan diberitahukan ke semua Super Admin. Saat dinyalakan, semua sesi lain dicabut (harus masuk ulang dengan kode). **Wajib dinyalakan sebelum data siswa asli dimasukkan.** Risiko dan kompensasi: 08 §11.
+
 Reset password juga memakai link/OTP email (berlaku 30 menit) dan mencabut semua sesi lain setelah berhasil.
 
 ## 3. Otorisasi
 - RBAC (spatie/laravel-permission) ditambah **Policy per data** (lihat 05-SPEC-BE §4).
 - Prinsip *least privilege*: role bawaan hanya diberi permission minimum.
-- Aksi sensitif (ubah role, hapus siswa, ekspor data siswa) membutuhkan **konfirmasi ulang password/OTP** (sudo mode, berlaku 10 menit).
+- Aksi sensitif (ubah role, hapus siswa, ekspor data siswa) membutuhkan **konfirmasi ulang password/OTP** (sudo mode, berlaku 10 menit; hanya password bila saklar OTP login mati dan user tidak memakai TOTP).
 - Setiap endpoint diuji dengan test otorisasi, termasuk skenario ortu A mencoba membuka anak ortu B (IDOR).
 
 ## 4. Perlindungan data
