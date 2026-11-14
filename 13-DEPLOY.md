@@ -113,6 +113,7 @@ APP_LOCALE=id
 APP_FAKER_LOCALE=id_ID
 
 LOG_LEVEL=warning
+LOG_STACK=daily              # log harian, otomatis dibuang setelah 14 hari
 
 DB_CONNECTION=mysql
 DB_HOST=localhost
@@ -199,7 +200,10 @@ php artisan db:seed --class=SchoolProfileSeeder --force
 php artisan storage:link
 php artisan optimize
 php artisan filament:optimize
+php artisan app:preflight      # harus "Preflight lulus"; bila tidak, perbaiki .env sesuai daftar yang muncul
 ```
+
+`app:preflight` memeriksa konfigurasi produksi yang berbahaya bila salah: `APP_DEBUG` mati, cookie `Secure`, mailer bukan `log`, alamat pengirim, kunci terisi, password backup, email notifikasi backup, dan lain-lain. `scripts/deploy.sh` menjalankannya otomatis sebelum situs dimatikan dan sebelum dibuka kembali.
 
 Buat **Super Admin pertama**, sebaiknya akun operator sekolah, bukan developer. Super Admin masuk dengan **OTP email** (tanpa aplikasi authenticator), jadi email itu menjadi kunci seluruh sistem: pakai email **milik sekolah** yang 2FA-nya aktif, jangan email pribadi yang dipakai bersama:
 
@@ -323,6 +327,7 @@ Skrip `scripts/deploy.sh` menyalakan mode pemeliharaan, menarik kode, memasang d
 
 | Gejala | Penyebab & solusi |
 |--------|-------------------|
+| `deploy.sh` berhenti di "Periksa konfigurasi produksi" | `app:preflight` menemukan pengaturan `.env` yang tidak aman; daftar masalahnya tercetak. Perbaiki `.env`, `php artisan optimize`, lalu ulangi. Bila berhenti pada pemeriksaan **kedua**, situs masih mode pemeliharaan: perbaiki lalu `php artisan up` |
 | Halaman "500 Server Error" | `storage/logs/laravel.log`. Sering karena izin folder: `chmod -R 775 storage bootstrap/cache` |
 | Tampilan tanpa gaya / "Vite manifest not found" | Folder `public/build` belum diunggah (§9) |
 | Panel admin tanpa gaya | `php artisan filament:assets && php artisan optimize` |

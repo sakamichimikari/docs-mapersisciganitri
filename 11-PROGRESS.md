@@ -87,6 +87,12 @@ Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dic
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
 
+### 14 Nov 2026 (19) · mughny18 + Claude Code: sinkron setelah Gelombang 3
+- Tarik app `72a679f` (Gelombang 3 session security): 288 test lulus di tree utama.
+- `scripts/deploy.sh`: `app:preflight` dijalankan sebelum situs dimatikan dan sebelum dibuka kembali. 13-DEPLOY §7/§10/§17 (`LOG_STACK=daily`, langkah preflight, troubleshooting) dan 05 §5 (penghapusan file siswa, penyapu lampiran yatim, backup Google Drive) disesuaikan.
+- **Diterima/ditunda oleh session security (perlu diketahui user):** SEC-34 (NIK duplikat belum dicegah unik), SEC-35 (masa berlaku URL foto siswa privat), SEC-38 (email notifikasi backup kosong; kini ditangkap preflight), SEC-46 (deteksi perangkat baru hanya dari browser), SEC-50 (URL media sosial/SPMB menerima skema selain https). Rincian: [laporan](security-reports/REPORT-2026-11-14.md) §9.
+
+
 ### 14 Nov 2026 (18) · mughny18 + Claude Code (session security): Gelombang 3
 **Dikerjakan** (app `72a679f` di `main`; 288 test lulus): SEC-11, 12, 13, 16, 23, 27, 28, 30, 31, 32, 33, 40, 45. Rincian: 14-CHANGELOG bagian Keamanan Gelombang 3; status per temuan: laporan §9.
 **Catatan untuk session/kontributor lain**

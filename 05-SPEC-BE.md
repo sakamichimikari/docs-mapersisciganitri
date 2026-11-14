@@ -105,10 +105,13 @@ Satu entri cron: `* * * * * cd ~/app && php artisan schedule:run >> /dev/null 2>
 | Terbitkan berita/agenda terjadwal | Tiap menit |
 | Hapus OTP, token undangan, sesi kedaluwarsa | Harian |
 | Kirim undangan ortu bertahap: batas harian (usulan 200/hari, per kelas), sisa kuota Brevo dicadangkan untuk OTP; catat jumlah email terkirim per hari dan kirim alert saat ≥ 80% kuota (lihat 06 §5) | Harian |
-| `backup:run` (DB + storage) → Google Drive, `backup:clean`, `backup:monitor` (email jika gagal) | Harian 01:00 |
+| `backup:run` (DB + storage, zip terenkripsi), `backup:clean`, `backup:monitor` (email jika gagal) | Harian 01:00–03:00 |
 | Pruning audit log > 2 tahun, pesan kontak > 1 tahun | Bulanan |
 | Nonaktifkan akun ortu ± 1 tahun setelah semua anaknya lulus/pindah | Bulanan |
 | Hapus lampiran KK dari pengajuan yang sudah selesai (+ masa tenggang 30 hari) | Harian |
+| Saat siswa dihapus: foto siswa dan lampiran pengajuannya ikut dihapus (hook `Student::deleting`). Penyapu harian menghapus lampiran pengajuan yang tidak lagi dirujuk data mana pun (`PrivateFileSweeper`) | Saat hapus + harian 02:52 |
+| File publik (foto berita/agenda/galeri/guru/prestasi/ekskul, dokumen unduhan, lampiran editor) dihapus saat kontennya dihapus atau diganti (`DeletesPublicFiles`, SEC-24) | Saat hapus/ubah |
+| Salinan backup ke Google Drive sekolah (`backup:offsite`), hapus salinan Drive > 30 hari; email peringatan bila > 26 jam | Harian 02:15 / 03:05 |
 | Hapus NIK/KK siswa yang sudah diarsipkan. **Baru diaktifkan setelah masa wajib simpan dikonfirmasi Disdik** | Bulanan |
 
 ## 6. Import data Dapodik
