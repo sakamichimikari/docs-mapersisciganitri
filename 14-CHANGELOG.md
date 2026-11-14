@@ -37,6 +37,7 @@ Kode di `main` repo app (commit `2a22422`, `ad67a3a`, `2780958`); test baru `Har
 - Aksi "Atur password baru" di menu Pengguna (session lain) boleh dipertahankan sebagai cadangan operator; alur utama kini lupa password.
 
 ### Diubah (keputusan user 14 Nov 2026)
+- Buku panduan operator kini berupa halaman HTML ramah awam (`15-PANDUAN-OPERATOR.html`), menggantikan versi .md.
 - **Super Admin tidak memakai aplikasi authenticator (Google Authenticator dll.), cukup OTP email.** Mengganti keputusan 06 §2 "TOTP wajib Super Admin". Perubahan kode dikerjakan session security (beserta kompensasi risikonya); dokumen 04, 13, 15 sudah disesuaikan.
 
 ### Ditambahkan (14 Nov 2026, setelah audit)

@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buku Panduan Panel Sekolah</title>
+<meta name="description" content="Panduan memakai panel website SDN 110 Pasirkaliki Komarabudi untuk operator dan guru.">
+<style>
+  :root {
+    --tinta: #1f2a44;
+    --tinta-pudar: #4a5572;
+    --merah: #b3261e;
+    --merah-muda: #fbeceb;
+    --garis: #3d6fb6;
+    --garis-muda: #dce6f5;
+    --kertas: #fbfcfe;
+    --putih: #ffffff;
+    --stabilo: #f6c343;
+    --stabilo-muda: #fff6d9;
+    --batas: #d5dbe7;
+    --hijau: #1e6b3a;
+    --hijau-muda: #e6f4ea;
+    --ukuran: 19px;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: var(--ukuran); scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--kertas);
+    color: var(--tinta);
+    font-family: "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--garis); text-underline-offset: 3px; }
+  a:hover { color: var(--merah); }
+  :focus-visible { outline: 3px solid var(--merah); outline-offset: 3px; border-radius: 4px; }
+  .lompat { position: absolute; left: -999px; top: 0; background: var(--putih); padding: .5rem 1rem; z-index: 50; }
+  .lompat:focus { left: 1rem; top: 1rem; }
+  .tersembunyi { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Kepala */
+  .kepala { background: var(--tinta); color: var(--putih); border-bottom: 6px solid var(--merah); }
+  .kepala-isi { max-width: 52rem; margin: 0 auto; padding: 2rem 1rem 1.75rem; }
+  .sekolah { margin: 0; font-size: .85rem; letter-spacing: .01em; color: #c9d3e6; }
+  .kepala h1 { margin: .25rem 0 .5rem; font-size: 2rem; line-height: 1.2; }
+  .kepala p { margin: 0; max-width: 38rem; color: #e7ecf5; }
+
+  /* Bilah alat */
+  .alat { position: sticky; top: 0; z-index: 20; background: var(--putih); border-bottom: 1px solid var(--batas); }
+  .alat-isi { max-width: 52rem; margin: 0 auto; padding: .6rem 1rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .cari { flex: 1 1 14rem; display: flex; gap: .4rem; }
+  .cari input {
+    flex: 1; min-width: 0; font: inherit; font-size: .95rem; padding: .55rem .75rem;
+    border: 2px solid var(--batas); border-radius: 8px; color: var(--tinta); background: var(--putih);
+  }
+  .cari input:focus { border-color: var(--garis); outline: none; }
+  .tombol {
+    font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
+    padding: .55rem .85rem; min-height: 2.75rem; border-radius: 8px;
+    border: 2px solid var(--batas); background: var(--putih); color: var(--tinta);
+    display: inline-flex; align-items: center; gap: .35rem; text-decoration: none;
+  }
+  .tombol:hover { border-color: var(--garis); color: var(--tinta); }
+  .tombol[aria-pressed="true"] { background: var(--tinta); color: var(--putih); border-color: var(--tinta); }
+  .ukuran-huruf { display: inline-flex; gap: .25rem; align-items: center; }
+  .ukuran-huruf span { font-size: .85rem; color: var(--tinta-pudar); margin-right: .15rem; }
+  .info-cari { max-width: 52rem; margin: 0 auto; padding: 0 1rem; }
+  .info-cari p { margin: .75rem 0 0; padding: .6rem .9rem; background: var(--garis-muda); border-radius: 8px; font-size: .95rem; }
+
+  main { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+
+  /* Saya ingin */
+  .pilih h2 { margin-top: .5rem; }
+  .kelompok { margin: 1.25rem 0 0; }
+  .kelompok h3 { margin: 0 0 .5rem; font-size: 1rem; color: var(--tinta-pudar); }
+  .tugas { list-style: none; margin: 0; padding: 0; border: 1px solid var(--batas); border-radius: 10px; background: var(--putih); overflow: hidden; }
+  .tugas li + li { border-top: 1px solid var(--batas); }
+  .tugas a {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: .85rem 1rem; color: var(--tinta); text-decoration: none; min-height: 3.25rem;
+  }
+  .tugas a:hover { background: var(--garis-muda); }
+  .tugas a span:first-child { font-weight: 600; }
+  .tugas a span:last-child { color: var(--garis); font-size: 1.3rem; line-height: 1; flex-shrink: 0; }
+
+  /* Bagian */
+  section.bagian { margin-top: 3rem; padding-top: 1.75rem; border-top: 2px solid var(--garis-muda); }
+  h2 { font-size: 1.55rem; line-height: 1.25; margin: 0 0 .5rem; }
+  h3 { font-size: 1.15rem; margin: 1.75rem 0 .5rem; }
+  .untuk { display: inline-block; margin: 0 0 1rem; padding: .15rem .65rem; border-radius: 999px; background: var(--merah-muda); color: var(--merah); font-size: .85rem; font-weight: 600; }
+  p { margin: .6rem 0; }
+  .ringkas { color: var(--tinta-pudar); font-size: 1.02rem; }
+
+  /* Jalur menu: tampil seperti tombol di layar */
+  .jalur { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .3rem; vertical-align: middle; }
+  .jalur b {
+    font-weight: 600; font-size: .9rem; padding: .05rem .5rem; border-radius: 6px;
+    background: var(--garis-muda); color: var(--tinta); border: 1px solid #c3d3ec; white-space: nowrap;
+  }
+  .jalur i { font-style: normal; color: var(--tinta-pudar); }
+  .tbl { font-weight: 700; }
+
+  /* Langkah bernomor */
+  ol.langkah { list-style: none; counter-reset: langkah; margin: 1rem 0; padding: 0; }
+  ol.langkah > li { counter-increment: langkah; position: relative; padding: 0 0 1rem 3.25rem; min-height: 2.5rem; }
+  ol.langkah > li::before {
+    content: counter(langkah); position: absolute; left: 0; top: -.1rem;
+    width: 2.25rem; height: 2.25rem; border-radius: 50%;
+    background: var(--tinta); color: var(--putih); font-weight: 700;
+    display: flex; align-items: center; justify-content: center; font-size: 1rem;
+  }
+  ol.langkah > li:not(:last-child)::after {
+    content: ""; position: absolute; left: 1.08rem; top: 2.3rem; bottom: .2rem; width: 2px; background: var(--garis-muda);
+  }
+  ul { padding-left: 1.3rem; }
+  li { margin: .25rem 0; }
+
+  /* Kotak catatan */
+  .kotak { border-radius: 10px; padding: .9rem 1rem; margin: 1.1rem 0; border-left: 6px solid; }
+  .kotak > :first-child { margin-top: 0; }
+  .kotak > :last-child { margin-bottom: 0; }
+  .kotak strong.judul { display: block; margin-bottom: .2rem; }
+  .penting { background: var(--stabilo-muda); border-color: var(--stabilo); }
+  .tips { background: var(--hijau-muda); border-color: var(--hijau); }
+  .larangan { background: var(--merah-muda); border-color: var(--merah); }
+
+  /* Daftar menu website */
+  dl.menu-web { margin: 1rem 0; border: 1px solid var(--batas); border-radius: 10px; background: var(--putih); }
+  dl.menu-web > div { padding: .8rem 1rem; }
+  dl.menu-web > div + div { border-top: 1px solid var(--batas); }
+  dl.menu-web dt { font-weight: 700; }
+  dl.menu-web dd { margin: .15rem 0 0; }
+  dl.menu-web dd small { display: block; color: var(--tinta-pudar); font-size: .9rem; margin-top: .2rem; }
+
+  /* Masalah: buka-tutup */
+  details { border: 1px solid var(--batas); border-radius: 10px; background: var(--putih); margin: .6rem 0; }
+  summary {
+    cursor: pointer; padding: .85rem 1rem; font-weight: 600; list-style: none;
+    display: flex; justify-content: space-between; gap: 1rem; align-items: center; min-height: 3.25rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 1.4rem; color: var(--garis); line-height: 1; flex-shrink: 0; }
+  details[open] summary::after { content: "–"; }
+  details[open] summary { border-bottom: 1px solid var(--batas); }
+  details .isi { padding: .5rem 1rem 1rem; }
+
+  /* Istilah */
+  dl.istilah > div { padding: .7rem 0; border-bottom: 1px solid var(--batas); }
+  dl.istilah dt { font-weight: 700; }
+  dl.istilah dd { margin: .1rem 0 0; }
+
+  .kontak-isi { display: grid; gap: .75rem; margin-top: 1rem; }
+  .kontak-isi div { border: 1px dashed var(--tinta-pudar); border-radius: 10px; padding: .75rem 1rem; background: var(--putih); }
+  .kontak-isi span { display: block; color: var(--tinta-pudar); font-size: .9rem; }
+  .garis-isi { display: block; border-bottom: 1px solid var(--tinta-pudar); height: 1.8rem; }
+
+  .ke-atas { display: inline-block; margin-top: 1rem; font-size: .9rem; }
+  footer { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; color: var(--tinta-pudar); font-size: .9rem; border-top: 1px solid var(--batas); }
+  [hidden] { display: none !important; }
+  mark { background: var(--stabilo); color: var(--tinta); padding: 0 .1rem; border-radius: 2px; }
+
+  @media (max-width: 40rem) {
+    html { scroll-padding-top: 1rem; }
+    .kepala h1 { font-size: 1.65rem; }
+    h2 { font-size: 1.35rem; }
+    /* Di HP bilah alat tidak menempel, supaya layar kecil tidak tertutup. */
+    .alat { position: static; }
+    .ukuran-huruf span { display: none; }
+    .tombol-cetak { display: none; }
+  }
+  @media print {
+    :root { --ukuran: 12pt; }
+    .alat, .info-cari, .lompat, .ke-atas, .pilih { display: none !important; }
+    body { background: #fff; }
+    .kepala { background: #fff; color: var(--tinta); border-bottom: 3px solid var(--merah); }
+    .kepala p, .sekolah { color: var(--tinta); }
+    section.bagian { break-inside: auto; }
+    h2, h3, summary { break-after: avoid; }
+    details { border: none; }
+    summary::after { content: ""; }
+    a { color: var(--tinta); text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi panduan</a>
+
+<header class="kepala" id="atas">
+  <div class="kepala-isi">
+    <p class="sekolah">SDN 110 Pasirkaliki Komarabudi, Kota Bandung</p>
+    <h1>Buku Panduan Panel Sekolah</h1>
+    <p>Untuk operator sekolah dan guru. Pilih apa yang ingin Anda kerjakan, lalu ikuti langkahnya satu per satu.</p>
+  </div>
+</header>
+
+<div class="alat" role="region" aria-label="Alat bantu baca">
+  <div class="alat-isi">
+    <form class="cari" role="search" onsubmit="return false">
+      <label for="kata-cari" class="tersembunyi">Cari di panduan</label>
+      <input id="kata-cari" type="search" placeholder="Cari, misalnya: absensi, lupa password" autocomplete="off">
+      <button type="button" class="tombol" id="hapus-cari" hidden>Hapus</button>
+    </form>
+    <div class="ukuran-huruf" role="group" aria-label="Ukuran huruf">
+      <span>Ukuran huruf</span>
+      <button type="button" class="tombol" data-ukuran="19px" aria-pressed="true">A</button>
+      <button type="button" class="tombol" data-ukuran="22px" aria-pressed="false" style="font-size:1rem">A+</button>
+      <button type="button" class="tombol" data-ukuran="25px" aria-pressed="false" style="font-size:1.1rem">A++</button>
+    </div>
+    <button type="button" class="tombol tombol-cetak" onclick="window.print()">Cetak</button>
+  </div>
+</div>
+<div class="info-cari" aria-live="polite"><p id="hasil-cari" hidden></p></div>
+
+<main id="isi">
+
+  <!-- ============ SAYA INGIN ============ -->
+  <section class="pilih" aria-labelledby="judul-pilih">
+    <h2 id="judul-pilih">Saya ingin…</h2>
+    <p class="ringkas">Ketuk salah satu, Anda akan langsung dibawa ke langkah-langkahnya.</p>
+
+    <div class="kelompok">
+      <h3>Untuk semua guru dan staf</h3>
+      <ul class="tugas">
+        <li><a href="#masuk"><span>Masuk ke panel</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#hp"><span>Memasang panel di HP seperti aplikasi</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#lupa-password"><span>Saya lupa password</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#keamanan"><span>Menjaga akun tetap aman</span><span aria-hidden="true">›</span></a></li>
+      </ul>
+    </div>
+
+    <div class="kelompok">
+      <h3>Untuk wali kelas dan guru mapel</h3>
+      <ul class="tugas">
+        <li><a href="#absensi"><span>Mengisi absensi harian</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#nilai"><span>Mengisi nilai dan membagikannya ke orang tua</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#rekap"><span>Melihat rekap dan mengunduh Excel</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#pengajuan"><span>Memeriksa pengajuan perubahan data dari orang tua</span><span aria-hidden="true">›</span></a></li>
+      </ul>
+    </div>
+
+    <div class="kelompok">
+      <h3>Untuk operator sekolah</h3>
+      <ul class="tugas">
+        <li><a href="#website"><span>Mengubah isi website (berita, agenda, foto)</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#akun-guru"><span>Membuat atau menutup akun guru</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#tahun-ajaran"><span>Menyiapkan tahun ajaran baru</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#orang-tua"><span>Mengundang orang tua ke portal</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#kenaikan-kelas"><span>Kenaikan kelas dan kelulusan</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#backup"><span>Memeriksa backup data</span><span aria-hidden="true">›</span></a></li>
+      </ul>
+    </div>
+
+    <div class="kelompok">
+      <h3>Bantuan</h3>
+      <ul class="tugas">
+        <li><a href="#masalah"><span>Ada masalah, apa yang harus dilakukan?</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#istilah"><span>Arti kata-kata yang muncul di panel</span><span aria-hidden="true">›</span></a></li>
+        <li><a href="#kontak"><span>Siapa yang dihubungi</span><span aria-hidden="true">›</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ MASUK ============ -->
+  <section class="bagian" id="masuk" aria-labelledby="h-masuk">
+    <h2 id="h-masuk">Masuk ke panel</h2>
+    <p class="untuk">Semua guru dan staf</p>
+    <p>Panel adalah tempat guru dan operator bekerja: mengisi absensi, nilai, dan isi website. Alamatnya adalah alamat website sekolah ditambah <strong>/admin</strong> di belakangnya.</p>
+
+    <ol class="langkah">
+      <li>Buka alamat panel di browser (Chrome, Edge, atau Safari).</li>
+      <li>Ketik <strong>email</strong> dan <strong>password</strong> Anda, lalu tekan <span class="tbl">Masuk</span>.</li>
+      <li>Buka email Anda. Akan ada pesan berisi <strong>kode 6 angka</strong>. Periksa juga folder <em>Spam</em> bila belum terlihat.</li>
+      <li>Ketik kode itu di panel, lalu tekan <span class="tbl">Verifikasi</span>. Selesai, Anda sudah masuk.</li>
+    </ol>
+
+    <div class="kotak tips">
+      <strong class="judul">Kode belum datang?</strong>
+      <p>Tunggu sekitar 1 menit, lalu tekan <span class="tbl">Kirim ulang</span>. Kode berlaku 5 menit. Kode hanya bisa diminta 5 kali dalam satu jam.</p>
+    </div>
+
+    <h3>Centang “Ingat perangkat ini”</h3>
+    <p>Bila Anda masuk dari HP atau laptop <strong>milik sendiri</strong>, centang pilihan ini. Panel tidak akan meminta kode email lagi selama 7 hari di perangkat itu.</p>
+    <div class="kotak larangan">
+      <strong class="judul">Jangan dicentang</strong>
+      <p>di komputer umum, warnet, atau komputer bersama di ruang guru.</p>
+    </div>
+
+    <h3>Keluar otomatis</h3>
+    <p>Bila panel tidak disentuh selama <strong>30 menit</strong>, Anda otomatis dikeluarkan. Paling lama satu kali masuk berlaku 12 jam. Ini untuk menjaga data siswa bila Anda lupa keluar. Cukup masuk lagi seperti biasa.</p>
+
+    <h3>Khusus operator (Super Admin)</h3>
+    <p>Operator juga masuk memakai kode dari email, dengan waktu lebih singkat: <strong>3 menit</strong>. Panel tidak pernah menawarkan “ingat perangkat” untuk operator.</p>
+    <div class="kotak penting">
+      <strong class="judul">Email operator adalah kunci seluruh sistem</strong>
+      <ul>
+        <li>Pakai email <strong>milik sekolah</strong>, bukan email pribadi yang dipakai bersama.</li>
+        <li>Aktifkan <strong>Verifikasi 2 Langkah</strong> di akun Google/Gmail tersebut.</li>
+        <li>Jangan pernah memberitahukan password email kepada siapa pun.</li>
+        <li>Setiap kali operator masuk, email pemberitahuan dikirim. Bila Anda menerima pemberitahuan itu padahal <strong>tidak sedang masuk</strong>, segera ganti password dan lihat bagian <a href="#masalah">Ada masalah</a>.</li>
+      </ul>
+    </div>
+    <a class="ke-atas" href="#atas">Kembali ke atas</a>
+  </section>
+
+  <!-- ============ HP ============ -->
+  <section class="bagian" id="hp" aria-labelledby="h-hp">
+    <h2 id="h-hp">Memasang panel di HP seperti aplikasi</h2>
+    <p class="untuk">Semua guru dan staf</p>
+    <p>Panel bisa dipasang di layar HP sehingga tampil seperti aplikasi, dengan menu di bagian bawah layar. Tidak perlu mengunduh apa pun dari Play Store.</p>
+    <h3>HP Android (Chrome)</h3>
+    <ol class="langkah">
+      <li>Buka alamat panel di Chrome.</li>
+      <li>Ketuk tombol <span class="tbl">⋮</span> (tiga titik) di pojok kanan atas.</li>
+      <li>Pilih <span class="tbl">Tambahkan ke layar utama</span>, lalu <span class="tbl">Tambahkan</span>.</li>
+      <li>Ikon sekolah muncul di layar HP. Ketuk ikon itu untuk membuka panel.</li>
+    </ol>
+    <h3>iPhone (Safari)</h3>
+    <ol class="langkah">
+      <li>Buka alamat panel di Safari.</li>
+      <li>Ketuk tombol <span class="tbl">Bagikan</span> (kotak dengan panah ke atas).</li>
+      <li>Pilih <span class="tbl">Tambah ke Layar Utama</span>.</li>
+    </ol>
+    <a class="ke-atas" href="#atas">Kembali ke atas</a>
+  </section>
+
+  <!-- ============ LUPA PASSWORD ============ -->
+  <section class="bagian" id="lupa-password" aria-labelledby="h-lupa">
+    <h2 id="h-lupa">Saya lupa password</h2>
+    <p class="untuk">Semua guru dan staf</p>
+    <ol class="langkah">
+      <li>Di halaman masuk, tekan tulisan <span class="tbl">Lupa password?</span></li>
+      <li>Ketik email Anda, lalu tekan tombol kirim.</li>
+      <li>Buka email Anda. Tekan tautan di dalamnya. Tautan hanya berlaku <strong>30 menit</strong>.</li>
+      <li>Buat password baru, ketik dua kali, lalu simpan. Semua perangkat lain yang sedang masuk dengan akun Anda otomatis dikeluarkan.</li>
+    </ol>
+    <div class="kotak tips">
+      <strong class="judul">Tidak bisa membuka email?</strong>
+      <p>Hubungi operator. Operator bisa membuatkan password baru untuk Anda (lihat <a href="#akun-guru">Membuat atau menutup akun guru</a>). Minta password itu disampaikan <strong>langsung</strong>, bukan lewat grup.</p>
+    </div>
+    <a class="ke-atas" href="#atas">Kembali ke atas</a>
+  </section>
+
+  <!-- ============ KEAMANAN ============ -->
+  <section class="bagian" id="keamanan" aria-labelledby="h-aman">
+    <h2 id="h-aman">Menjaga akun tetap aman</h2>
+    <p class="untuk">Semua guru dan staf</p>
+    <ul>
+      <li><strong>Satu orang, satu akun.</strong> Jangan meminjamkan akun, termasuk kepada sesama guru.</li>
+      <li>Password minimal <strong>10 huruf/angka</strong>. Kalimat pendek yang mudah Anda ingat (misalnya tiga kata digabung) lebih aman daripada kata pendek yang rumit.</li>
+      <li>Bila salah password atau kode <strong>10 kali berturut-turut</strong>, akun dikunci 15 menit dan Anda menerima email pemberitahuan.</li>
+    </ul>
+
+    <h3>Melihat di mana akun Anda sedang dipakai</h3>
+    <p>Buka menu akun (lingkaran berisi inisial nama Anda di pojok kanan atas; di HP tab <span class="jalur"><b>Akun</b></span>), lalu pilih <span class="jalur"><b>Perangkat &amp; sesi</b></span>.</p>
+    <p>Bila ada perangkat yang tidak Anda kenal, tekan <span class="tbl">Keluarkan</span>, lalu segera ganti password.</p>
+
+    <h3>Mengapa panel meminta password lagi?</h3>
+    <p>Untuk pekerjaan penting, misalnya mengunduh data siswa ke Excel, melihat NIK lengkap, atau kenaikan kelas, panel meminta <strong>password dan kode sekali lagi</strong>. Setelah itu Anda bebas bekerja selama 10 menit tanpa ditanya lagi. Ini disengaja untuk melindungi data anak.</p>
+    <a class="ke-atas" href="#atas">Kembali ke atas</a>
+  </section>
+
+  <!-- ============ ABSENSI ============ -->
+  <section class="bagian" id="absensi" aria-labelledby="h-absensi">
+    <h2 id="h-absensi">Mengisi absensi harian</h2>
+    <p class="untuk">Wali kelas</p>
+    <p>Buka menu <span class="jalur"><b>Akademik</b><i>›</i><b>Absensi harian</b></span>. Di HP, ketuk tab <span class="jalur"><b>Absensi</b></span> di bawah layar.</p>
+    <ol class="langkah">
+      <li>Semua siswa sudah otomatis tertulis <strong>Hadir</strong>.</li>
+      <li>Ketuk nama siswa yang tidak masuk, lalu pilih <strong>Sakit</strong>, <strong>Izin</strong>, atau <strong>Alpa</strong> (tanpa keterangan). Tambahkan catatan bila perlu, misalnya “surat dokter menyusul”.</li>
+      <li>Tekan <span class="tbl">Simpan</span>.</li>
+    </ol>
+    <div class="kotak tips">
+      <strong class="judul">Salah isi?</strong>
+      <p>Buka lagi tanggal yang sama, perbaiki, lalu simpan. Data tidak akan dobel. Guru bisa memperbaiki absensi sampai <strong>3 hari ke belakang</strong>; lebih lama dari itu, minta bantuan operator.</p>
+    </div>
+    <a class="ke-atas" href="#atas">Kembali ke atas</a>
+  </section>
+
+  <!-- ============ NILAI ============ -->
+  <section class="bagian" id="nilai" aria-labelledby="h-nilai">
+    <h2 id="h-nilai">Mengisi nilai dan membagikannya ke orang tua</h2>
+    <p class="untuk">Wali kelas dan guru mapel</p>
+    <p>Buka menu <span class="jalur"><b>Akademik</b><i>›</i><b>Input nilai</b></span>.</p>
+    <ol class="langkah">
+      <li>Pilih <strong>kelas</strong> dan <strong>mata pelajaran</strong>.</li>
+      <li>Tekan <span class="tbl">Buat penilaian</span>. Isi judulnya (misalnya “Sumatif Bab 2”), tanggal, dan nilai tertinggi yang mungkin (biasanya 100).</li>
+      <li>Ketik nilai setiap siswa, lalu tekan <span class="tbl">Simpan</span>.</li>
+      <li>Periksa sekali lagi. Bila sudah benar, tekan <span class="tbl">Rilis ke orang tua</span>.</li>
+    </ol>
+    <div class="kotak penting">
+      <strong class="judul">Nilai belum terlihat orang tua sebelum dirilis</strong>
+      <p>Anda bisa menyimpan dan memperbaiki nilai sebanyak yang diperlukan. Orang tua baru bisa melihatnya setelah Anda menekan <span class="tbl">Rilis ke orang tua</span>.</p>
+    </div>
+    <p>Wali kelas bisa mengisi semua mata pelajaran di kelasnya. Guru mapel hanya bisa mengisi mata pelajaran yang ia ajar.</p>
+    <a class="ke-atas" href="#atas">Kembali ke atas</a>
+  </section>
+
+  <!-- ============ REKAP ============ -->
+  <section class="bagian" id="rekap" aria-labelledby="h-rekap">
+    <h2 id="h-rekap">Melihat rekap dan mengunduh Excel</h2>
+    <p class="untuk">Wali kelas, guru mapel, kepala sekolah</p>
+    <ul>
+      <li><span class="jalur"><b>Akademik</b><i>›</i><b>Rekap absensi</b></span>: jumlah hadir, sakit, izin, alpa per siswa dalam satu bulan, beserta persentase kehadiran.</li>
+      <li><span class="jalur"><b>Akademik</b><i>›</i><b>Rekap nilai</b></span>: rata-rata nilai setiap mata pelajaran per siswa dalam satu semester (skala 0–100). Nilai yang belum dirilis ke orang tua ikut dihitung.</li>
+    </ul>
+    <p>Pilih kelas dan bulan/semester. Untuk mendapat file Excel, tekan <span class="tbl">Unduh Excel</span>. Panel akan meminta password dan kode sekali lagi.</p>
+    <div class="kotak larangan">
+      <strong class="judul">File Excel berisi nama dan NISN siswa</strong>
+      <p>Simpan hanya di komputer sekolah. Jangan dikirim ke grup WhatsApp. Hapus bila sudah tidak diperlukan.</p>
+    </div>
+    <a class="ke-atas" href="#atas">Kembali ke atas</a>
+  </section>
+
+  <!-- ============ PENGAJUAN ============ -->
+  <section class="bagian" id="pengajuan" aria-labelledby="h-pengajuan">
+    <h2 id="h-pengajuan">Memeriksa pengajuan perubahan data dari orang tua</h2>
+    <p class="untuk">Wali kelas dan operator</p>
+    <p>Orang tua bisa meminta perbaikan alamat, RT/RW, kelurahan, kecamatan, nomor HP, pekerjaan, dan pendidikan orang tua. Untuk nama, tanggal lahir, dan NIK, orang tua harus datang ke sekolah membawa dokumen.</p>
+    <p>Pengajuan ada di menu <span class="jalur"><b>Kotak masuk</b><i>›</i><b>Pengajuan perubahan data</b></span>.</p>
+    <ol class="langkah">
+      <li><strong>Orang tua mengajukan</strong> dari portal orang tua (boleh melampirkan foto Kartu Keluarga).</li>
+      <li><strong>Wali kelas memeriksa</strong>: cocokkan dengan dokumen atau keterangan orang tua, lalu tekan <span class="tbl">Verifikasi</span>, atau <span class="tbl">Tolak</span> dengan menuliskan alasannya.</li>
+      <li><strong>Operator menyetujui</strong>. Data siswa langsung diperbarui.</li>
+      <li>Operator menekan <span class="tbl">Ekspor untuk Dapodik</span> untuk mendapat daftar perubahan yang perlu diketik ulang ke Dapodik. Setelah selesai, <strong>hapus file ekspornya</strong>.</li>
+    </ol>
+    <p>Orang yang mengajukan, memeriksa, dan menyetujui harus orang yang berbeda; panel menolak bila sama. Foto Kartu Keluarga otomatis dihapus 30 hari setelah pengajuan selesai.</p>
+    <a class="ke-atas" href="#atas">Kembali ke atas</a>
+  </section>
+
+  <!-- ============ WEBSITE ============ -->
+  <section class="bagian" id="website" aria-labelledby="h-web">
+    <h2 id="h-web">Mengubah isi website</h2>
+    <p class="untuk">Operator dan admin konten</p>
+    <p>Semua ada di kelompok menu <span class="jalur"><b>Website</b></span>. Setiap kotak isian sudah berisi contoh. Setelah menekan <span class="tbl">Simpan</span>, perubahan langsung tampil di website, kecuali tombol <strong>Tampilkan di website</strong> Anda matikan.</p>
+
+    <dl class="menu-web">
+      <div><dt>Profil sekolah</dt><dd>Nama, logo, alamat, nomor telepon, jam layanan, media sosial, kepala sekolah, sambutan, visi-misi, sejarah.<small>Isi bagian ini lebih dulu sebelum yang lain.</small></dd></div>
+      <div><dt>Gambar beranda</dt><dd>Foto besar yang bergeser di halaman depan.<small>Pakai foto mendatar.</small></dd></div>
+      <div><dt>Berita dan Kategori berita</dt><dd>Kabar kegiatan dan informasi sekolah.<small>Bisa diatur agar terbit otomatis pada tanggal tertentu.</small></dd></div>
+      <div><dt>Agenda</dt><dd>Jadwal kegiatan: ujian, libur, rapat orang tua.<small>Agenda yang sudah lewat pindah sendiri ke daftar “Agenda yang Telah Berlalu”.</small></dd></div>
+      <div><dt>Pengumuman</dt><dd>Informasi singkat. Pengumuman yang ditandai <em>penting</em> tampil sebagai pita kuning di atas semua halaman.<small>Isi tanggal berakhir supaya pita hilang sendiri.</small></dd></div>
+      <div><dt>Guru &amp; staf</dt><dd>Daftar guru dan tenaga kependidikan di website.<small>Foto hanya tampil bila yang bersangkutan setuju.</small></dd></div>
+      <div><dt>Info SPMB</dt><dd>Jadwal, jalur, syarat, dan tanya-jawab pendaftaran murid baru.<small>Periksa ulang tautan ke portal resmi Dinas Pendidikan setiap tahun.</small></dd></div>
+      <div><dt>Prestasi</dt><dd>Kejuaraan yang diraih siswa, guru, atau sekolah.<small>Tulis nama siswa hanya bila orang tuanya setuju.</small></dd></div>
+      <div><dt>Ekstrakurikuler</dt><dd>Kegiatan, jadwal, dan pembinanya.<small>Urutan bisa diubah dengan menggeser baris di daftar.</small></dd></div>
+      <div><dt>Galeri</dt><dd>Album foto kegiatan, maksimal 60 foto per album.<small>Foto pertama menjadi sampul album.</small></dd></div>
+      <div><dt>Unduhan</dt><dd>Dokumen untuk umum: kalender pendidikan, formulir, tata tertib.<small>Hanya PDF, Word, Excel, atau PowerPoint, maksimal 10 MB.</small></dd></div>
+      <div><dt>Halaman lain</dt><dd>Halaman bebas, misalnya Fasilitas dan Kebijakan Privasi.<small>Kebijakan privasi harus versi yang disetujui kepala sekolah.</small></dd></div>
+      <div><dt>Pesan dari website <span style="font-weight:400">(kelompok Kotak masuk)</span></dt><dd>Pesan yang dikirim pengunjung lewat halaman Kontak.<small>Balas lewat email atau telepon pengirim, lalu ubah statusnya.</small></dd></div>
+    </dl>
+
+    <div class="kotak larangan">
+      <strong class="judul">Foto anak dan data pribadi</strong>
+      <ul>
+        <li>Unggah foto anak <strong>hanya bila orang tuanya sudah memberi izin</strong>.</li>
+        <li>Jangan mengunggah file berisi data pribadi siswa atau orang tua di menu Unduhan. Siapa saja bisa mengunduhnya.</li>
+        <li>Bila foto anak harus diturunkan, <strong>hapus</strong> kontennya (jangan hanya disembunyikan). Fotonya ikut terhapus dari server.</li>
+      </ul>
+    </div>
+    <div class="kotak tips">
+      <strong class="judul">Foto dari HP langsung bisa dipakai</strong>
+      <p>Panel mengecilkan ukuran foto secara otomatis. Gunakan foto asli kegiatan sekolah, bukan gambar dari internet.</p>
+    </div>
+    <a class="ke-atas" href="#atas">Kembali ke atas</a>
+  </section>
+
+  <!-- ============ AKUN GURU ============ -->
+  <section class="bagian" id="akun-guru" aria-labelledby="h-akun">
+    <h2 id="h-akun">Membuat atau menutup akun guru</h2>
+    <p class="untuk">Operator (Super Admin)</p>
+    <p>Buka menu <span class="jalur"><b>Sistem</b><i>›</i><b>Pengguna</b></span>.</p>
+
+    <h3>Membuat akun baru</h3>
+    <ol class="langkah">
+      <li>Tekan <span class="tbl">Tambah pengguna</span>.</li>
+      <li>Isi nama lengkap dan <strong>email pribadi yang aktif</strong> milik guru tersebut.</li>
+      <li>Centang perannya: <em>Guru Wali Kelas</em>, <em>Guru Mapel</em>, <em>Admin Konten</em>, atau <em>Kepala Sekolah</em>.</li>
+      <li>Buat password awal, lalu simpan. Panel meminta password dan kode Anda sekali lagi.</li>
+      <li>Sampaikan password awal <strong>langsung</strong> kepada guru itu, lalu minta ia menggantinya di menu Profil setelah masuk.</li>
+    </ol>
+    <p>Kelas yang bisa dilihat guru diatur di menu <span class="jalur"><b>Akademik</b><i>›</i><b>Kelas</b></span> (wali kelas dan guru pengajar). Akun orang tua <strong>tidak</strong> dibuat di sini, tetapi lewat undangan (lihat <a href="#orang-tua">Mengundang orang tua</a>).</p>
+
+    <h3>Tombol di setiap baris pengguna (⋮)</h3>
+    <dl class="menu-web">
+      <div><dt>Buka kunci</dt><dd>Untuk akun yang terkunci karena salah password berkali-kali.<small>Gunakan hanya bila Anda yakin pemiliknya sendiri yang salah ketik.</small></dd></div>
+      <div><dt>Atur password baru</dt><dd>Untuk guru yang lupa password dan tidak bisa membuka emailnya.<small>Semua perangkat guru itu otomatis dikeluarkan.</small></dd></div>
+      <div><dt>Nonaktifkan / Aktifkan lagi</dt><dd>Untuk cuti panjang, atau bila akun diduga dibobol. Guru tidak bisa masuk sampai diaktifkan lagi.<small>Peran dan datanya tetap tersimpan.</small></dd></div>
+      <div><dt>Cabut akses</dt><dd>Untuk guru yang pindah atau berhenti. Semua perannya dicabut dan ia langsung keluar dari semua perangkat.<small>Absensi dan nilai yang pernah ia isi tetap ada.</small></dd></div>
+    </dl>
+    <div class="kotak penting">
+      <strong class="judul">Guru pindah atau berhenti</strong>
+      <p>Lakukan <span class="tbl">Cabut akses</span> pada <strong>hari itu juga</strong>, lalu ganti wali kelas dan guru pengajarnya di menu Kelas.</p>
+    </div>
+    <p>Email guru tidak bisa diubah dari panel, demi keamanan. Bila guru berganti email, hubungi pengelola teknis.</p>
+    <a class="ke-atas" href="#atas">Kembali ke atas</a>
+  </section>
+
+  <!-- ============ TAHUN AJARAN ============ -->
+  <section class="bagian" id="tahun-ajaran" aria-labelledby="h-ta">
+    <h2 id="h-ta">Menyiapkan tahun ajaran baru</h2>
+    <p class="untuk">Operator (Super Admin)</p>
+    <p>Biasanya pada minggu pertama Juli. Kerjakan <strong>berurutan</strong>. Semuanya ada di kelompok menu <span class="jalur"><b>Akademik</b></span>.</p>
+    <ol class="langkah">
+      <li><span class="jalur"><b>Tahun ajaran</b></span> → <span class="tbl">Tambah</span>: isi nama (misalnya 2027/2028) dan tanggalnya, lalu tandai <em>aktif</em>. Semester 1 dan 2 dibuat otomatis. <br><em>Bila Anda baru menjalankan <a href="#kenaikan-kelas">kenaikan kelas</a>, langkah ini sudah otomatis.</em></li>
+      <li><span class="jalur"><b>Mata pelajaran</b></span>: cukup diisi sekali; tahun berikutnya tinggal dipakai lagi.</li>
+      <li><span class="jalur"><b>Kelas</b></span>: buat kelas (1A, 1B, sampai 6B). Di setiap kelas, pilih <strong>Wali kelas</strong>, lalu buka tab <strong>Guru pengajar</strong> untuk menambahkan guru mapel (misalnya PJOK, Agama).</li>
+      <li><span class="jalur"><b>Impor data siswa</b></span>: ambil file Excel data peserta didik dari Dapodik, unggah, periksa <strong>pratinjau</strong> (baris yang bermasalah diberi tanda beserta alasannya), lalu tekan <span class="tbl">Simpan</span>. Bila kolomnya tidak dikenali, tekan <span class="tbl">Unduh templat</span> dan salin datanya ke templat itu.</li>
+      <li>Periksa menu <span class="jalur"><b>Siswa</b></span>: pastikan data lengkap dan kelasnya benar.</li>
+    </ol>
+    <div class="kotak penting">
+      <strong class="judul">Hapus file Dapodik di komputer setelah selesai</strong>
+      <p>File yang diunggah ke panel otomatis dihapus dari server. File asli di komputer Anda harus dihapus sendiri, karena berisi data pribadi seluruh siswa.</p>
+    </div>
+    <p>NIK selalu tampil tersamar (contoh: 3273••••••••0001). Hanya orang yang berwenang yang bisa melihat NIK lengkap, dan setiap kali dibuka tercatat.</p>
+    <p><strong>Siswa pindahan di tengah tahun:</strong> menu Siswa → <span class="tbl">Tambah</span>, atau impor ulang. Data yang sudah ada diperbarui, tidak dobel.</p>
+    <a class="ke-atas" href="#atas">Kembali ke atas</a>
+  </section>
+
+  <!-- ============ ORANG TUA ============ -->
+  <section class="bagian" id="orang-tua" aria-labelledby="h-ortu">
+    <h2 id="h-ortu">Mengundang orang tua ke portal</h2>
+    <p class="untuk">Operator dan wali kelas</p>
+    <p>Orang tua tidak bisa mendaftar sendiri. Sekolah yang mengundang mereka.</p>
+    <ol class="langkah">
+      <li>Pastikan email orang tua sudah terisi: menu <span class="jalur"><b>Siswa</b></span> → buka nama siswa → tab <strong>Orang tua/wali</strong>. Email dikumpulkan wali kelas dengan formulir tertulis.</li>
+      <li>Buka <span class="jalur"><b>Akademik</b><i>›</i><b>Undangan orang tua</b></span>, pilih kelas, lalu tekan <span class="tbl">Buat &amp; unduh daftar kode</span>.</li>
+      <li>Cetak file yang terunduh. Isinya <strong>kode undangan 8 huruf</strong> untuk setiap orang tua. Gunting, lalu berikan <strong>langsung</strong> kepada orang tua yang bersangkutan, misalnya saat rapat.</li>
+      <li>Orang tua juga menerima email berisi tautan. Mereka membuka tautan, mengetik kode undangan, mengetik kode dari email, lalu membuat password.</li>
+    </ol>
+    <div class="kotak larangan">
+      <strong class="judul">Jangan kirim kode undangan lewat grup WhatsApp</strong>
+      <p>Siapa pun yang memegang kode bisa melihat data anak tersebut.</p>
+    </div>
+    <ul>
+      <li>Undangan berlaku <strong>7 hari</strong>. Bila lewat, tekan <span class="tbl">Undang ulang</span>.</li>
+      <li>Email dikirim bertahap, paling banyak 200 per hari. Sisanya otomatis dikirim keesokan harinya.</li>
+      <li>Orang tua tanpa email belum bisa diundang. Bantu buatkan email terlebih dahulu.</li>
+    </ul>
+    <h3>Mencabut akses orang tua</h3>
+    <p>Misalnya karena hak asuh berubah, berdasarkan surat kepala sekolah: menu Siswa → buka nama siswa → tab <strong>Orang tua/wali</strong> → <span class="tbl">Cabut akses portal</span>, lalu tulis alasannya. Hanya operator yang bisa.</p>
+    <p>Akses orang tua juga berakhir otomatis <strong>1 tahun setelah anaknya lulus atau pindah</strong>.</p>
+    <a class="ke-atas" href="#atas">Kembali ke atas</a>
+  </section>
+
+  <!-- ============ KENAIKAN KELAS ============ -->
+  <section class="bagian" id="kenaikan-kelas" aria-labelledby="h-naik">
+    <h2 id="h-naik">Kenaikan kelas dan kelulusan</h2>
+    <p class="untuk">Operator (Super Admin)</p>
+    <p>Kerjakan <strong>setelah rapor kenaikan dibagikan</strong> dan <strong>sebelum</strong> absensi tahun ajaran baru dimulai. Data tahun lama tidak dihapus; tetap bisa dilihat.</p>
+    <p>Buka menu <span class="jalur"><b>Akademik</b><i>›</i><b>Kenaikan kelas</b></span>.</p>
+    <ol class="langkah">
+      <li><strong>Dari tahun ajaran</strong>: tahun yang sedang berjalan. <strong>Ke tahun ajaran</strong>: sudah terisi otomatis (misalnya 2027/2028). Periksa.</li>
+      <li>Buka setiap kelas, lalu centang <strong>Tidak naik</strong> untuk siswa yang tinggal kelas, sesuai keputusan rapat dewan guru.</li>
+      <li>Baca ringkasannya: “… naik kelas, … tidak naik, … lulus”. Pastikan angkanya benar.</li>
+      <li>Tekan <span class="tbl">Jalankan kenaikan kelas</span>, masukkan password dan kode, lalu tekan <span class="tbl">Ya, jalankan</span>.</li>
+    </ol>
+    <p><strong>Hasilnya:</strong> siswa naik satu tingkat ke kelas berhuruf sama (4A menjadi 5A); siswa yang tidak naik tetap di tingkatnya; siswa kelas 6 menjadi <strong>Lulus</strong>; kelas-kelas tahun baru dibuat (termasuk kelas 1 yang masih kosong), dan tahun baru menjadi aktif.</p>
+    <div class="kotak penting">
+      <strong class="judul">Status lulus tidak bisa dibatalkan dari halaman ini</strong>
+      <p>Periksa daftar siswa kelas 6 dengan teliti sebelum menekan tombol. Bila tidak sengaja menekan dua kali, tidak apa-apa: siswa yang sudah dipindahkan tidak dipindahkan lagi.</p>
+    </div>
+    <p>Setelah itu, lanjutkan dengan <a href="#tahun-ajaran">menyiapkan tahun ajaran baru</a> mulai langkah 3: tetapkan wali kelas dan guru pengajar, lalu impor siswa baru kelas 1.</p>
+    <a class="ke-atas" href="#atas">Kembali ke atas</a>
+  </section>
+
+  <!-- ============ BACKUP & RIWAYAT ============ -->
+  <section class="bagian" id="backup" aria-labelledby="h-backup">
+    <h2 id="h-backup">Memeriksa backup data</h2>
+    <p class="untuk">Operator (Super Admin)</p>
+    <p>Backup adalah salinan seluruh data sekolah, untuk berjaga-jaga bila server rusak. Semuanya berjalan <strong>otomatis setiap malam</strong>, Anda tidak perlu menekan apa pun.</p>
+    <ul>
+      <li>Salinan disimpan di server selama 30 hari, dan dikirim juga ke <strong>Google Drive akun sekolah</strong> (folder “Backup Website …”). Jangan hapus atau pindahkan folder itu.</li>
+      <li>File backup dikunci dengan password khusus, sehingga tidak bisa dibuka orang lain.</li>
+    </ul>
+    <h3>Cara memeriksa (seminggu sekali)</h3>
+    <ol class="langkah">
+      <li>Buka <span class="jalur"><b>Sistem</b><i>›</i><b>Status backup</b></span>.</li>
+      <li>Pastikan semua baris bertanda <strong>Baik</strong> (hijau).</li>
+      <li>Bila ada <strong>Perlu dicek</strong> atau <strong>Bahaya</strong>, atau Anda menerima email “Backup Google Drive bermasalah”, hubungi pengelola teknis.</li>
+    </ol>
+    <div class="kotak penting">
+      <strong class="judul">Amplop rahasia sekolah</strong>
+      <p>Untuk memulihkan backup dibutuhkan <strong>password backup</strong> dan dua kunci aplikasi yang disimpan di amplop rahasia sekolah (dipegang kepala sekolah dan operator). Tanpa isi amplop itu, backup tidak bisa dibuka. Jaga amplop baik-baik.</p>
+    </div>
+
+    <h3>Riwayat aktivitas</h3>
+    <p>Menu <span class="jalur"><b>Sistem</b><i>›</i><b>Riwayat aktivitas</b></span> mencatat siapa melakukan apa dan kapan: masuk ke panel, mengubah data, mengunduh Excel, membuka NIK. Catatan ini tidak bisa diubah atau dihapus, dan dibersihkan otomatis setelah 2 tahun. Kepala sekolah juga bisa melihatnya. Periksa sesekali, terutama bila ada laporan yang janggal.</p>
+    <a class="ke-atas" href="#atas">Kembali ke atas</a>
+  </section>
+
+  <!-- ============ MASALAH ============ -->
+  <section class="bagian" id="masalah" aria-labelledby="h-masalah">
+    <h2 id="h-masalah">Ada masalah, apa yang harus dilakukan?</h2>
+    <p class="ringkas">Ketuk masalah yang Anda alami untuk melihat jalan keluarnya.</p>
+
+    <details>
+      <summary>Kode verifikasi dari email tidak datang</summary>
+      <div class="isi">
+        <p>Tunggu 1 menit, periksa folder <em>Spam</em>, lalu tekan <span class="tbl">Kirim ulang</span>.</p>
+        <p>Bila banyak guru mengalami hal yang sama pada hari yang sama, kemungkinan kuota email harian sedang habis. Hubungi pengelola teknis.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Akun saya terkunci</summary>
+      <div class="isi">
+        <p>Tunggu 15 menit, lalu coba lagi dengan hati-hati. Operator bisa membukanya lebih cepat lewat <span class="jalur"><b>Sistem</b><i>›</i><b>Pengguna</b></span> → ⋮ → <span class="tbl">Buka kunci</span>.</p>
+        <p>Bila Anda menerima email “akun terkunci” padahal <strong>tidak sedang mencoba masuk</strong>, ada orang lain yang mencoba. Segera ganti password dan beri tahu operator.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Saya lupa password</summary>
+      <div class="isi"><p>Lihat <a href="#lupa-password">Saya lupa password</a>.</p></div>
+    </details>
+    <details>
+      <summary>Saya tiba-tiba keluar dari panel</summary>
+      <div class="isi"><p>Itu normal bila panel tidak disentuh 30 menit, atau sudah 12 jam sejak masuk. Masuk lagi seperti biasa. Data yang sudah Anda simpan tidak hilang; yang belum ditekan <span class="tbl">Simpan</span> perlu diisi ulang.</p></div>
+    </details>
+    <details>
+      <summary>Email operator tidak bisa dibuka atau diduga dibobol</summary>
+      <div class="isi">
+        <p>Segera pulihkan akun email lewat penyedia email (Gmail: tekan “Lupa sandi”), ganti password email, lalu hubungi pengelola teknis.</p>
+        <p>Selama email belum aman, <strong>jangan masuk ke panel</strong>.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Ada guru yang pindah atau berhenti</summary>
+      <div class="isi"><p>Hari itu juga: <span class="jalur"><b>Sistem</b><i>›</i><b>Pengguna</b></span> → ⋮ → <span class="tbl">Cabut akses</span>. Lalu ganti wali kelas dan guru pengajarnya di menu Kelas. Lihat <a href="#akun-guru">Membuat atau menutup akun guru</a>.</p></div>
+    </details>
+    <details>
+      <summary>Orang tua tidak bisa melihat anaknya</summary>
+      <div class="isi">
+        <p>Periksa satu per satu:</p>
+        <ul>
+          <li>email orang tua di data siswa sudah benar;</li>
+          <li>undangan belum lewat 7 hari (bila lewat, tekan <span class="tbl">Undang ulang</span>);</li>
+          <li>akses portal orang tua itu tidak sedang dicabut;</li>
+          <li>siswa sudah masuk kelas pada tahun ajaran yang aktif.</li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary>Website berubah sendiri, data bocor, atau akun dibobol</summary>
+      <div class="isi">
+        <ol class="langkah">
+          <li><strong>Jangan</strong> menghapus atau memperbaiki apa pun sendiri dulu.</li>
+          <li>Catat jamnya dan apa yang terlihat. Ambil foto layar bila bisa.</li>
+          <li>Segera hubungi kepala sekolah dan pengelola teknis (lihat <a href="#kontak">Siapa yang dihubungi</a>).</li>
+        </ol>
+      </div>
+    </details>
+    <a class="ke-atas" href="#atas">Kembali ke atas</a>
+  </section>
+
+  <!-- ============ ISTILAH ============ -->
+  <section class="bagian" id="istilah" aria-labelledby="h-istilah">
+    <h2 id="h-istilah">Arti kata-kata yang muncul di panel</h2>
+    <dl class="istilah">
+      <div><dt>Panel</dt><dd>Halaman khusus guru dan operator untuk mengelola data dan website. Pengunjung biasa tidak bisa membukanya.</dd></div>
+      <div><dt>Portal orang tua</dt><dd>Halaman khusus orang tua untuk melihat absensi dan nilai anaknya.</dd></div>
+      <div><dt>Kode verifikasi (OTP)</dt><dd>Kode 6 angka yang dikirim ke email setiap kali masuk. Bukti bahwa yang masuk benar-benar pemilik email.</dd></div>
+      <div><dt>Operator / Super Admin</dt><dd>Petugas sekolah yang bisa mengatur seluruh panel: akun guru, data siswa, dan website.</dd></div>
+      <div><dt>Peran</dt><dd>Jabatan di panel (wali kelas, guru mapel, admin konten, kepala sekolah). Peran menentukan menu apa yang terlihat.</dd></div>
+      <div><dt>Kelas (rombel)</dt><dd>Rombongan belajar, misalnya 4A. Dibuat ulang setiap tahun ajaran.</dd></div>
+      <div><dt>Rilis nilai</dt><dd>Membuat nilai terlihat oleh orang tua. Sebelum dirilis, hanya guru yang bisa melihat.</dd></div>
+      <div><dt>Konfirmasi identitas</dt><dd>Panel meminta password dan kode sekali lagi sebelum pekerjaan penting. Berlaku 10 menit.</dd></div>
+      <div><dt>Backup</dt><dd>Salinan seluruh data untuk berjaga-jaga bila server rusak. Dibuat otomatis setiap malam.</dd></div>
+      <div><dt>Dapodik</dt><dd>Aplikasi data pokok pendidikan milik pemerintah. Data siswa di panel diambil dari ekspor Dapodik.</dd></div>
+      <div><dt>NIK tersamar</dt><dd>NIK yang sebagian angkanya ditutup titik, supaya tidak bisa dibaca utuh oleh sembarang orang.</dd></div>
+    </dl>
+    <a class="ke-atas" href="#atas">Kembali ke atas</a>
+  </section>
+
+  <!-- ============ KONTAK ============ -->
+  <section class="bagian" id="kontak" aria-labelledby="h-kontak">
+    <h2 id="h-kontak">Siapa yang dihubungi</h2>
+    <p class="ringkas">Isi dengan pulpen setelah dicetak, lalu tempel di ruang guru.</p>
+    <div class="kontak-isi">
+      <div><span>Operator sekolah</span><span class="garis-isi"></span></div>
+      <div><span>Kepala sekolah</span><span class="garis-isi"></span></div>
+      <div><span>Pengelola teknis website</span><span class="garis-isi"></span></div>
+    </div>
+    <a class="ke-atas" href="#atas">Kembali ke atas</a>
+  </section>
+</main>
+
+<footer>
+  Buku Panduan Panel Sekolah, SDN 110 Pasirkaliki Komarabudi. Diperbarui 14 November 2026.
+</footer>
+
+<script>
+(function () {
+  // Ukuran huruf: diingat di perangkat ini bila memungkinkan.
+  var tombolUkuran = document.querySelectorAll('[data-ukuran]');
+  function pasangUkuran(nilai) {
+    document.documentElement.style.setProperty('--ukuran', nilai);
+    tombolUkuran.forEach(function (t) { t.setAttribute('aria-pressed', String(t.dataset.ukuran === nilai)); });
+  }
+  try { var simpanan = localStorage.getItem('panduan-ukuran'); if (simpanan) pasangUkuran(simpanan); } catch (e) {}
+  tombolUkuran.forEach(function (t) {
+    t.addEventListener('click', function () {
+      pasangUkuran(t.dataset.ukuran);
+      try { localStorage.setItem('panduan-ukuran', t.dataset.ukuran); } catch (e) {}
+    });
+  });
+
+  // Pencarian sederhana: hanya tampilkan bagian yang memuat kata yang dicari.
+  var masukan = document.getElementById('kata-cari');
+  var hapus = document.getElementById('hapus-cari');
+  var info = document.getElementById('hasil-cari');
+  var bagian = Array.prototype.slice.call(document.querySelectorAll('section.bagian'));
+  var pilih = document.querySelector('.pilih');
+
+  function cari() {
+    var kata = masukan.value.trim().toLowerCase();
+    hapus.hidden = kata === '';
+    var semuaDetails = document.querySelectorAll('details');
+    if (kata === '') {
+      bagian.forEach(function (b) { b.hidden = false; });
+      semuaDetails.forEach(function (d) { d.open = false; });
+      pilih.hidden = false;
+      info.hidden = true;
+      return;
+    }
+    var cocok = 0;
+    bagian.forEach(function (b) {
+      var ada = b.textContent.toLowerCase().indexOf(kata) !== -1;
+      b.hidden = !ada;
+      if (ada) cocok++;
+    });
+    // Buka hanya jawaban yang memuat kata yang dicari; yang lain ditutup kembali.
+    semuaDetails.forEach(function (d) { d.open = d.textContent.toLowerCase().indexOf(kata) !== -1; });
+    pilih.hidden = true;
+    info.hidden = false;
+    info.textContent = cocok
+      ? 'Ditemukan di ' + cocok + ' bagian. Tekan "Hapus" untuk melihat semua lagi.'
+      : 'Tidak ditemukan. Coba kata lain, misalnya "nilai", "absensi", atau "password".';
+    window.scrollTo(0, document.querySelector('.alat').offsetTop);
+  }
+  var jeda;
+  masukan.addEventListener('input', function () { clearTimeout(jeda); jeda = setTimeout(cari, 350); });
+  hapus.addEventListener('click', function () { masukan.value = ''; cari(); masukan.focus(); });
+
+  // Saat dicetak, semua jawaban "Ada masalah" ikut terbuka.
+  window.addEventListener('beforeprint', function () {
+    document.querySelectorAll('details').forEach(function (d) { d.dataset.tadi = d.open ? '1' : ''; d.open = true; });
+  });
+  window.addEventListener('afterprint', function () {
+    document.querySelectorAll('details').forEach(function (d) { d.open = d.dataset.tadi === '1'; });
+  });
+})();
+</script>
+</body>
+</html>

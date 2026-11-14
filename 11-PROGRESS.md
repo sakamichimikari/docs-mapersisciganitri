@@ -87,6 +87,12 @@ Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dic
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
 
+### 14 Nov 2026 (20) · mughny18 + Claude Code: panduan operator jadi HTML
+- Permintaan user: panduan untuk operator tidak dalam bentuk .md, tetapi HTML yang ramah untuk orang tua/awam teknologi. `15-PANDUAN-OPERATOR.md` diganti [15-PANDUAN-OPERATOR.html](15-PANDUAN-OPERATOR.html): satu file mandiri (bisa dibuka tanpa internet), pintu masuk "Saya ingin…" per peran, langkah bernomor besar, jalur menu tampil seperti tombol, kotak penting/larangan, tanya-jawab masalah yang bisa dibuka-tutup, arti istilah, kotak kontak untuk diisi setelah dicetak, tombol perbesar huruf (A/A+/A++), pencarian, tombol cetak.
+- Dicek di Chrome (desktop + bingkai 390 px): tanpa geser samping; pencarian dan ukuran huruf berfungsi (bug: jawaban yang tidak cocok ikut terbuka saat mengetik, sudah diperbaiki).
+- Isi dikoreksi terhadap kode: password minimal **10** karakter (sebelumnya tertulis 12), keluar otomatis setelah 30 menit tidak dipakai / 12 jam, pemisahan pemohon-pemeriksa-penyetuju sudah aktif.
+- Perubahan isi panduan berikutnya dilakukan langsung di file HTML.
+
 ### 14 Nov 2026 (19) · mughny18 + Claude Code: sinkron setelah Gelombang 3
 - Tarik app `72a679f` (Gelombang 3 session security): 288 test lulus di tree utama.
 - `scripts/deploy.sh`: `app:preflight` dijalankan sebelum situs dimatikan dan sebelum dibuka kembali. 13-DEPLOY §7/§10/§17 (`LOG_STACK=daily`, langkah preflight, troubleshooting) dan 05 §5 (penghapusan file siswa, penyapu lampiran yatim, backup Google Drive) disesuaikan.
@@ -140,7 +146,7 @@ Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · cat
 - Keputusan user untuk Gelombang 2 ("gas" / "Ya, semuanya"): RevokePortal hanya Super Admin; SEC-06 ganti email lewat operator + OTP ke email lama; SEC-18 pisah scope staf/ortu; SEC-19, SEC-42, SEC-48 setuju; SEC-10 CSP bertahap. Dikerjakan session security di worktree `app-sec` (branch `sec/wave2`).
 - Pembagian kerja: session ini memperbaiki temuan di kode Fase 4–5 (SEC-21, 22, 24, 29, 36, 47, 49, 51), membuat menu Pengguna, dan backup off-site. Session security: Gelombang 2 + SEC-44 (status akun) + reset password + hardening auth/izin.
 - Commit app `20cbe41` (8 temuan) dan `fd85457` (menu Pengguna). Suite 211 lulus.
-- [15-PANDUAN-OPERATOR](15-PANDUAN-OPERATOR.md) dibuat dan diperbarui untuk menu Pengguna.
+- [15-PANDUAN-OPERATOR](15-PANDUAN-OPERATOR.html) dibuat dan diperbarui untuk menu Pengguna.
 
 **Catatan**
 - Dua session memakai repo app yang sama; session security pindah ke worktree `F:\Projects\website\app-sec`. Commit selalu dengan path eksplisit (jangan `git add -A`).
