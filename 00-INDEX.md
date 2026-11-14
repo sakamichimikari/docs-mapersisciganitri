@@ -23,6 +23,7 @@ Semua pertanyaan terbuka sudah diputuskan (14 Nov 2026), **kecuali data profil s
 | 13 | [DEPLOY](13-DEPLOY.md) | Langkah demi langkah dari beli hosting sampai live di produksi (Fase 4) |
 | 14 | [CHANGELOG](14-CHANGELOG.md) | Catatan perubahan kode aplikasi |
 | 15 | [PANDUAN OPERATOR](15-PANDUAN-OPERATOR.html) | Buku panduan pemakaian panel untuk operator dan guru, berupa halaman HTML yang ramah untuk awam teknologi (buka di browser, bisa dicetak) |
+| — | [security-gate/](security-gate/README.md) | **Folder khusus keamanan (tanpa nomor): setiap fitur baru WAJIB melewati gate ini.** `FITUR-BARU.md` (mode, checklist per jenis fitur, definisi selesai), `RUNBOOK.md` (langkah lengkap untuk Claude Code), `TEMPLATE-LAPORAN.md`. Laporan audit: [security-reports/](security-reports/) |
 
 ## Profil sekolah (hasil cek internet, 14 Nov 2026)
 
