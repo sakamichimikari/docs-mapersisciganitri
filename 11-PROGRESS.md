@@ -87,6 +87,10 @@ Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dic
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
 
+### 14 Nov 2026 (23) · mughny18 + Claude Code: aturan menambah fitur baru
+- Dokumen baru [16-ATURAN-FITUR-BARU](16-ATURAN-FITUR-BARU.md): alur usul → rancang → kerjakan → uji → security gate → dokumentasi → commit & push, batasan proyek, tabel pola kode yang wajib dipakai ulang, test minimal, dokumen yang harus diperbarui, format commit (tanpa Co-Authored-By, baris `Security gate:`), definisi selesai, template usulan fitur. Bagian keamanan merujuk ke `security-gate/FITUR-BARU.md`.
+- Catatan hosting uji: Netlify/Vercel tidak bisa (tanpa PHP/MySQL/cron). Kandidat server uji sebelum hosting berbayar: Helipod (saldo gratis), GoogieHost, Traxio (30 hari), Laravel Cloud (kredit $5), Oracle Cloud Free (VPS). Belum dipilih; hanya data demo di server uji.
+
 ### 14 Nov 2026 (22) · mughny18 + Claude Code (session security): perbaikan temuan uji browser
 - App `159231c` (293 test lulus): CSP `worker-src blob:` + `img-src` tanpa `https:`, avatar inisial lokal, EXIF lampiran KK dibuang, section 2FA kosong disembunyikan, tombol hapus kelas dimatikan bila pasti ditolak. Rincian: 14-CHANGELOG (Keamanan, tindak lanjut uji browser) dan laporan §9.
 - **Uji ulang `CSP_MODE=enforce` di browser (lokal, app `159231c`): BERSIH.** 0 pelanggaran di halaman publik, panel admin, dan portal ortu; unggah FilePond asli (galeri 3 foto, lampiran editor berita, lampiran pengajuan ortu), penampil foto, carousel, menu HP, dropdown, Livewire update, dan avatar lokal semuanya berfungsi; EXIF/GPS hilang di semua unggahan. Tidak bisa diuji lokal: Turnstile (key kosong) dan hosting nyata.
