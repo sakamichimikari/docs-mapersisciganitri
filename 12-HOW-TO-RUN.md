@@ -1,6 +1,6 @@
-# How to Run — app-sdn110pasirkaliki
+# How to Run — app-mapersisciganitri
 
-Panduan menjalankan aplikasi di lokal. Semua perintah dijalankan di folder repo **app** (`app-sdn110pasirkaliki`), bukan di repo docs ini. Ditulis supaya **manusia maupun AI** bisa langsung mengikutinya. Semua langkah sudah diuji dari clone bersih di Windows 10 + XAMPP PHP 8.2 (14 Nov 2026).
+Panduan menjalankan aplikasi di lokal. Semua perintah dijalankan di folder repo **app** (`app-mapersisciganitri`), bukan di repo docs ini. Ditulis supaya **manusia maupun AI** bisa langsung mengikutinya. Semua langkah sudah diuji dari clone bersih di Windows 10 + XAMPP PHP 8.2 (14 Nov 2026).
 
 ## 1. Prasyarat
 | Tool | Versi | Cek |
@@ -16,8 +16,8 @@ Ekstensi PHP wajib: `intl`, `zip`, `gd`, `pdo_sqlite`, `sqlite3`, `mbstring`, `o
 
 ## 2. Setup pertama kali
 ```bash
-git clone https://github.com/mughny18/app-sdn110pasirkaliki.git
-cd app-sdn110pasirkaliki
+git clone https://github.com/sakamichimikari/app-mapersisciganitri.git
+cd app-mapersisciganitri
 composer run setup
 ```
 `composer run setup` menjalankan: `composer install` → salin `.env.example` ke `.env` → `key:generate` → `migrate` (otomatis membuat `database/database.sqlite`) → `npm install` → `npm run build`.
@@ -33,16 +33,16 @@ php artisan db:seed
 ```
 | Email | Role | Panel |
 |-------|------|-------|
-| `super.admin@sdn110.test` | Super Admin | `/admin` |
-| `kepala.sekolah@sdn110.test` | Kepala Sekolah | `/admin` |
-| `admin.konten@sdn110.test` | Admin Konten | `/admin` |
-| `wali.kelas@sdn110.test` | Guru Wali Kelas | `/admin` |
-| `guru.mapel@sdn110.test` | Guru Mapel | `/admin` |
-| `ortu@sdn110.test` | Orang Tua | `/ortu` |
+| `super.admin@mapersis.test` | Super Admin | `/admin` |
+| `kepala.sekolah@mapersis.test` | Kepala Sekolah | `/admin` |
+| `admin.konten@mapersis.test` | Admin Konten | `/admin` |
+| `wali.kelas@mapersis.test` | Guru Wali Kelas | `/admin` |
+| `guru.mapel@mapersis.test` | Guru Mapel | `/admin` |
+| `ortu@mapersis.test` | Orang Tua | `/ortu` |
 
 Password semua akun demo: `password`.
 
-Data akademik contoh (fiktif): tahun ajaran 2026/2027, kelas 1A–6A masing-masing 8 siswa. `wali.kelas@sdn110.test` adalah wali kelas **4A**, `guru.mapel@sdn110.test` mengajar **PJOK** di 4A–6A, dan `ortu@sdn110.test` adalah orang tua salah satu siswa 4A.
+Data akademik contoh (fiktif): tahun ajaran 2026/2027, kelas 1A–6A masing-masing 8 siswa. `wali.kelas@mapersis.test` adalah wali kelas **4A**, `guru.mapel@mapersis.test` mengajar **PJOK** di 4A–6A, dan `ortu@mapersis.test` adalah orang tua salah satu siswa 4A.
 
 **Di HP**: buka `http://<IP-komputer>:8000/admin` (jalankan `php artisan serve --host=0.0.0.0`), lalu menu browser → "Tambahkan ke layar utama" agar tampil seperti aplikasi.
 
@@ -52,7 +52,7 @@ Data akademik contoh (fiktif): tahun ajaran 2026/2027, kelas 1A–6A masing-masi
 
 **Konfirmasi identitas.** Untuk perubahan penting (sekarang: membuat, mengubah, atau menghapus Role), Anda diminta memasukkan password dan kode lagi. Setelah itu bebas selama 10 menit.
 
-**Super Admin wajib aplikasi authenticator.** Saat pertama masuk dengan `super.admin@sdn110.test` (pakai OTP email), Anda diarahkan ke halaman **Profil** dan belum bisa membuka halaman lain sebelum memasang Google Authenticator/Authy dan menyimpan kode pemulihannya. Setelah itu Super Admin masuk dengan kode dari aplikasi, bukan email.
+**Super Admin wajib aplikasi authenticator.** Saat pertama masuk dengan `super.admin@mapersis.test` (pakai OTP email), Anda diarahkan ke halaman **Profil** dan belum bisa membuka halaman lain sebelum memasang Google Authenticator/Authy dan menyimpan kode pemulihannya. Setelah itu Super Admin masuk dengan kode dari aplikasi, bukan email.
 
 User tanpa role tidak bisa masuk panel mana pun. `php artisan make:filament-user` membuat user **tanpa role**, jadi setelahnya beri role, misalnya: `php artisan shield:super-admin --user=<id>`.
 
@@ -74,7 +74,7 @@ Log: lihat `storage/logs/laravel.log`.
 | URL | Isi |
 |-----|-----|
 | http://127.0.0.1:8000/ | Website publik: Beranda, `/profil`, `/guru-dan-staf`, `/berita`, `/agenda`, `/pengumuman`, `/spmb`, `/kontak`, `/sitemap.xml` |
-| http://127.0.0.1:8000/admin | Panel admin & guru (akun demo staf, lihat §2). Konten website ada di grup menu **Website** (login sebagai `admin.konten@sdn110.test`). Menu **Role** dan **Riwayat aktivitas** untuk Super Admin |
+| http://127.0.0.1:8000/admin | Panel admin & guru (akun demo staf, lihat §2). Konten website ada di grup menu **Website** (login sebagai `admin.konten@mapersis.test`). Menu **Role** dan **Riwayat aktivitas** untuk Super Admin |
 | http://127.0.0.1:8000/ortu | Portal orang tua |
 
 Email (OTP, undangan) di lokal tidak dikirim: `MAIL_MAILER=log` menulisnya ke `storage/logs/laravel.log`. Bila ingin melihat email seperti di inbox, pakai Mailpit dan set `MAIL_MAILER=smtp`, `MAIL_HOST=127.0.0.1`, `MAIL_PORT=1025`.
@@ -105,7 +105,7 @@ php artisan optimize:clear
 | `database.sqlite does not exist` | `php artisan migrate` lalu jawab *yes*, atau buat file kosong `database/database.sqlite` |
 | Perubahan `.env` tidak terbaca | `php artisan config:clear` |
 | "Terlalu banyak percobaan masuk" saat mencoba-coba di lokal | Akun/IP terkunci 15 menit. Buka di lokal: `php artisan tinker --execute="App\Models\User::query()->update(['locked_until' => null]);"` lalu `php artisan cache:clear` |
-| Akun demo Super Admin kehilangan akses authenticator | Lokal saja: `php artisan tinker --execute="App\Models\User::where('email','super.admin@sdn110.test')->update(['app_authentication_secret' => null, 'app_authentication_recovery_codes' => null]);"` |
+| Akun demo Super Admin kehilangan akses authenticator | Lokal saja: `php artisan tinker --execute="App\Models\User::where('email','super.admin@mapersis.test')->update(['app_authentication_secret' => null, 'app_authentication_recovery_codes' => null]);"` |
 
 ## 8. Konfigurasi lokal penting (`.env`)
 Default `.env.example` sudah cocok untuk lokal: `DB_CONNECTION=sqlite`, `SESSION_DRIVER=database`, `QUEUE_CONNECTION=database`, `CACHE_STORE=database` (wajib bukan `array`, karena MFA Filament menyimpan state di cache), `MAIL_MAILER=log`.
@@ -119,7 +119,7 @@ php artisan backup:run       # buat backup sekarang
 php artisan backup:list      # daftar backup + status sehat
 php artisan backup:clean     # hapus backup > 30 hari
 ```
-Backup = **zip terenkripsi** (AES-256, password `BACKUP_ARCHIVE_PASSWORD` di `.env`) berisi database dan `storage/app` (file unggahan). Lokasi lokal: `storage/app/private/backups/sdn110-backup/`. `.env` sengaja **tidak** ikut.
+Backup = **zip terenkripsi** (AES-256, password `BACKUP_ARCHIVE_PASSWORD` di `.env`) berisi database dan `storage/app` (file unggahan). Lokasi lokal: `storage/app/private/backups/mapersis-backup/`. `.env` sengaja **tidak** ikut.
 
 **Pemulihan (uji minimal tiap 3 bulan, docs 06 §4):**
 1. Siapkan `APP_KEY` yang lama (dicadangkan terpisah, bukan dari zip). Tanpa itu, data terenkripsi seperti NIK dan secret TOTP tidak bisa dibaca.

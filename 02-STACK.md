@@ -91,7 +91,7 @@ Harga dan fitur bisa berubah; sumber: domainesia.com/hosting, rumahweb.com/hosti
 Disiapkan juga **Buku Panduan Operator** (PDF/halaman di panel): cara menambah berita, membuat kelas tahun ajaran baru, mengundang ortu, kenaikan kelas, dan memulihkan dari backup.
 
 ## 4. Tooling pengembangan
-- **Dua repo GitHub privat** (dibuat 14 Nov 2026 di akun `mughny18`; dipindahkan ke organisasi milik sekolah bila sudah ada): `docs-sdn110pasirkaliki` (dokumen ini) dan `app-sdn110pasirkaliki` (aplikasi Laravel). FE dan BE ada di satu repo aplikasi, karena Blade/Filament/Livewire tidak bisa dipisah dari backend. Deploy: build aset lokal/CI (`npm run build`), lalu upload ke hosting via Git cPanel atau rsync/SFTP, kemudian `composer install --no-dev && php artisan migrate --force`. Langkahnya didokumentasikan sebagai satu skrip.
+- **Dua repo GitHub privat** (awalnya dibuat 14 Nov 2026 di akun `mughny18`; sekarang di akun `sakamichimikari`): `docs-mapersisciganitri` (dokumen ini) dan `app-mapersisciganitri` (aplikasi Laravel). FE dan BE ada di satu repo aplikasi, karena Blade/Filament/Livewire tidak bisa dipisah dari backend. Deploy: build aset lokal/CI (`npm run build`), lalu upload ke hosting via Git cPanel atau rsync/SFTP, kemudian `composer install --no-dev && php artisan migrate --force`. Langkahnya didokumentasikan sebagai satu skrip.
 - Dev lokal: Laravel Herd / Laragon (Windows) + Mailpit untuk menangkap email OTP.
 - Kualitas: Laravel Pint, Larastan, **Pest** (termasuk test otorisasi).
 - Node **hanya** dipakai saat development/build (Vite + Tailwind), tidak di server.

@@ -1,6 +1,6 @@
 # 10 — Permintaan Data ke Sekolah
 
-> Untuk dikirim ke Kepala Sekolah / Operator SDN 110 Pasirkaliki Komarabudi. Dibuat 14 Nov 2026.
+> Untuk dikirim ke Kepala Sekolah / Operator MA Persis Ciganitri. Dibuat 14 Nov 2026.
 > Data yang **sudah ditemukan** dari Dapodik/internet ada di [00-INDEX](00-INDEX.md#profil-sekolah-hasil-cek-internet-14-nov-2026); sekolah cukup **mengonfirmasi** bagian itu.
 
 Tanda: 🔴 = dibutuhkan sebelum mulai (Fase 0–1) · 🟡 = dibutuhkan sebelum website publik (Fase 2) · 🟢 = sebelum go-live (Fase 3–4)

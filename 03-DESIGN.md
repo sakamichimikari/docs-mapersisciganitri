@@ -82,7 +82,7 @@
 UI harus **ramah, tidak kaku, dan tidak terlihat seperti buatan AI**. Berlaku untuk website publik, panel admin/guru, portal ortu, dan semua teks (label, pesan error, email).
 
 **Lakukan:**
-- Pakai identitas sekolah sendiri: logo, warna seragam/logo, **foto asli** gedung dan kegiatan. Tampilan harus terasa "ini SDN 110", bukan template.
+- Pakai identitas sekolah sendiri: logo, warna seragam/logo, **foto asli** gedung dan kegiatan. Tampilan harus terasa "ini MA Persis Ciganitri", bukan template.
 - Bahasa Indonesia yang wajar dan hangat, seperti guru bicara ke wali murid: sapaan "Bapak/Ibu", kalimat pendek, tanpa jargon ("Simpan absensi", bukan "Submit data kehadiran").
 - Hierarki jelas: satu hal penting per layar. Tombol utama besar dan mudah dijangkau jempol di HP.
 - Pesan kosong/error yang membantu: "Belum ada pengumuman minggu ini", bukan "No records found".

@@ -111,7 +111,7 @@ Gunakan ID unik berlanjut dari laporan terakhir (`SEC-nn`).
 - MEDIUM boleh ditunda dengan alasan dan penanggung jawab di laporan; LOW dicatat.
 
 ### Langkah 9 — Uji browser (opsional, sebelum go-live dan setelah perubahan auth/CSP/upload)
-Pakai Claude in Chrome (tool `mcp__claude-in-chrome__*`), **hanya lokal**, `migrate:fresh --seed` (menghapus DB lokal: **minta persetujuan user dulu**), `php artisan serve` + `npm run build`, akun demo `@sdn110.test` (password `password`; OTP email terbaca di `storage/logs/laravel.log`). Daftar periksa:
+Pakai Claude in Chrome (tool `mcp__claude-in-chrome__*`), **hanya lokal**, `migrate:fresh --seed` (menghapus DB lokal: **minta persetujuan user dulu**), `php artisan serve` + `npm run build`, akun demo `@mapersis.test` (password `password`; OTP email terbaca di `storage/logs/laravel.log`). Daftar periksa:
 - **A. CSP:** header ada di semua halaman; pasang listener `securitypolicyviolation` + performance API (konsol sering tidak menangkap laporan CSP); ulangi dengan `CSP_MODE=enforce` di `.env` lokal (jangan di-commit).
 - **B. Cookie:** halaman publik tanpa `Set-Cookie` (kecuali `/kontak`).
 - **C. Login OTP** semua peran (Super Admin hanya OTP email), salah 5× hangus, 10 gagal terkunci, email tak dikenal pesan sama, tanpa "Ingat saya".

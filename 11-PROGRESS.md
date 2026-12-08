@@ -318,10 +318,10 @@ Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · cat
 - OTP via email saja (Brevo 300/hari, pengirim domain `.sch.id`); TOTP wajib Super Admin.
 - Penilaian cukup input nilai, dilihat ortu setelah dirilis.
 - Semua default lain di 09 disetujui user.
-- **Dua repo**: `docs-sdn110pasirkaliki` dan `app-sdn110pasirkaliki` (FE+BE satu repo).
+- **Dua repo**: `docs-mapersisciganitri` dan `app-mapersisciganitri` (FE+BE satu repo).
 
 **Aplikasi**
-- `app-sdn110pasirkaliki`: Laravel 12.72 + Filament v4.16, panel `/admin` dan `/ortu` (keduanya dengan login), `.gitignore` anti data pribadi, README.
+- `app-mapersisciganitri`: Laravel 12.72 + Filament v4.16, panel `/admin` dan `/ortu` (keduanya dengan login), `.gitignore` anti data pribadi, README.
 - Ditambah `CHANGELOG.md`, `HOW-TO-RUN.md` (diuji dari clone bersih: setup sukses, `/`, `/admin/login`, `/ortu/login` HTTP 200), dan `CLAUDE.md` untuk AI. Temuan: `composer run dev` gagal di Windows (Pail butuh `pcntl`).
 
 **Catatan device**
@@ -333,8 +333,8 @@ Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · cat
 
 ```bash
 # Clone keduanya berdampingan
-git clone https://github.com/mughny18/docs-sdn110pasirkaliki.git docs
-git clone https://github.com/mughny18/app-sdn110pasirkaliki.git app
+git clone https://github.com/sakamichimikari/docs-mapersisciganitri.git docs
+git clone https://github.com/sakamichimikari/app-mapersisciganitri.git app
 
 cd app
 composer install

@@ -1,4 +1,4 @@
-# Website SDN 110 Pasirkaliki Komarabudi — Dokumen Perencanaan
+# Website MA Persis Ciganitri — Dokumen Perencanaan
 
 > Status: **DRAFT v0.2 — keputusan utama sudah diambil, menunggu data sekolah (#1)** · Dibuat: 14 Nov 2026
 
@@ -27,6 +27,8 @@ Semua pertanyaan terbuka sudah diputuskan (14 Nov 2026), **kecuali data profil s
 | — | [security-gate/](security-gate/README.md) | **Folder khusus keamanan (tanpa nomor): setiap fitur baru WAJIB melewati gate ini.** `FITUR-BARU.md` (mode, checklist per jenis fitur, definisi selesai), `RUNBOOK.md` (langkah lengkap untuk Claude Code), `TEMPLATE-LAPORAN.md`. Laporan audit: [security-reports/](security-reports/) |
 
 ## Profil sekolah (hasil cek internet, 14 Nov 2026)
+
+> ⚠️ **Belum diperbarui:** tabel di bawah masih berisi data **SDN 110 Pasirkaliki Komarabudi** (proyek sebelumnya). Ganti dengan data resmi MA Persis Ciganitri (NSM/NPSN, alamat, telepon, email, akreditasi, dst.) sebelum dipakai.
 
 Sumber: **[S]** = [Dapodik Kota Bandung (simdik)](https://simdik.bandung.go.id/npsn/20245736), data semester 2026/2027 Gasal · **[Z]** = [zekolah.id](https://data-sekolah.zekolah.id/sekolah/sdn-110-pasirkaliki-komarabudi-kota-bandung-59580) (dari Data Referensi Kemdikbud, diperbarui 1 Sep 2024) · **[A]** = [sekolahanak.com](https://sekolahanak.com/sekolah/sdn-110-pasirkaliki-komarabudi/)
 

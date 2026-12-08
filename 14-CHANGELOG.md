@@ -1,6 +1,6 @@
 # Changelog
 
-Semua perubahan penting pada aplikasi (repo [app-sdn110pasirkaliki](https://github.com/mughny18/app-sdn110pasirkaliki)) dicatat di sini.
+Semua perubahan penting pada aplikasi (repo [app-mapersisciganitri](https://github.com/sakamichimikari/app-mapersisciganitri)) dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 Progres proyek secara keseluruhan (fase, blocker, langkah berikutnya, cara lanjut di device lain) ada di [11-PROGRESS.md](11-PROGRESS.md).

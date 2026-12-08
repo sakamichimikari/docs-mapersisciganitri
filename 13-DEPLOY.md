@@ -1,8 +1,8 @@
 # Panduan Deploy ke Produksi (Fase 4)
 
-> Perintah `php artisan`, `composer`, `npm` dijalankan di folder repo **app** (`app-sdn110pasirkaliki`), bukan di repo docs ini.
+> Perintah `php artisan`, `composer`, `npm` dijalankan di folder repo **app** (`app-mapersisciganitri`), bukan di repo docs ini.
 
-Langkah demi langkah dari nol sampai website **SDN 110 Pasirkaliki Komarabudi** benar-benar live. Mengikuti keputusan di repo docs: shared hosting cPanel di Indonesia + Cloudflare + Brevo + backup ke Google Drive (`02-STACK.md`, `06-SECURITY.md`, `08-SECURITY-THREAT-MODEL.md`).
+Langkah demi langkah dari nol sampai website **MA Persis Ciganitri** benar-benar live. Mengikuti keputusan di repo docs: shared hosting cPanel di Indonesia + Cloudflare + Brevo + backup ke Google Drive (`02-STACK.md`, `06-SECURITY.md`, `08-SECURITY-THREAT-MODEL.md`).
 
 > Tanda: 👤 = dilakukan pihak sekolah / pemegang akun · 🛠 = dilakukan developer · ⚠️ = jangan dilewati.
 > Perkiraan waktu: 1–2 hari kerja (paling lama menunggu domain `.sch.id` dan verifikasi Brevo).
@@ -25,7 +25,7 @@ Backup harian (zip terenkripsi) ──> disk hosting + Google Drive akun sekolah
 
 | # | Yang disiapkan | Catatan |
 |---|----------------|---------|
-| 1 | **Domain `.sch.id`** (mis. `sdn110pasirkaliki.sch.id`) | Daftar di registrar PANDI dengan surat keterangan sekolah + NPSN. Lihat docs `10-DATA-REQUEST-SEKOLAH.md` A4 |
+| 1 | **Domain `.sch.id`** (mis. `mapersisciganitri.sch.id`) | Daftar di registrar PANDI dengan surat keterangan sekolah + NPSN. Lihat docs `10-DATA-REQUEST-SEKOLAH.md` A4 |
 | 2 | **Shared hosting cPanel Indonesia** | Syarat di §2 |
 | 3 | **Akun Cloudflare** (gratis) | Pakai email sekolah, aktifkan 2FA |
 | 4 | **Akun Brevo** (gratis, 300 email/hari) | Daftar jauh hari: akun baru bisa ditinjau dulu sebelum boleh mengirim |
@@ -69,7 +69,7 @@ Setelah membeli: aktifkan 2FA cPanel, ganti password default, catat IP server.
 
 ## 4. Database (🛠 di cPanel)
 
-1. cPanel → **MySQL Databases** → buat database, mis. `akun_sdn110`.
+1. cPanel → **MySQL Databases** → buat database, mis. `akun_mapersis`.
 2. Buat **dua user** (docs 08 §4.1):
    - `akun_app` → hak **SELECT, INSERT, UPDATE, DELETE, LOCK TABLES, CREATE TEMPORARY TABLES** saja (dipakai aplikasi sehari-hari).
    - `akun_migrate` → **ALL PRIVILEGES** (hanya dipakai saat migrasi/deploy).
@@ -94,7 +94,7 @@ Setelah membeli: aktifkan 2FA cPanel, ganti password default, catat IP server.
 
 ```bash
 cd ~
-git clone https://github.com/mughny18/app-sdn110pasirkaliki.git app
+git clone https://github.com/sakamichimikari/app-mapersisciganitri.git app
 cd app
 composer install --no-dev --optimize-autoloader --no-interaction
 cp .env.example .env
@@ -109,10 +109,10 @@ Repo privat: buat **Deploy key** read-only (GitHub → repo → Settings → Dep
 Buka `~/app/.env` (`nano .env`) dan isi:
 
 ```ini
-APP_NAME="SDN 110 Pasirkaliki Komarabudi"
+APP_NAME="MA Persis Ciganitri"
 APP_ENV=production
 APP_DEBUG=false
-APP_URL=https://sdn110pasirkaliki.sch.id
+APP_URL=https://mapersisciganitri.sch.id
 APP_LOCALE=id
 APP_FAKER_LOCALE=id_ID
 
@@ -122,7 +122,7 @@ LOG_STACK=daily              # log harian, otomatis dibuang setelah 14 hari
 DB_CONNECTION=mysql
 DB_HOST=localhost
 DB_PORT=3306
-DB_DATABASE=akun_sdn110
+DB_DATABASE=akun_mapersis
 DB_USERNAME=akun_app
 DB_PASSWORD=...
 
@@ -138,10 +138,10 @@ MAIL_HOST=smtp-relay.brevo.com
 MAIL_PORT=587
 MAIL_USERNAME=...            # login SMTP dari Brevo
 MAIL_PASSWORD=...            # SMTP key dari Brevo
-MAIL_FROM_ADDRESS=no-reply@sdn110pasirkaliki.sch.id
+MAIL_FROM_ADDRESS=no-reply@mapersisciganitri.sch.id
 MAIL_FROM_NAME="${APP_NAME}"
 
-BACKUP_NAME=sdn110-backup
+BACKUP_NAME=mapersis-backup
 BACKUP_ARCHIVE_PASSWORD=...  # acak & panjang, simpan juga di luar server
 BACKUP_DISKS=backups
 
@@ -167,7 +167,7 @@ php -r "echo 'BLIND_INDEX_KEY='.base64_encode(random_bytes(32)).PHP_EOL;" >> .en
 
 ## 8. Email Brevo + SPF/DKIM/DMARC (👤 + 🛠)
 
-1. Brevo → **Senders, Domains & Dedicated IPs → Domains → Add a domain**: `sdn110pasirkaliki.sch.id`.
+1. Brevo → **Senders, Domains & Dedicated IPs → Domains → Add a domain**: `mapersisciganitri.sch.id`.
 2. Brevo menampilkan catatan DNS (kode verifikasi, **DKIM**, **SPF**, **DMARC**). Tambahkan **persis** di Cloudflare → DNS (tipe TXT/CNAME, **DNS only / awan abu-abu**). Contoh DMARC awal:
    ```
    _dmarc   TXT   v=DMARC1; p=quarantine; rua=mailto:operator@...
@@ -175,7 +175,7 @@ php -r "echo 'BLIND_INDEX_KEY='.base64_encode(random_bytes(32)).PHP_EOL;" >> .en
    Naikkan ke `p=reject` setelah 2–4 minggu tanpa masalah (docs 08 C18).
 3. Tunggu sampai Brevo menyatakan domain **Authenticated**.
 4. Brevo → **SMTP & API** → buat SMTP key → isi `MAIL_USERNAME`/`MAIL_PASSWORD` di `.env`.
-5. Tambahkan pengirim `no-reply@sdn110pasirkaliki.sch.id`.
+5. Tambahkan pengirim `no-reply@mapersisciganitri.sch.id`.
 
 ⚠️ Jangan mengirim dari alamat Gmail sekolah (docs 06 §5).
 

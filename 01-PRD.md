@@ -1,7 +1,7 @@
 # 01 — Product Requirements Document (PRD)
 
 ## 1. Latar belakang & tujuan
-SDN 110 Pasirkaliki Komarabudi butuh:
+MA Persis Ciganitri butuh:
 1. **Website publik**: wajah resmi sekolah untuk masyarakat dan calon wali murid (profil, berita, agenda, info SPMB, kontak).
 2. **Sistem internal** (portal guru & admin): mengelola konten website sekaligus data akademik (siswa, absensi, penilaian).
 3. **Portal orang tua**: wali murid melihat perkembangan anak dan mengajukan pembaruan data anak.
