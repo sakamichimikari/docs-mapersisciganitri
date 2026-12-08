@@ -9,6 +9,9 @@ Progres proyek secara keseluruhan (fase, blocker, langkah berikutnya, cara lanju
 
 ## [Unreleased]
 
+### Diperbaiki (9 Des 2026)
+- Tab **Guru pengajar** di halaman Ubah Kelas error ("Terjadi error ketika memuat halaman") begitu kelas punya pengajar. Penyebab: closure `modifyQueryUsing` memakai parameter `$q` (Filament menyuntikkan parameter berdasarkan nama, jadi nilainya null); diganti `$query`. Test baru di `AcademicTest`.
+
 ### Ditambahkan (8 Des 2026): Program Pendidikan di beranda
 - Bagian **Program Pendidikan** (Tahfidz Al-Qur'an, Kepesantrenan, Bahasa Arab & Inggris, Dakwah & Kepemimpinan) di bawah "Mengapa MA Persis Ciganitri?", dipindahkan dari web SPMB. Di bawahnya daftar **Ekstrakurikuler** dari CMS (hanya yang dipublikasikan).
 

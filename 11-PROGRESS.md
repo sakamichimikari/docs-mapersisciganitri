@@ -87,6 +87,9 @@ Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dic
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
 
+### 9 Des 2026 · sakamichimikari + Claude Code: perbaikan tab Guru pengajar
+- Tab Guru pengajar (Ubah Kelas) error karena closure `fn ($q)`; diperbaiki jadi `fn ($query)`. Catatan: pilihan guru di Kelas berasal dari **akun pengguna** berperan guru, bukan dari daftar Guru dan Staf (website).
+
 ### 8 Des 2026 · sakamichimikari + Claude Code: ganti identitas ke MA Persis Ciganitri, info ijazah
 - Folder, repo, tautan, domain contoh, akun demo (`@mapersis.test`), dan nama teknis `sdn110` diganti ke MA Persis Ciganitri. Repo pindah ke akun `sakamichimikari` (`app-mapersisciganitri`, `docs-mapersisciganitri`, privat).
 - Beranda: baris "Program: Asrama & Non-Asrama" di kotak Visi dihapus (keputusan user). Diganti baris **Ijazah: Kemenag & Kepesantrenan (PP Persis)** yang selalu tampil, juga setelah jumlah siswa/guru/rombel diisi.
