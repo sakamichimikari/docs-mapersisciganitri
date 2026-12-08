@@ -87,6 +87,13 @@ Keputusan yang diambil sendiri selama pengerjaan otonom (14 Nov 2026). Mohon dic
 
 Format entri: tanggal · siapa/device · apa yang dikerjakan · keputusan · catatan. Entri terbaru di atas.
 
+### 8 Des 2026 · sakamichimikari + Claude Code: ganti identitas ke MA Persis Ciganitri, info ijazah
+- Folder, repo, tautan, domain contoh, akun demo (`@mapersis.test`), dan nama teknis `sdn110` diganti ke MA Persis Ciganitri. Repo pindah ke akun `sakamichimikari` (`app-mapersisciganitri`, `docs-mapersisciganitri`, privat).
+- Beranda: baris "Program: Asrama & Non-Asrama" di kotak Visi dihapus (keputusan user). Diganti baris **Ijazah: Kemenag & Kepesantrenan (PP Persis)** yang selalu tampil, juga setelah jumlah siswa/guru/rombel diisi.
+- Beranda: bagian Program Pendidikan + Ekstrakurikuler dipindahkan dari web SPMB (di SPMB dihapus beserta tautan menunya).
+- Foto unggahan tidak tampil karena `public/storage` berupa folder kosong, bukan link; diperbaiki dengan `php artisan storage:link` (lokal).
+- Belum: tabel profil sekolah di `00-INDEX.md` dan A2 `10-DATA-REQUEST-SEKOLAH.md` masih data SDN 110; menunggu data resmi MA Persis Ciganitri.
+
 ### 14 Nov 2026 (25) · mughny18 + Claude Code: saklar OTP login (default mati)
 - **Keputusan user:** satu saklar global OTP email saat login, berlaku untuk semua akun termasuk Super Admin, default mati, hanya Super Admin yang bisa mengubah; peringatan di preflight + beranda (07 #11a, risiko 08 §11).
 - Kode: `App\Auth\LoginOtp` + tabel `settings`, halaman Sistem → Pengaturan keamanan (sudo), `php artisan app:login-otp`, notifikasi `LoginOtpChanged`, konfirmasi identitas password-saja saat mati, `ProductionPreflight::warnings()`, banner beranda. Test `LoginOtpToggleTest` (20 test); test lama berjalan dengan OTP menyala.

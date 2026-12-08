@@ -9,6 +9,13 @@ Progres proyek secara keseluruhan (fase, blocker, langkah berikutnya, cara lanju
 
 ## [Unreleased]
 
+### Ditambahkan (8 Des 2026): Program Pendidikan di beranda
+- Bagian **Program Pendidikan** (Tahfidz Al-Qur'an, Kepesantrenan, Bahasa Arab & Inggris, Dakwah & Kepemimpinan) di bawah "Mengapa MA Persis Ciganitri?", dipindahkan dari web SPMB. Di bawahnya daftar **Ekstrakurikuler** dari CMS (hanya yang dipublikasikan).
+
+### Diubah (8 Des 2026): identitas MA Persis Ciganitri
+- Beranda: kotak Visi tidak lagi menampilkan "Program: Asrama & Non-Asrama"; kini selalu menampilkan **Ijazah: Kemenag & Kepesantrenan (PP Persis)**.
+- Akun demo seeder kini `@mapersis.test`; nama backup `mapersis-backup`; cookie perangkat tepercaya `mapersis_device_` (perangkat yang sudah diingat perlu OTP sekali lagi).
+
 ### Ditambahkan (14 Nov 2026): saklar OTP login
 - Menu **Sistem → Pengaturan keamanan** (hanya Super Admin): menyalakan/mematikan kode verifikasi (OTP) email saat login untuk **semua akun di kedua panel, termasuk Super Admin**. **Default mati** (keputusan user, 07 #11a). Mengubahnya wajib konfirmasi identitas.
 - Perintah `php artisan app:login-otp [on|off]` untuk melihat/mengubah saklar dari server (pemulihan bila email tidak terkirim).
